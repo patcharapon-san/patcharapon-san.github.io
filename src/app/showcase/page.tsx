@@ -189,7 +189,7 @@ export default function Showcase() {
                 title="Project Showcase"
                 subtitle="Explore my expertise in data visualization, dashboards, reports, and 3D rendering across various industries and technologies."
                 textAlign="center"
-                backgroundImage="/work-station-3.jpg"
+                backgroundImage="/work-station-3.webp"
                 backgroundImageAlt="Work Station"
             />
 

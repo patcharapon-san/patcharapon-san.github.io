@@ -1,0 +1,88 @@
+# Portfolio revamp 2026
+
+Status: in progress (week 1). Target launch: about 8 Jan 2027.
+Branch: `revamp/2026`. Nothing goes to `main` or is deployed without the owner's OK.
+
+## Goal
+
+Win freelance clients and show what the owner can do. Home leads with the work, not a CV-style profile.
+Main message: one person can own a whole project — requirements, design, build, deploy & DevOps, audit, consulting.
+
+## Content rules
+
+- No client or brand names, logos, real screenshots, live links, or client business numbers. No client has given permission yet.
+- Projects are described anonymised (industry + market). Technical facts are fine (tests, running cost, delivery facts).
+- No prices, rates or quote amounts anywhere.
+- AI tools are not mentioned.
+- Visual proof comes from demos with made-up data and from diagrams.
+- Never invent facts or numbers. Project content comes only from the owner.
+
+## Site map
+
+| Page | Route | Purpose |
+|---|---|---|
+| Home | `/` | Headline, delivery flow (5 steps, each linked to proof), featured work, industries strip, 2 live demos, contact call to action |
+| Services | `/services` | 4 offers: social-commerce & chat automation · e-commerce builds (custom or headless Shopify) · integrations, CI/CD & production rescue · technical consulting. Plus "How I work". |
+| Work | `/work` | All projects, filter by delivery step and industry |
+| Case study | `/work/[slug]` | Problem → what was built → result, stack, steps covered |
+| Demos | `/demos` | The 4 interactive demos (real page, not a redirect) |
+| About | `/about` | Story, experience, skills (Skills page merges in here) |
+| Contact | `/contact` | Email link + form (hosted form service, to be chosen) |
+
+Old routes (`/skills`, `/showcase`, `/project-portfolio/*`) redirect to their new homes.
+
+## Design system
+
+One source of truth for theme and page standards. The look (colors, fonts) is still open; the system is built with placeholder values so the final choice only changes token values.
+
+### Tokens — `src/design/tokens.ts`
+
+| Group | Contents |
+|---|---|
+| Color | `bg`, `surface`, `surfaceAlt`, `text`, `textMuted`, `primary`, `primaryContrast`, `accent`, `border`, `success`, `warning`, `danger`; light + dark sets |
+| Typography | font families (heading, body, mono); scale `xs`–`5xl`; weights; line heights |
+| Spacing | 4 px base: `0, 1, 2, 3, 4, 6, 8, 12, 16, 24` |
+| Radius | `sm`, `md`, `lg`, `full` |
+| Shadow | `sm`, `md`, `lg` |
+| Layout | breakpoints (`sm 600`, `md 900`, `lg 1200`), container widths, section padding |
+| Motion | durations, easing; respects `prefers-reduced-motion` |
+
+Tokens feed both the MUI theme (`createTheme`) and Tailwind (CSS variables in `globals.css`), so both stay in sync. No hard-coded colors or sizes in pages.
+
+### Components — `src/components/ui/`
+
+| Component | Use |
+|---|---|
+| `Button` | primary / secondary / ghost; sizes; link or button |
+| `Section` | page section with standard padding, optional title + intro |
+| `Container` | standard max width |
+| `Card` | base surface |
+| `ProjectCard` | project summary with industry, steps, stack tags |
+| `Tag` | stack, industry, step labels |
+| `Stat` | number + label (verified facts only) |
+| `StepFlow` | the 5-step delivery flow on Home |
+| `DemoFrame` | wraps an interactive demo; loads on click to keep pages fast |
+| `Navbar`, `Footer` | rebuilt on tokens; "Start a project" button |
+| `FormField` | input, textarea, select with label + error |
+| `PageHeader` | page title + intro |
+
+### Page standard
+
+Every page uses `PageHeader` → `Section`s → closing contact call to action. Content lives in `src/data/*.ts`, not inside page files.
+
+## Schedule
+
+| Week | Work |
+|---|---|
+| 1 (7–11 Dec) | Images optimised ✓ · starter files removed ✓ · site map ✓ · Home wireframe · 2 look options |
+| 2 (14–18 Dec) | Tokens + components · Home mockup for approval |
+| 3 (21–24 Dec) | Home, Work + case studies, Services, Contact |
+| 4 (28 Dec–5 Jan) | About, Demos, redirects, sitemap/robots/404, speed + mobile checks |
+| Launch | Owner review and fixes, then deploy with owner OK |
+
+## Open decisions (owner)
+
+1. Look: pick from 2 options in week 1–2.
+2. Contact form service.
+3. Industries from earlier years to include in the strip.
+4. Unused images `overall2.png`, `web-platform-2.png`, `archivemnet.png` (8.8 MB): delete or keep.

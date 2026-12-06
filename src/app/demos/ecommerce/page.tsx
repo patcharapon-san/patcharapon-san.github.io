@@ -171,7 +171,7 @@ export default function EcommerceFunnelDemo() {
             <HeroSection
                 title="Social Commerce Funnel Demo"
                 subtitle="Comments on a campaign post converting into orders - and the same day seen through four different roles, each scoped to what it is allowed to see."
-                backgroundImage="/work-station-5.jpg"
+                backgroundImage="/work-station-5.webp"
                 backgroundImageAlt="Work Station"
                 textAlign="center"
             />

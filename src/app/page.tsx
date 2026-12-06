@@ -72,7 +72,7 @@ export default function Home() {
           buttonText="View Portfolio Projects"
           buttonFunction={() => window.location.href = '/project-portfolio'}
           textAlign="left"
-          backgroundImage="/work-station-1.jpg"
+          backgroundImage="/work-station-1.webp"
           backgroundImageAlt="Work Station"
         />
       </Box>
@@ -285,7 +285,7 @@ export default function Home() {
 
       <Box id="overview">
         <ContentFullWidth
-          image={["/work-station-1.jpg"]}
+          image={["/work-station-1.webp"]}
           title="Professional Background"
           text={`With over <strong>${totalExperienceYears}+ years of experience</strong> across <strong>enterprise environments</strong> and <strong>independent contractor/freelance projects</strong>, I've specialized in oil & gas industry applications, CRM systems, job platforms, e-commerce systems, and government solutions.`}
           text2="I focus on building <strong>full-stack applications</strong>, <strong>serverless cloud systems</strong>, and <strong>integration solutions</strong> spanning from desktop applications to cloud-based microservices with strong expertise in Azure and AWS cloud services"
@@ -293,7 +293,7 @@ export default function Home() {
           sx={{ backgroundColor: 'rgba(255, 255, 255, 0.0)', borderTop: 'none' }} />
 
         <ContentFullWidth
-          image={["/solution.png", "/integration.png", "/problem-solving.png", "/database-server.png"]}
+          image={["/solution.webp", "/integration.webp", "/problem-solving.webp", "/database-server.webp"]}
           title="Technical Excellence & Impact"
           text="I specialize in solving <strong>complex business problems</strong> with <strong>scalable technical solutions</strong>. Key achievements include <strong>80% reduction in manual processing time</strong>, <strong>150% user engagement improvement</strong>, and enterprise solutions serving daily operations with <strong>99.9% uptime</strong>."
           text2="My expertise covers <strong>system integration</strong> with third-party payment processors, identity verification services, performance optimization through database tuning, and implementing robust security measures across multiple platforms."

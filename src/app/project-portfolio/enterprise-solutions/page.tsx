@@ -39,7 +39,7 @@ export default function EnterpriseSolutions() {
         </Typography>
       </Container>
             
-      <LargeImage src="/enterprise-solutions-1.png" alt="Showcase Image" maxWidth={1150} />
+      <LargeImage src="/enterprise-solutions-1.webp" alt="Showcase Image" maxWidth={1150} />
 
       <ContentFullWidth
         title="Cloud-Native Enterprise Architecture"

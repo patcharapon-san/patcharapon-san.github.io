@@ -7,7 +7,6 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   images: {
     unoptimized: true,
-    domains: ['picsum.photos'],
   },
   basePath: '', // or '/patcharapon-san.github.io' for project page
   assetPrefix: '', // or '/patcharapon-san.github.io/' for project page

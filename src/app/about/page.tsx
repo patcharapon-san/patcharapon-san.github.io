@@ -13,7 +13,7 @@ export default function About() {
             <HeroSection
                 title="About Me"
                 textAlign="center"
-                backgroundImage="/work-station-4.jpg"
+                backgroundImage="/work-station-4.webp"
                 backgroundImageAlt="Work Station"
             />
 
@@ -24,7 +24,7 @@ export default function About() {
                 imagePosition="None"
             />
 
-            <LargeImage src="/overall.png" alt="Technology Innovation" maxWidth={1150} maxHeight={600} />
+            <LargeImage src="/overall.webp" alt="Technology Innovation" maxWidth={1150} maxHeight={600} />
 
             <ContentFullWidth
                 title="Work Philosophy & Approach"

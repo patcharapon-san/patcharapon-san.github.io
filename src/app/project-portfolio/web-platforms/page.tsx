@@ -39,7 +39,7 @@ export default function WebPlatforms() {
         </Typography>
       </Container>
 
-      <LargeImage src="/web-platform-1.png" alt="Showcase Image" maxWidth={1150} />
+      <LargeImage src="/web-platform-1.webp" alt="Showcase Image" maxWidth={1150} />
       
       <ContentFullWidth
         title="Advanced Web Application Development"
