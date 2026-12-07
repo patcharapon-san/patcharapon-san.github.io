@@ -56,7 +56,7 @@ Browser form ──POST JSON──▶ Cloudflare Worker /contact ──Resend AP
 - Receiving inbox: the owner's Resend account email, stored only as the Worker secret `TO_EMAIL`. Not shown on the site or written in the repo.
 - Public contact email (site footer, `mailto:` fallback, owner's replies to clients): `p.sangsartra@gmail.com` (confirmed 2026-12-07).
 - No confirmation email to visitors: the test sender can't send to other addresses. The form shows an on-screen confirmation instead. A custom domain later would allow one.
-- Effort: about 1 day (Worker, form component, Turnstile, tests). Worker done: `workers/contact/` (11 tests pass). Deployed 2026-12-07 at `https://portfolio-contact.p-sangsartra.workers.dev` (live checks pass; Turnstile not yet on). Site config: `src/config/contact.ts`.
+- Effort: about 1 day (Worker, form component, Turnstile, tests). Worker done: `workers/contact/` (11 tests pass). Deployed 2026-12-07 at `https://portfolio-contact.p-sangsartra.workers.dev` (live checks pass; real email test passed 2026-12-07; Turnstile being set up). Site config: `src/config/contact.ts`.
 
 Owner setup: Resend + Cloudflare accounts ✓ (2026-12-07). Still needed at deploy time: Resend API key as a Worker secret, `wrangler deploy`, optional Turnstile site.
 
@@ -112,6 +112,6 @@ Every page uses `PageHeader` → `Section`s → closing contact call to action. 
 ## Open decisions (owner)
 
 1. Look: pick from 2 options in week 1–2.
-2. Contact form: one real test email (owner), optional Turnstile.
+2. Contact form: Turnstile site key from owner (week 3 form uses it).
 
 Decided: form via Resend (2026-12-07) · industries as above (2026-12-07) · 3 unused images deleted (2026-12-07; `public/` now 640 KB).
