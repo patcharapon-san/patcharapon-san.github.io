@@ -1,0 +1,173 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home wireframe (structure only) · Portfolio revamp mockup</title><style>
+:root{--font:system-ui,sans-serif;--head:system-ui,sans-serif;--mono:ui-monospace,monospace;
+--bg:#fafafa;--surface:#fff;--surfacealt:#f0f0f0;--text:#222;--muted:#777;--border:#bbb;
+--primary:#555;--onprimary:#fff;--primarysoft:#e6e6e6;--ok:#555;--thumb:repeating-linear-gradient(45deg,#eee 0 10px,#e4e4e4 10px 20px);
+--navbg:#fafafa;--herobg:#fafafa;--r:4px;--shadow:none;--ctabg:#ddd;--ctatext:#222;--ctaborder:#999}
+.card,.flow li,.demo,.svc div{border-style:dashed!important}
+section{position:relative}
+section::before{position:absolute;top:8px;right:12px;font:12px ui-monospace,monospace;color:#c00;background:#fff3f3;padding:2px 8px;border:1px solid #f0c0c0}
+.hero::before{content:"1 · Hero: promise + 2 actions + live demo preview"}
+.sec:nth-of-type(2)::before{content:"2 · Delivery flow: 5 steps, each links to proof"}
+.sec.alt:nth-of-type(3)::before{content:"3 · Featured work: 3 anonymised case studies, verified facts only"}
+.strip::before{content:"4 · Industries strip (current only)"}
+.sec:nth-of-type(5)::before{content:"5 · Live demos (load on click)"}
+.sec.alt:nth-of-type(6)::before{content:"6 · Services teaser (4 offers, no prices)"}
+.cta::before{content:"7 · Contact call to action (form + email)"}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;cursor:pointer}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.nav{position:sticky;top:0;z-index:5;background:var(--navbg);border-bottom:1px solid var(--border);backdrop-filter:blur(8px)}
+.navin{display:flex;align-items:center;gap:32px;height:64px}
+.logo{font-family:var(--head);font-weight:700;font-size:20px}.dot{color:var(--primary)}
+.nav nav{display:flex;gap:24px;margin-left:auto;color:var(--muted);font-size:15px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--r);font-weight:600;font-size:15px;border:1px solid transparent}
+.btn.sm{padding:8px 14px;font-size:14px}
+.btn.primary{background:var(--primary);color:var(--onprimary)}
+.btn.ghost{border-color:var(--border);color:var(--text)}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin-bottom:10px}
+h1{font-family:var(--head);font-size:clamp(36px,5vw,58px);line-height:1.08;letter-spacing:-.02em;margin-bottom:20px}
+h2{font-family:var(--head);font-size:clamp(26px,3vw,36px);letter-spacing:-.01em;margin-bottom:32px}
+h3{font-family:var(--head);font-size:18px;margin-bottom:8px}
+.hl{color:var(--primary)}
+.lead{font-size:19px;color:var(--muted);max-width:560px;margin-bottom:28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero{padding:88px 0 72px;background:var(--herobg)}
+.heroin{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center}
+.demo{background:var(--surface);border:1px solid var(--border);border-radius:calc(var(--r)*2);box-shadow:var(--shadow);overflow:hidden}
+.demobar{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:12px;color:var(--muted)}
+.demobar i{width:10px;height:10px;border-radius:50%;background:var(--border)}.demobar span{margin-left:8px}
+.demobody{padding:20px;display:flex;flex-direction:column;gap:12px;font-size:14px}
+.msg{padding:10px 14px;border-radius:12px;max-width:85%}.msg b{display:block;font-size:12px;color:var(--muted)}
+.msg.c{background:var(--surfacealt)}.msg.r{background:var(--primarysoft);align-self:flex-end}
+.arrow{font-family:var(--mono);font-size:12px;color:var(--primary)}
+.order{display:flex;justify-content:space-between;padding:12px 14px;border:1px dashed var(--primary);border-radius:10px;font-weight:600}.ok{color:var(--ok)}
+.tag-row{display:flex;gap:6px}.tagx{font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--border);color:var(--muted)}
+.note{font-size:12px;color:var(--muted);padding:0 20px 14px}
+.sec{padding:80px 0}.sec.alt{background:var(--surfacealt)}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:s}
+.flow li{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;position:relative}
+.flow .n{font-family:var(--mono);color:var(--primary);font-size:13px;display:block;margin-bottom:10px}
+.flow p{font-size:14px;color:var(--muted);margin-bottom:12px}.flow a{font-size:14px;color:var(--primary);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.cards.two{grid-template-columns:1fr 1fr}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:calc(var(--r)*1.5);padding:20px;display:flex;flex-direction:column;gap:6px}
+.card p{font-size:15px;color:var(--muted)}.card>a{color:var(--primary);font-weight:600;margin-top:6px}
+.thumb{height:150px;border-radius:var(--r);background:var(--thumb);display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:10px}
+.thumb.tall{height:220px}
+.meta{font-family:var(--mono);font-size:12px!important;color:var(--primary)!important}
+.stats{list-style:none;display:flex;gap:16px;margin:8px 0;font-size:13px;color:var(--muted)}.stats b{display:block;font-size:20px;color:var(--text);font-family:var(--head)}
+.steps{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}.steps span{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--primarysoft);color:var(--primary);font-weight:600}
+.center{text-align:center;margin-top:32px}
+.strip{padding:40px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.inds{display:flex;flex-wrap:wrap;gap:12px 28px;font-family:var(--head);font-size:20px;font-weight:600;color:var(--muted)}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.svc div{padding:20px;border-left:3px solid var(--primary);background:var(--surface);border-radius:0 var(--r) var(--r) 0}.svc p{font-size:14px;color:var(--muted)}
+.cta{padding:88px 0;background:var(--ctabg);color:var(--ctatext);text-align:center}.cta p{opacity:.8;margin:-16px 0 28px}.cta .ctas{justify-content:center}
+.cta .btn.ghost{color:var(--ctatext);border-color:var(--ctaborder)}
+.foot{padding:28px 0;font-size:14px;color:var(--muted)}.footin{display:flex;justify-content:space-between}
+@media (max-width:900px){
+ .nav nav{display:none}.navin .btn{margin-left:auto}
+ .heroin{grid-template-columns:1fr;gap:36px}.hero{padding:56px 0}
+ .flow{grid-template-columns:1fr}.cards,.cards.two{grid-template-columns:1fr}.svc{grid-template-columns:1fr}
+ .sec{padding:56px 0}.footin{flex-direction:column;gap:8px}
+}
+</style></head>
+<body><!-- Mockup only. Draft copy; facts from owner notes, anonymised. -->
+<header class="nav"><div class="wrap navin">
+  <a class="logo" href="#">Patcharapon<span class="dot">.</span></a>
+  <nav><a>Services</a><a>Work</a><a>Demos</a><a>About</a></nav>
+  <a class="btn sm primary">Start a project</a>
+</div></header>
+
+<section class="hero"><div class="wrap heroin">
+  <div class="herotext">
+    <p class="eyebrow">Freelance developer &amp; technical consultant</p>
+    <h1>Give me the problem.<br><span class="hl">I'll take it to production.</span></h1>
+    <p class="lead">One person for the whole project: requirements, design, build, deployment and audit. For businesses in Thailand, Australia and beyond.</p>
+    <div class="ctas"><a class="btn primary">Start a project</a><a class="btn ghost">Try a live demo →</a></div>
+  </div>
+  <div class="demo">
+    <div class="demobar"><i></i><i></i><i></i><span>live demo · comment → order</span></div>
+    <div class="demobody">
+      <div class="msg c"><b>Customer</b> สนใจ A12 x2 สีชมพู</div>
+      <div class="arrow">↓ detected: code A12 · qty 2 · variant pink</div>
+      <div class="order"><span>Order #1042 created</span><span class="ok">✓</span></div>
+      <div class="msg r"><b>Auto reply</b> Thanks! Your order summary was sent to your inbox.</div>
+      <div class="tag-row"><span class="tagx">Facebook</span><span class="tagx">TikTok Shop</span><span class="tagx">LINE</span></div>
+    </div>
+    <p class="note">Sample data. Click to run the full demo.</p>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <p class="eyebrow">How I work</p>
+  <h2>One person, the whole project</h2>
+  <ol class="flow">
+    <li><span class="n">01</span><h3>Requirements &amp; consulting</h3><p>Find the real problem, write the scope and plan.</p><a>See proof →</a></li>
+    <li><span class="n">02</span><h3>Design &amp; architecture</h3><p>Pick what fits your budget, scale and team.</p><a>See proof →</a></li>
+    <li><span class="n">03</span><h3>Build</h3><p>Web, back end, integrations, data and automation.</p><a>See proof →</a></li>
+    <li><span class="n">04</span><h3>Deploy &amp; DevOps</h3><p>CI/CD, staging, runbooks. Shipped and kept running.</p><a>See proof →</a></li>
+    <li><span class="n">05</span><h3>Audit &amp; improve</h3><p>Tests, monitoring, reviews and fixes.</p><a>See proof →</a></li>
+  </ol>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+  <p class="eyebrow">Selected work · 2026</p>
+  <h2>Problems solved this year</h2>
+  <div class="cards">
+    <article class="card"><div class="thumb">diagram / demo visual</div>
+      <p class="meta">Beauty &amp; retail brand group · Thailand · 12 months</p>
+      <h3>Social-commerce inbox &amp; order automation</h3>
+      <p>Chats from Facebook, TikTok Shop and LINE in one inbox. Comments on posts and Lives turn into orders automatically.</p>
+      <ul class="stats"><li><b>~600</b> automated tests</li><li><b>3</b> platforms in one inbox</li></ul>
+      <div class="steps"><span>Req</span><span>Design</span><span>Build</span><span>DevOps</span><span>Audit</span><span>Consult</span></div></article>
+    <article class="card"><div class="thumb">diagram / demo visual</div>
+      <p class="meta">D2C retail · Thailand · 7 months</p>
+      <h3>E-commerce &amp; affiliate platform</h3>
+      <p>Storefront, checkout and an affiliate engine that work alongside an existing back office.</p>
+      <ul class="stats"><li><b>Phases 1–3</b> signed off by client</li><li><b>126</b> backend test files</li></ul>
+      <div class="steps"><span>Req</span><span>Design</span><span>Build</span><span>DevOps</span><span>Audit</span><span>Consult</span></div></article>
+    <article class="card"><div class="thumb">diagram / demo visual</div>
+      <p class="meta">Food &amp; beverage startup · Australia · 7 weeks</p>
+      <h3>Headless Shopify storefront</h3>
+      <p>A fast custom storefront on Shopify with no separate backend to run or maintain.</p>
+      <ul class="stats"><li><b>~1 min</b> from Shopify change to live site</li><li><b>38/38</b> end-to-end tests pass</li></ul>
+      <div class="steps"><span>Req</span><span>Design</span><span>Build</span><span>DevOps</span><span>Consult</span></div></article>
+  </div>
+  <p class="center"><a class="btn ghost">See all work →</a></p>
+</div></section>
+
+<section class="strip"><div class="wrap">
+  <p class="eyebrow">Industries</p>
+  <div class="inds"><span>Consulting</span><span>Oil &amp; Gas</span><span>Beauty retail</span><span>D2C retail</span><span>Food &amp; beverage</span><span>Marketing agency</span></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <p class="eyebrow">Try it yourself</p>
+  <h2>Live demos</h2>
+  <div class="cards two">
+    <article class="card"><div class="thumb tall">interactive demo preview</div><h3>Social commerce funnel</h3><p>From comment to paid order, with role-based views.</p><a>Open demo →</a></article>
+    <article class="card"><div class="thumb tall">interactive demo preview</div><h3>ETL pipeline run</h3><p>Watch a data pipeline run step by step, with retries.</p><a>Open demo →</a></article>
+  </div>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+  <p class="eyebrow">Services</p>
+  <h2>What I can do for you</h2>
+  <div class="svc">
+    <div><h3>Social-commerce &amp; chat automation</h3><p>Facebook, TikTok Shop, LINE: one inbox, orders from comments.</p></div>
+    <div><h3>E-commerce builds</h3><p>Custom platforms or headless Shopify.</p></div>
+    <div><h3>Integrations &amp; DevOps rescue</h3><p>APIs, CI/CD, production clean-up and runbooks.</p></div>
+    <div><h3>Technical consulting</h3><p>Requirements, scope, architecture and planning.</p></div>
+  </div>
+</div></section>
+
+<section class="cta"><div class="wrap ctain">
+  <h2>Have a problem worth solving?</h2>
+  <p>Tell me about it. The form comes straight to my inbox.</p>
+  <div class="ctas"><a class="btn primary">Start a project</a><a class="btn ghost">p.sangsartra@gmail.com</a></div>
+</div></section>
+
+<footer class="foot"><div class="wrap footin"><span>© 2026 Patcharapon Sangsatra</span><span>LinkedIn · GitHub · Email</span></div></footer>
+</body></html>

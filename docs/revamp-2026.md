@@ -103,7 +103,7 @@ Every page uses `PageHeader` → `Section`s → closing contact call to action. 
 
 | Week | Work |
 |---|---|
-| 1 (7–11 Dec) | Images optimised ✓ · starter files removed ✓ · site map ✓ · Home wireframe · 2 look options |
+| 1 (7–11 Dec) | Images optimised ✓ · starter files removed ✓ · site map ✓ · Home wireframe ✓ · 2 look options ✓ (`docs/mockups/`) |
 | 2 (14–18 Dec) | Tokens + components · Home mockup for approval |
 | 3 (21–24 Dec) | Home, Work + case studies, Services, Contact + Resend Worker |
 | 4 (28 Dec–5 Jan) | About, Demos, redirects, sitemap/robots/404, speed + mobile checks |
