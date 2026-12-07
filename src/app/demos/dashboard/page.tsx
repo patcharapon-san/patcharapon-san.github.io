@@ -113,7 +113,7 @@ export default function DashboardDemo() {
         title="Monitoring Dashboard Demo"
         subtitle="Realtime-ish KPIs, mini charts and activity stream using mock data."
         textAlign="center"
-        backgroundImage="/work-station-5.jpg"
+        backgroundImage="/work-station-5.webp"
         backgroundImageAlt="Work Station"
       />
 

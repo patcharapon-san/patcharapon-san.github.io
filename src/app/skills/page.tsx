@@ -90,7 +90,7 @@ export default function Skills() {
                 title="Skills & Technologies"
                 subtitle={`${totalYears}+ years of full-stack development expertise across multiple industries and modern technologies.`}
                 textAlign="center"
-                backgroundImage="/work-station-3.jpg"
+                backgroundImage="/work-station-3.webp"
                 backgroundImageAlt="Work Station"
             />
 

@@ -86,7 +86,7 @@ export default function EtlDemo() {
             <HeroSection
                 title="ETL Orchestration Demo"
                 subtitle={`Watch one overnight run end to end: a late upstream source, an alert, a failed transform that recovers on retry, and the consolidated dataset still published before the ${SLA_DEADLINE} SLA.`}
-                backgroundImage="/work-station-2.jpg"
+                backgroundImage="/work-station-2.webp"
                 backgroundImageAlt="Work Station"
                 textAlign="center"
             />

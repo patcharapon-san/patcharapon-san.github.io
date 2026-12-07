@@ -85,7 +85,7 @@ export default function ProjectPortfolio() {
         title="My Project Portfolio"
         subtitle="Explore my diverse range of projects across different industries and technologies."
         textAlign="right"
-        backgroundImage="/work-station-2.jpg"
+        backgroundImage="/work-station-2.webp"
         backgroundImageAlt="Work Station"
       />
 

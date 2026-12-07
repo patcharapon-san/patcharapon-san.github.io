@@ -39,7 +39,7 @@ export default function DesktopSystems() {
         </Typography>
       </Container>
       
-            <LargeImage src="/desktop-systems-1.png" alt="Showcase Image" maxWidth={1150} />
+            <LargeImage src="/desktop-systems-1.webp" alt="Showcase Image" maxWidth={1150} />
             
       <ContentFullWidth
         title="Enterprise Desktop Solutions"

@@ -82,7 +82,7 @@ export default function AgenticDemo() {
             <HeroSection
                 title="Agentic Workflow Demo"
                 subtitle="How a single task moves through a multi-agent pipeline: planning, parallel execution, a review gate, and the retry loop when work is rejected."
-                backgroundImage="/work-station-2.jpg"
+                backgroundImage="/work-station-2.webp"
                 backgroundImageAlt="Work Station"
                 textAlign="center"
             />
