@@ -30,7 +30,7 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: "Patcharapon Sangsatra · Freelance developer & technical consultant",
-  description: "One person for the whole project: requirements, design, build, deployment and audit. For businesses in Thailand, Australia and beyond.",
+  description: "Requirements, design, build, deployment and audit: I can cover every step, working with your team or leading it. For businesses in Thailand and worldwide.",
   keywords: ["Full Stack Developer", "React Developer", "Next.js", ".NET Developer", "Web Development", "Portfolio", "Patcharapon Sangsatra"],
   authors: [{ name: "Patcharapon Sangsatra" }],
   creator: "Patcharapon Sangsatra",

@@ -26,10 +26,10 @@ export const deliverySteps = [
   { title: "Audit & improve", text: "Tests, monitoring, reviews and fixes.", href: "/work?step=audit" },
 ];
 
-/** Current industries: Home strip and Work filter. */
+/** Current industries: Home grid and Work filter. */
 export const currentIndustries = ["Consulting", "Oil & Gas", "Beauty retail", "D2C retail", "Food & beverage", "Marketing agency"] as const;
 
-/** Past industries (projects ended, support finished): Work list and About only. */
+/** Past industries (projects ended, support finished): Home grid, Work list and About. */
 export const pastIndustries = ["Manufacturing", "HR", "Government visa processing"] as const;
 
 export type Industry = (typeof currentIndustries)[number] | (typeof pastIndustries)[number];
@@ -70,9 +70,9 @@ export const services = [
 ];
 
 export const workingPromises = [
-  { title: "One contact, start to finish", text: "The person you talk to is the person who builds and runs it." },
+  { title: "Hands-on, start to finish", text: "I stay hands-on from planning to release and work openly with your developers, designers and stakeholders." },
   { title: "Tested and documented", text: "Automated tests, CI/CD and runbooks are part of the job, not extras." },
-  { title: "Remote, Thailand and beyond", text: "Clients in Thailand and Australia so far." },
+  { title: "Thailand and international", text: "Remote work with clients in Thailand and overseas, across time zones." },
 ];
 
 export const contactSteps = [

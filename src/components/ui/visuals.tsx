@@ -83,16 +83,39 @@ export function PipelineDiagram({ nodes, note, label }: { nodes: { title: string
   );
 }
 
-/** Numbered industry tiles. */
-export function IndustryTiles({ items }: { items: readonly string[] }) {
+/** Ruled grid of industries. An optional last tile links onward (e.g. "Your industry next"). */
+export function IndustryTiles({ items, open }: { items: readonly string[]; open?: { label: string; text: string; href: string } }) {
+  const cell = { borderRight: 1, borderBottom: 1, borderColor: "divider", p: 4.5, display: "flex", flexDirection: "column", gap: 1.5 } as const;
+  const name = { fontFamily: "var(--font-space-grotesk), sans-serif", fontWeight: 600, fontSize: "1.0625rem", lineHeight: 1.25 } as const;
   return (
-    <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", borderTop: 1, borderLeft: 1, borderColor: "divider" }}>
-      {items.map((name, i) => (
-        <Box component="li" key={name} sx={{ borderRight: 1, borderBottom: 1, borderColor: "divider", p: 4.5, bgcolor: "background.paper", display: "flex", flexDirection: "column", gap: 1.5 }}>
+    <Box
+      component="ul"
+      sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gridTemplateColumns: { xs: "repeat(2, 1fr)", sm: "repeat(3, 1fr)", md: "repeat(5, 1fr)" }, borderTop: 1, borderLeft: 1, borderColor: "divider" }}
+    >
+      {items.map((n, i) => (
+        <Box component="li" key={n} sx={{ ...cell, bgcolor: "background.paper" }}>
           <Typography sx={{ fontFamily: mono, fontSize: "0.75rem", color: "secondary.main" }}>{String(i + 1).padStart(2, "0")}</Typography>
-          <Typography sx={{ fontFamily: "var(--font-space-grotesk), sans-serif", fontWeight: 600, fontSize: "1.0625rem", lineHeight: 1.25 }}>{name}</Typography>
+          <Typography sx={name}>{n}</Typography>
         </Box>
       ))}
+      {open && (
+        <Box component="li" sx={{ ...cell, p: 0 }}>
+          <Box
+            component="a"
+            href={open.href}
+            sx={{ flex: 1, display: "flex", flexDirection: "column", gap: 1.5, p: 4.5, color: "inherit", textDecoration: "none", outline: "1px dashed", outlineColor: "secondary.main", outlineOffset: -8, "&:hover .arrow": { transform: "translateX(4px)" } }}
+          >
+            <Typography sx={{ fontFamily: mono, fontSize: "0.75rem", color: "secondary.main" }}>+</Typography>
+            <Typography sx={name}>
+              {open.label}{" "}
+              <Box component="span" className="arrow" sx={{ display: "inline-block", color: "secondary.main", transition: "transform .15s" }}>
+                →
+              </Box>
+            </Typography>
+            <Typography sx={{ fontSize: "0.8125rem", color: "text.secondary", lineHeight: 1.45 }}>{open.text}</Typography>
+          </Box>
+        </Box>
+      )}
     </Box>
   );
 }

@@ -54,10 +54,10 @@ export default function DesignSystemPage() {
       <Section eyebrow="Tokens" title="Typography">
         <Typography variant="overline" component="p">Eyebrow · JetBrains Mono</Typography>
         <Typography variant="h1">Heading 1 · Give me the problem.</Typography>
-        <Typography variant="h2" sx={{ mt: 4 }}>Heading 2 · One person, the whole project</Typography>
+        <Typography variant="h2" sx={{ mt: 4 }}>Heading 2 · From first idea to production, alongside your team</Typography>
         <Typography variant="h3" sx={{ mt: 4 }}>Heading 3 · Card title</Typography>
         <Typography sx={{ mt: 4, maxWidth: 640 }}>
-          Body · Inter {typography.size.md}. One person for the whole project: requirements, design, build, deployment and audit.
+          Body · Inter {typography.size.md}. Requirements, design, build, deployment and audit: every step, with your team.
         </Typography>
         <Typography variant="body2" sx={{ mt: 2, color: "text.secondary" }}>Small / muted text.</Typography>
       </Section>

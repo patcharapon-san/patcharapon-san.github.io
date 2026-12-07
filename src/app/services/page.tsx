@@ -6,7 +6,7 @@ import { deliverySteps, services, workingPromises } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Services · Patcharapon Sangsatra",
-  description: "Social-commerce automation, e-commerce builds, integrations and CI/CD, and technical consulting. One person from requirements to production.",
+  description: "Social-commerce automation, e-commerce builds, integrations and CI/CD, and technical consulting. Requirements to production, working with your team.",
 };
 
 const mono = "var(--font-jetbrains-mono), monospace";
@@ -14,7 +14,7 @@ const mono = "var(--font-jetbrains-mono), monospace";
 export default function ServicesPage() {
   return (
     <>
-      <PageHeader eyebrow="Services" title="One person who owns the whole project" intro="Requirements, design, build, deploy and audit. Pick one offer or hand me the whole thing." />
+      <PageHeader eyebrow="Services" title="Every step of the project, with your team" intro="Requirements, design, build, deploy and audit. Bring me in for one step or for all of them." />
 
       <Section>
         <Box sx={{ display: "flex", flexDirection: "column", gap: 5, mt: -4 }}>

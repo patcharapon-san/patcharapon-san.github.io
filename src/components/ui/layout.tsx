@@ -104,7 +104,7 @@ export function Section({
           </Eyebrow>
         )}
         {title && (
-          <Typography variant="h2" component="h2" sx={{ mb: intro ? 3 : 8, maxWidth: 760 }}>
+          <Typography variant="h2" component="h2" sx={{ mb: intro ? 3 : 8, maxWidth: 760, mx: tone === "cta" ? "auto" : 0 }}>
             {title}
           </Typography>
         )}

@@ -6,7 +6,7 @@ Branch: `revamp/2026`. Nothing goes to `main` or is deployed without the owner's
 ## Goal
 
 Win freelance clients and show what the owner can do. Home leads with the work, not a CV-style profile.
-Main message: one person can own a whole project — requirements, design, build, deploy & DevOps, audit, consulting.
+Main message: I can cover every step of a project, working with the client's team or leading it — requirements, design, build, deploy & DevOps, audit, consulting.
 
 ## Content rules
 

@@ -3,7 +3,7 @@ import { Button, DemoCard, HeroDemo, IndustryTiles, PageContainer, ProjectTile, 
 import { ds } from "@/design/tokens";
 import { demos } from "@/data/demos";
 import { featuredProjects } from "@/data/projects";
-import { currentIndustries, deliverySteps, services } from "@/data/site";
+import { currentIndustries, deliverySteps, pastIndustries, services } from "@/data/site";
 
 const HOME_DEMOS = ["ecommerce", "etl"];
 
@@ -25,7 +25,7 @@ export default function Home() {
               </Box>
             </Typography>
             <Typography sx={{ fontSize: "1.1875rem", color: "text.secondary", maxWidth: 540, mb: 8 }}>
-              One person for the whole project: requirements, design, build, deployment and audit. For businesses in Thailand, Australia and beyond.
+              Requirements, design, build, deployment and audit: I can cover every step, working with your team or leading it. For businesses in Thailand and worldwide.
             </Typography>
             <Box sx={{ display: "flex", flexWrap: "wrap", gap: 3 }}>
               <Button href="/contact" size="large">
@@ -42,11 +42,11 @@ export default function Home() {
         </PageContainer>
       </Box>
 
-      <Section tone="band" index={1} eyebrow="How I work" title="One person, the whole project.">
+      <Section tone="band" index={1} eyebrow="How I work" title="From first idea to production, alongside your team.">
         <StepFlow steps={deliverySteps} />
       </Section>
 
-      <Section index={2} eyebrow="Selected work · 2026" title="Problems solved this year">
+      <Section index={2} eyebrow="Selected work" title="Problems I've solved">
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(3, 1fr)" }, gap: 5 }}>
           {featuredProjects.map((p) => (
             <ProjectTile key={p.slug} project={p} />
@@ -59,11 +59,14 @@ export default function Home() {
         </Box>
       </Section>
 
-      <Section tone="alt" index={3} eyebrow="Industries">
-        <Typography variant="h2" sx={{ fontSize: "clamp(1.375rem, 2.4vw, 1.75rem)", mt: -2, mb: 6 }}>
-          Working with businesses in
-        </Typography>
-        <IndustryTiles items={currentIndustries} />
+      <Section
+        tone="alt"
+        index={3}
+        eyebrow="Industries"
+        title="Experience across industries, ready for yours"
+        intro="Orders, data, integrations and deployments look much the same from one industry to the next. What I learned in each of these carries over, so a new industry means learning your business, not starting over."
+      >
+        <IndustryTiles items={[...currentIndustries, ...pastIndustries]} open={{ label: "Your industry next", text: "Not listed? Tell me about your business.", href: "/contact" }} />
       </Section>
 
       <Section id="demos" index={4} eyebrow="Try it yourself" title="Live demos">
