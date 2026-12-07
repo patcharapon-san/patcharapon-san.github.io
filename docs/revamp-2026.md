@@ -112,6 +112,6 @@ Every page uses `PageHeader` → `Section`s → closing contact call to action. 
 ## Open decisions (owner)
 
 1. Look: pick from 2 options in week 1–2.
-2. Contact form: Turnstile site key from owner (week 3 form uses it).
+2. Contact form: owner sets TURNSTILE_SECRET in the Worker (site key saved in `src/config/contact.ts`).
 
 Decided: form via Resend (2026-12-07) · industries as above (2026-12-07) · 3 unused images deleted (2026-12-07; `public/` now 640 KB).
