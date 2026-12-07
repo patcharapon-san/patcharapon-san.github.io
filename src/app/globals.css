@@ -86,12 +86,21 @@
   --color-warning: var(--warning-500);
   --color-error: var(--error-500);
   --color-info: var(--info-500);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+  /* Design-system colors for Tailwind: bg-ds-surface, text-ds-text-muted, ... */
+  --color-ds-bg: var(--ds-bg);
+  --color-ds-surface: var(--ds-surface);
+  --color-ds-surface-alt: var(--ds-surface-alt);
+  --color-ds-text: var(--ds-text);
+  --color-ds-text-muted: var(--ds-text-muted);
+  --color-ds-border: var(--ds-border);
+  --color-ds-primary: var(--ds-primary);
+  --color-ds-primary-soft: var(--ds-primary-soft);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: var(--font-inter), system-ui, sans-serif;
 }

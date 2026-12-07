@@ -104,14 +104,13 @@ Every page uses `PageHeader` → `Section`s → closing contact call to action. 
 | Week | Work |
 |---|---|
 | 1 (7–11 Dec) | Images optimised ✓ · starter files removed ✓ · site map ✓ · Home wireframe ✓ · 2 look options ✓ (`docs/mockups/`) |
-| 2 (14–18 Dec) | Tokens + components · Home mockup for approval |
+| 2 (14–18 Dec) | Tokens + components ✓ (started early, 7 Dec; see `docs/design-system.md`) · Home mockup for approval |
 | 3 (21–24 Dec) | Home, Work + case studies, Services, Contact + Resend Worker |
 | 4 (28 Dec–5 Jan) | About, Demos, redirects, sitemap/robots/404, speed + mobile checks |
 | Launch | Owner review and fixes, then deploy with owner OK |
 
 ## Open decisions (owner)
 
-1. Look: pick from 2 options in week 1–2.
 2. Contact form: backend done; form UI in week 3.
 
-Decided: form via Resend (2026-12-07) · industries as above (2026-12-07) · 3 unused images deleted (2026-12-07; `public/` now 640 KB).
+Decided: Look A with Look B as dark mode; Home demos = Social commerce funnel + ETL pipeline run (2026-12-07) · form via Resend (2026-12-07) · industries as above (2026-12-07) · 3 unused images deleted (2026-12-07; `public/` now 640 KB).
