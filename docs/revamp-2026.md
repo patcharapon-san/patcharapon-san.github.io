@@ -118,7 +118,7 @@ Every page uses `PageHeader` → `Section`s → closing contact call to action. 
 
 2. Contact form: backend and form UI done; needs the Worker deployed and the Turnstile site key before it can send.
 3. Content still needed from the owner (shown on the site as `[…]` placeholders):
-   - ETL case study: market, duration, steps covered.
+   - ETL case study: steps covered. (Market: Thailand. Duration dropped from all projects on 2026-12-07: delivery speed depends on each project's requirements, so a bare number misleads.)
    - Past projects (visa processing, production tracking, recruitment): steps covered.
    - Portrait photo for About (WebP, in `public/`).
    - Confirm "Building software since 2015" on About.

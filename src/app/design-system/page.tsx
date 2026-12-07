@@ -91,7 +91,7 @@ export default function DesignSystemPage() {
       <Section tone="alt" eyebrow="Components" title="ProjectCard & Stat">
         <Grid cols={3}>
           <ProjectCard
-            meta="Example · Industry · Market · Duration"
+            meta="Example · Industry · Market"
             title="Example project card"
             summary="Sample text to show the layout. Real cards use owner-verified facts only."
             stats={[{ value: "00", label: "example stat" }, { value: "0/0", label: "example stat" }]}

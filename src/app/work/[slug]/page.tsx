@@ -28,7 +28,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
   const facts = [
     { label: "Industry", value: p.industry },
     { label: "Market", value: c.market },
-    { label: "Duration", value: c.duration },
     { label: "Steps covered", value: p.steps.length ? p.steps.map((s) => STEP_LABEL[s]).join(" · ") : "[FROM OWNER]" },
   ];
   const others = caseStudyProjects.filter((x) => x.slug !== p.slug);

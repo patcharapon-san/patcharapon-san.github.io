@@ -20,7 +20,6 @@ export const STEP_LABEL: Record<DeliveryStep, string> = {
 
 export interface CaseStudy {
   market: string;
-  duration: string;
   summary: string;
   problemTitle: string;
   problemIntro: string;
@@ -60,7 +59,7 @@ export const projects: Project[] = [
   {
     slug: "social-commerce-inbox",
     industry: "Beauty retail",
-    meta: "Beauty & retail brand group · Thailand · 12 months",
+    meta: "Beauty & retail brand group · Thailand",
     title: "Social-commerce inbox & order automation",
     summary: "Chats from Facebook, TikTok Shop and LINE in one inbox. Comments on posts and Lives turn into orders automatically.",
     stats: [
@@ -78,12 +77,12 @@ export const projects: Project[] = [
   {
     slug: "ecommerce-affiliate-platform",
     industry: "D2C retail",
-    meta: "D2C retail · Thailand · 7 months",
+    meta: "D2C retail · Thailand",
     title: "E-commerce & affiliate platform",
-    summary: "Storefront, checkout and an affiliate engine that work alongside an existing back office.",
+    summary: "Storefront, checkout and an affiliate engine alongside an existing back office. Orders are matched to affiliates and commissions calculated and reported automatically, ready for an admin to pay out.",
     stats: [
-      { value: "Phases 1–3", label: "signed off by client" },
-      { value: "126", label: "backend test files" },
+      { value: "0", label: "manual steps from sale to payout-ready commission" },
+      { value: "4", label: "admin tasks left: approve affiliates, check bank details, set rates, send payouts" },
     ],
     steps: ALL_STEPS,
     diagram: {
@@ -96,12 +95,13 @@ export const projects: Project[] = [
   {
     slug: "headless-shopify-storefront",
     industry: "Food & beverage",
-    meta: "Food & beverage startup · Australia · 7 weeks",
+    meta: "Food & beverage startup · Australia",
     title: "Headless Shopify storefront",
     summary: "A fast custom storefront on Shopify with no separate backend to run or maintain.",
     stats: [
+      { value: "98/100", label: "Google Lighthouse speed score (desktop)" },
       { value: "~1 min", label: "from Shopify change to live site" },
-      { value: "38/38", label: "end-to-end tests pass" },
+      { value: "No developer", label: "needed to update products and content" },
     ],
     steps: ["requirements", "design", "build", "devops", "consulting"],
     diagram: {
@@ -114,7 +114,7 @@ export const projects: Project[] = [
   {
     slug: "etl-orchestration",
     industry: "Oil & Gas",
-    meta: "Oil & Gas · [MARKET] · [DURATION]",
+    meta: "Oil & Gas · Thailand",
     title: "Enterprise ETL orchestration on Azure",
     summary: "Data from several upstream systems consolidated into one analytics-ready store, with alerts and traceable logs.",
     stats: [
@@ -123,8 +123,7 @@ export const projects: Project[] = [
     ],
     steps: [],
     caseStudy: {
-      market: "[MARKET]",
-      duration: "[DURATION]",
+      market: "Thailand",
       summary:
         "Data from several operational and analytics systems, consolidated into one clean, analytics-ready store with predictable timing, alerts and traceable logs.",
       problemTitle: "Many sources, one deadline",
