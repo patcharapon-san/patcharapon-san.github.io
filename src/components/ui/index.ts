@@ -14,3 +14,5 @@ export { default as ProjectTile } from "./ProjectTile";
 export { default as WorkList } from "./WorkList";
 export { default as DemoCard } from "./DemoCard";
 export { default as ContactForm } from "./ContactForm";
+export { DemoGuide, useStepPlayer, guideSpot, GUIDE_STEP_MS } from "./DemoGuide";
+export type { DemoCaption, StepPlayer } from "./DemoGuide";

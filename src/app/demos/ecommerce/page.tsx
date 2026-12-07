@@ -1,20 +1,28 @@
 "use client";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { PageContainer, PageHeader } from "@/components/ui";
+import { useMemo, useState } from "react";
+import { DemoGuide, PageContainer, PageHeader, guideSpot, useStepPlayer } from "@/components/ui";
 import {
-    Box, Button, Chip, LinearProgress, Paper, Stack, Table, TableBody,
+    Box, Chip, Paper, Stack, Table, TableBody,
     TableCell, TableHead, TableRow, ToggleButton, ToggleButtonGroup, Typography,
 } from "@mui/material";
 import GridLegacy from "@mui/material/GridLegacy";
-import { PlayArrow, Pause, Replay, SkipNext, LockOutlined } from "@mui/icons-material";
+import { LockOutlined } from "@mui/icons-material";
 import { colorCombos } from "@/utils/colors";
 import FunnelChart from "@/components/charts/FunnelChart";
 import {
-    roles, funnelStages, funnelRunScript, campaignMix, incidents, REACH,
-    type RoleId, type RoleMeta, type ThreadEvent, type ThreadOutcome, type IncidentKind,
+    roles, funnelStages, funnelRunScript, funnelGuide, campaignMix, incidents, REACH,
+    type GuidePanel, type RoleId, type RoleMeta, type ThreadEvent, type ThreadOutcome, type IncidentKind,
 } from "@/data/ecommerceFunnel";
 
-const STEP_MS = 1500;
+const panelName: Record<GuidePanel, string> = {
+    metrics: "the numbers",
+    funnel: "the funnel",
+    threads: "the comment threads",
+    attribution: "Attribution",
+    fulfilment: "Fulfilment",
+    incidents: "Incidents handled",
+    log: "the event log",
+};
 
 const outcomeChip: Record<ThreadOutcome, { label: string; bg: string }> = {
     pending: { label: "In queue", bg: colorCombos.button.primary.background },
@@ -116,33 +124,15 @@ function metricsFor(role: RoleMeta, step: (typeof funnelRunScript)[number], myTh
 }
 
 export default function EcommerceFunnelDemo() {
-    const [stepIndex, setStepIndex] = useState(0);
-    const [playing, setPlaying] = useState(false);
+    const player = useStepPlayer(funnelRunScript.length);
+    const { stepIndex } = player;
     const [roleId, setRoleId] = useState<RoleId>("owner");
-
-    const lastIndex = funnelRunScript.length - 1;
     const step = funnelRunScript[stepIndex];
-    const atEnd = stepIndex >= lastIndex;
     const role = roles.find((r) => r.id === roleId)!;
-
-    useEffect(() => {
-        if (!playing) return;
-        const id = setInterval(() => {
-            setStepIndex((i) => {
-                if (i >= lastIndex) {
-                    setPlaying(false);
-                    return i;
-                }
-                return i + 1;
-            });
-        }, STEP_MS);
-        return () => clearInterval(id);
-    }, [playing, lastIndex]);
-
-    const reset = useCallback(() => {
-        setPlaying(false);
-        setStepIndex(0);
-    }, []);
+    const guide = funnelGuide[stepIndex];
+    const spot = (panel: GuidePanel) => guideSpot(panel, guide.lookAt);
+    const panelVisible = (panel: GuidePanel) =>
+        panel === "attribution" ? role.canSeeCampaign : panel === "fulfilment" ? role.canSeeWarehouse : true;
 
     // Threads seen so far, filtered to the role's scope
     const threads = useMemo(() => {
@@ -194,44 +184,19 @@ export default function EcommerceFunnelDemo() {
                         </Typography>
                     </Paper>
 
-                    {/* Controls */}
-                    <Paper sx={{ p: 3, mb: 4, bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}>
-                        <Stack direction={{ xs: "column", sm: "row" }} spacing={2} alignItems={{ xs: "stretch", sm: "center" }} sx={{ mb: 3 }}>
-                            <Button variant="contained" startIcon={playing ? <Pause /> : <PlayArrow />} onClick={() => (atEnd ? reset() : setPlaying((p) => !p))}>
-                                {playing ? "Pause" : atEnd ? "Replay day" : "Play day"}
-                            </Button>
-                            <Button
-                                variant="outlined"
-                                startIcon={<SkipNext />}
-                                disabled={atEnd}
-                                onClick={() => {
-                                    setPlaying(false);
-                                    setStepIndex((i) => Math.min(i + 1, lastIndex));
-                                }}
-                            >
-                                Step
-                            </Button>
-                            <Button variant="outlined" startIcon={<Replay />} disabled={stepIndex === 0} onClick={reset}>
-                                Reset
-                            </Button>
-                            <Box sx={{ flexGrow: 1 }} />
-                            <Stack direction="row" spacing={2} alignItems="baseline">
-                                <Typography variant="h5" sx={{ fontWeight: 700, color: colorCombos.text.title, fontFamily: "var(--font-jetbrains-mono), monospace" }}>
-                                    {step.clock}
-                                </Typography>
-                                <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1 }}>
-                                    post reach {REACH.toLocaleString()}
-                                </Typography>
-                            </Stack>
-                        </Stack>
-                        <LinearProgress variant="determinate" value={(stepIndex / lastIndex) * 100} sx={{ height: 8, borderRadius: 4 }} />
-                        <Typography variant="body2" sx={{ mt: 1, color: colorCombos.text.secondary_1 }}>
-                            Step {stepIndex + 1} of {funnelRunScript.length}
-                        </Typography>
-                    </Paper>
+                    <DemoGuide
+                        player={player}
+                        caption={guide}
+                        panelLabel={panelName[guide.lookAt]}
+                        hiddenNote={panelVisible(guide.lookAt) ? undefined : `${panelName[guide.lookAt]} is hidden for the ${role.name} role. Switch to Owner to see it.`}
+                        playLabel="Play day"
+                        replayLabel="Replay day"
+                        clock={step.clock}
+                        clockNote={`post reach ${REACH.toLocaleString()}`}
+                    />
 
                     {/* Role-scoped metrics */}
-                    <GridLegacy container spacing={3} sx={{ mb: 4 }}>
+                    <GridLegacy container spacing={3} id={spot("metrics").id} sx={{ mb: 4, ...spot("metrics").sx }}>
                         {tiles.map((t) => (
                             <GridLegacy item xs={6} md={3} key={t.label}>
                                 <Metric {...t} />
@@ -240,6 +205,7 @@ export default function EcommerceFunnelDemo() {
                     </GridLegacy>
 
                     {/* Funnel */}
+                    <Box id={spot("funnel").id} sx={{ ...spot("funnel").sx, mb: 4 }}>
                     <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
                         Conversion funnel
                     </Typography>
@@ -248,15 +214,17 @@ export default function EcommerceFunnelDemo() {
                             ? `Scoped to ${role.visibleStages.length} of ${funnelStages.length} stages for the ${role.name} role.`
                             : "Full pipeline, from comment capture to courier handover."}
                     </Typography>
-                    <Paper sx={{ p: 2, mb: 4, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary, overflowX: "auto" }}>
+                    <Paper sx={{ p: 2, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary, overflowX: "auto" }}>
                         <Box sx={{ minWidth: 900 }}>
                             <FunnelChart stages={visibleStages} counts={step.counts} width={900} />
                         </Box>
                     </Paper>
+                    </Box>
 
                     <GridLegacy container spacing={4}>
                         {/* Thread stream */}
                         <GridLegacy item xs={12} md={6}>
+                            <Box {...spot("threads")}>
                             <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
                                 {role.scope === "assigned" ? "My assigned threads" : "Comment threads"}
                             </Typography>
@@ -264,7 +232,7 @@ export default function EcommerceFunnelDemo() {
                                 {threads.length === 0 && (
                                     <Paper sx={{ p: 3, bgcolor: colorCombos.background.accent, border: `1px solid ${colorCombos.border.light}` }}>
                                         <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1 }}>
-                                            No threads yet - press Play to start the day.
+                                            No threads yet. Press Play day or Next to start.
                                         </Typography>
                                     </Paper>
                                 )}
@@ -300,16 +268,17 @@ export default function EcommerceFunnelDemo() {
                                     </Paper>
                                 ))}
                             </Stack>
+                            </Box>
                         </GridLegacy>
 
                         {/* Right column: role-specific panel + log */}
                         <GridLegacy item xs={12} md={6}>
                             {role.canSeeCampaign && (
-                                <>
+                                <Box id={spot("attribution").id} sx={{ ...spot("attribution").sx, mb: 4 }}>
                                     <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
                                         Attribution
                                     </Typography>
-                                    <Paper sx={{ mb: 4, bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}>
+                                    <Paper sx={{ bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}>
                                         <Table size="small">
                                             <TableHead>
                                                 <TableRow>
@@ -336,15 +305,15 @@ export default function EcommerceFunnelDemo() {
                                             </TableBody>
                                         </Table>
                                     </Paper>
-                                </>
+                                </Box>
                             )}
 
                             {role.canSeeWarehouse && (
-                                <>
+                                <Box id={spot("fulfilment").id} sx={{ ...spot("fulfilment").sx, mb: 4 }}>
                                     <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
                                         Fulfilment
                                     </Typography>
-                                    <Paper sx={{ p: 2, mb: 4, bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}>
+                                    <Paper sx={{ p: 2, bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}>
                                         <Stack spacing={1}>
                                             <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1 }}>
                                                 SKU-2210 stock remaining: <strong>{step.stockRemaining}</strong>
@@ -358,13 +327,14 @@ export default function EcommerceFunnelDemo() {
                                             </Typography>
                                         </Stack>
                                     </Paper>
-                                </>
+                                </Box>
                             )}
 
+                            <Box id={spot("incidents").id} sx={{ ...spot("incidents").sx, mb: 4 }}>
                             <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
                                 Incidents handled
                             </Typography>
-                            <Stack spacing={1.5} sx={{ mb: 4 }}>
+                            <Stack spacing={1.5}>
                                 {incidents.map((inc) => {
                                     const hit = seenIncidents.has(inc.kind);
                                     return (
@@ -387,7 +357,9 @@ export default function EcommerceFunnelDemo() {
                                     );
                                 })}
                             </Stack>
+                            </Box>
 
+                            <Box {...spot("log")}>
                             <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
                                 Event log
                             </Typography>
@@ -406,6 +378,7 @@ export default function EcommerceFunnelDemo() {
                                     ))}
                                 </Stack>
                             </Paper>
+                            </Box>
                         </GridLegacy>
                     </GridLegacy>
 

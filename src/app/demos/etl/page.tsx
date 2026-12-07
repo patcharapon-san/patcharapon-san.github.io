@@ -1,22 +1,26 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
-import { PageContainer, PageHeader } from "@/components/ui";
-import { Box, Button, Chip, LinearProgress, Paper, Stack, Typography } from "@mui/material";
+import { DemoGuide, PageContainer, PageHeader, guideSpot, useStepPlayer } from "@/components/ui";
+import { Box, Paper, Stack, Typography } from "@mui/material";
 import GridLegacy from "@mui/material/GridLegacy";
-import { PlayArrow, Pause, Replay, SkipNext } from "@mui/icons-material";
 import { colorCombos } from "@/utils/colors";
 import CaseStudy from "@/components/CaseStudy";
 import { etlCaseStudy } from "@/data/caseStudies";
 import EtlFlowDiagram from "@/components/diagrams/EtlFlowDiagram";
 import {
     etlRunScript,
+    etlGuide,
     SLA_DEADLINE,
+    type EtlGuidePanel,
     type EtlLogLevel,
     type EtlNodeState,
     type SlaStatus,
 } from "@/data/etlRun";
 
-const STEP_MS = 1500;
+const panelName: Record<EtlGuidePanel, string> = {
+    diagram: "the pipeline diagram",
+    metrics: "the numbers",
+    log: "the run log",
+};
 
 const stateLegend: { state: EtlNodeState; label: string; color: string }[] = [
     { state: "pending", label: "Pending", color: "var(--ds-status-idle)" },
@@ -52,32 +56,12 @@ const Metric = ({ label, value, color }: { label: string; value: string; color?:
 );
 
 export default function EtlDemo() {
-    const [stepIndex, setStepIndex] = useState(0);
-    const [playing, setPlaying] = useState(false);
-
-    const lastIndex = etlRunScript.length - 1;
+    const player = useStepPlayer(etlRunScript.length);
+    const { stepIndex } = player;
     const step = etlRunScript[stepIndex];
-    const atEnd = stepIndex >= lastIndex;
 
-    useEffect(() => {
-        if (!playing) return;
-        const id = setInterval(() => {
-            setStepIndex((i) => {
-                if (i >= lastIndex) {
-                    setPlaying(false);
-                    return i;
-                }
-                return i + 1;
-            });
-        }, STEP_MS);
-        return () => clearInterval(id);
-    }, [playing, lastIndex]);
-
-    const reset = useCallback(() => {
-        setPlaying(false);
-        setStepIndex(0);
-    }, []);
-
+    const guide = etlGuide[stepIndex];
+    const spot = (panel: EtlGuidePanel) => guideSpot(panel, guide.lookAt);
     const sla = slaDisplay[step.sla];
     const logEntries = etlRunScript.slice(0, stepIndex + 1).map((s, i) => ({ ...s.log, clock: s.clock, key: i })).reverse();
 
@@ -87,62 +71,35 @@ export default function EtlDemo() {
 
             <Box sx={{ py: { xs: 10, md: 14 } }}>
                 <PageContainer>
-                    {/* Controls */}
-                    <Paper sx={{ p: 3, mb: 4, bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}>
-                        <Stack direction={{ xs: "column", sm: "row" }} spacing={2} alignItems={{ xs: "stretch", sm: "center" }} sx={{ mb: 3 }}>
-                            <Button
-                                variant="contained"
-                                startIcon={playing ? <Pause /> : <PlayArrow />}
-                                onClick={() => (atEnd ? reset() : setPlaying((p) => !p))}
-                            >
-                                {playing ? "Pause" : atEnd ? "Run again" : "Play run"}
-                            </Button>
-                            <Button
-                                variant="outlined"
-                                startIcon={<SkipNext />}
-                                disabled={atEnd}
-                                onClick={() => {
-                                    setPlaying(false);
-                                    setStepIndex((i) => Math.min(i + 1, lastIndex));
-                                }}
-                            >
-                                Step
-                            </Button>
-                            <Button variant="outlined" startIcon={<Replay />} disabled={stepIndex === 0} onClick={reset}>
-                                Reset
-                            </Button>
-
-                            <Box sx={{ flexGrow: 1 }} />
-
-                            <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", gap: 1 }}>
-                                {stateLegend.map((s) => (
-                                    <Chip
-                                        key={s.state}
-                                        label={s.label}
-                                        size="small"
-                                        variant="outlined"
-                                        icon={<Box sx={{ width: 10, height: 10, borderRadius: "50%", backgroundColor: s.color, ml: 1 }} />}
-                                        sx={{ borderColor: colorCombos.border.light, color: colorCombos.text.secondary_1 }}
-                                    />
-                                ))}
-                            </Stack>
-                        </Stack>
-
-                        <LinearProgress variant="determinate" value={(stepIndex / lastIndex) * 100} sx={{ height: 8, borderRadius: 4 }} />
-                        <Typography variant="body2" sx={{ mt: 1, color: colorCombos.text.secondary_1 }}>
-                            Step {stepIndex + 1} of {etlRunScript.length}
-                        </Typography>
-                    </Paper>
+                    <DemoGuide
+                        player={player}
+                        caption={guide}
+                        panelLabel={panelName[guide.lookAt]}
+                        playLabel="Play run"
+                        replayLabel="Run again"
+                        clock={step.clock}
+                        clockNote={`deadline ${SLA_DEADLINE}`}
+                    />
 
                     {/* Diagram */}
-                    <Paper sx={{ p: 2, mb: 4, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary, overflowX: "auto" }}>
-                        <Box sx={{ minWidth: 1100 }}>
-                            <EtlFlowDiagram states={step.states} width={1100} height={420} />
-                        </Box>
-                    </Paper>
+                    <Box id={spot("diagram").id} sx={{ ...spot("diagram").sx, mb: 4 }}>
+                        <Paper sx={{ p: 2, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary, overflowX: "auto" }}>
+                            <Box sx={{ minWidth: 1100 }}>
+                                <EtlFlowDiagram states={step.states} width={1100} height={420} />
+                            </Box>
+                        </Paper>
+                        <Stack direction="row" sx={{ flexWrap: "wrap", gap: 2.5, mt: 1.5 }}>
+                            {stateLegend.map((s) => (
+                                <Box key={s.state} sx={{ display: "inline-flex", alignItems: "center", gap: 1, fontSize: "0.8125rem", color: "text.secondary" }}>
+                                    <Box sx={{ width: 10, height: 10, borderRadius: "50%", backgroundColor: s.color }} />
+                                    {s.label}
+                                </Box>
+                            ))}
+                        </Stack>
+                    </Box>
 
                     {/* Metrics */}
-                    <GridLegacy container spacing={3} sx={{ mb: 4 }}>
+                    <GridLegacy container spacing={3} id={spot("metrics").id} sx={{ mb: 4, ...spot("metrics").sx }}>
                         <GridLegacy item xs={6} md={3}>
                             <Metric label={`Pipeline clock (SLA ${SLA_DEADLINE})`} value={step.clock} />
                         </GridLegacy>
@@ -158,13 +115,13 @@ export default function EtlDemo() {
                     </GridLegacy>
 
                     {/* Run log */}
+                    <Box id={spot("log").id} sx={{ ...spot("log").sx, mb: 5 }}>
                     <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
                         Run log
                     </Typography>
                     <Paper
                         sx={{
                             p: 2,
-                            mb: 5,
                             maxHeight: 320,
                             overflowY: "auto",
                             bgcolor: colorCombos.background.primary,
@@ -185,6 +142,7 @@ export default function EtlDemo() {
                             ))}
                         </Stack>
                     </Paper>
+                    </Box>
 
                     {/* What the run demonstrates */}
                     <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
