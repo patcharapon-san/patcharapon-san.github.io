@@ -54,7 +54,7 @@ Browser form ──POST JSON──▶ Cloudflare Worker /contact ──Resend AP
 - Email: sent to the owner with `reply_to` set to the visitor, so a reply goes straight to them.
 - Sender: Resend's test sender `onboarding@resend.dev`. The site stays on `patcharapon-san.github.io`, which can't be verified in Resend, and the test sender delivers only to the Resend account's email. That is the receiving inbox, so it fits.
 - Receiving inbox: the owner's Resend account email, stored only as the Worker secret `TO_EMAIL`. Not shown on the site or written in the repo.
-- Public contact email (site footer, `mailto:` fallback, owner's replies to clients): the owner's client-facing Gmail address.
+- Public contact email (site footer, `mailto:` fallback, owner's replies to clients): `p.sangsartra@gmail.com` (confirmed 2026-12-07).
 - No confirmation email to visitors: the test sender can't send to other addresses. The form shows an on-screen confirmation instead. A custom domain later would allow one.
 - Effort: about 1 day (Worker, form component, Turnstile, tests). Worker done: `workers/contact/` (11 tests pass).
 
@@ -112,6 +112,6 @@ Every page uses `PageHeader` → `Section`s → closing contact call to action. 
 ## Open decisions (owner)
 
 1. Look: pick from 2 options in week 1–2.
-2. Contact form: confirm the public email spelling (footer shows a different one).
+2. Contact form: deploy the Worker with the owner (Resend key as secret).
 
 Decided: form via Resend (2026-12-07) · industries as above (2026-12-07) · 3 unused images deleted (2026-12-07; `public/` now 640 KB).
