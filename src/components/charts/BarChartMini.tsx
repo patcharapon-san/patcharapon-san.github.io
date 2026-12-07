@@ -12,7 +12,7 @@ export default function BarChartMini({
   data,
   width = 180,
   height = 60,
-  barColor = "#26a69a",
+  barColor = "var(--ds-chart1)",
 }: BarChartMiniProps) {
   if (!data.length) return null;
   const max = Math.max(...data) || 1;

@@ -39,7 +39,7 @@ export function Tag({ children, tone = "soft" }: { children: ReactNode; tone?: "
         fontWeight: 600,
         lineHeight: 1.6,
         px: 2,
-        borderRadius: `${radius.full}px`,
+        borderRadius: `${radius.sm}px`,
         ...(tone === "soft"
           ? { bgcolor: ds("primarySoft"), color: "primary.main" }
           : { border: 1, borderColor: "divider", color: "text.secondary", fontWeight: 400 }),
@@ -66,7 +66,7 @@ export function TagList({ items, tone }: { items: string[]; tone?: "soft" | "out
 export function Stat({ value, label }: { value: ReactNode; label: ReactNode }) {
   return (
     <Box>
-      <Typography sx={{ fontWeight: 700, fontSize: "1.25rem", lineHeight: 1.3 }}>{value}</Typography>
+      <Typography sx={{ fontFamily: "var(--font-space-grotesk), var(--font-inter), sans-serif", fontWeight: 700, fontSize: "1.3125rem", lineHeight: 1.3 }}>{value}</Typography>
       <Typography variant="body2" sx={{ color: "text.secondary", fontSize: "0.8125rem" }}>
         {label}
       </Typography>
@@ -75,11 +75,12 @@ export function Stat({ value, label }: { value: ReactNode; label: ReactNode }) {
 }
 
 /** Placeholder / visual area at the top of a card. */
-export function Thumb({ children, height = 150 }: { children?: ReactNode; height?: number }) {
+export function Thumb({ children, height = 150 }: { children?: ReactNode; height?: number | "auto" }) {
   return (
     <Box
       sx={{
         height,
+        minHeight: 150,
         borderRadius: `${radius.md}px`,
         background: ds("thumbBg"),
         display: "grid",

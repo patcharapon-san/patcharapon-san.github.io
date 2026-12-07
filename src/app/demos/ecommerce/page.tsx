@@ -1,8 +1,8 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import HeroSection from "@/components/HeroSection";
+import { PageContainer, PageHeader } from "@/components/ui";
 import {
-    Box, Button, Chip, Container, LinearProgress, Paper, Stack, Table, TableBody,
+    Box, Button, Chip, LinearProgress, Paper, Stack, Table, TableBody,
     TableCell, TableHead, TableRow, ToggleButton, ToggleButtonGroup, Typography,
 } from "@mui/material";
 import GridLegacy from "@mui/material/GridLegacy";
@@ -60,7 +60,7 @@ const Metric = ({ label, value, locked }: { label: string; value?: string; locke
             </>
         ) : (
             <>
-                <Typography variant="h4" sx={{ fontWeight: 700, color: colorCombos.text.title }}>
+                <Typography variant="h4" sx={{ fontWeight: 700, fontFamily: "var(--font-space-grotesk), sans-serif", color: colorCombos.text.title }}>
                     {value}
                 </Typography>
                 <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1 }}>
@@ -168,16 +168,10 @@ export default function EcommerceFunnelDemo() {
 
     return (
         <>
-            <HeroSection
-                title="Social Commerce Funnel Demo"
-                subtitle="Comments on a campaign post converting into orders - and the same day seen through four different roles, each scoped to what it is allowed to see."
-                backgroundImage="/work-station-5.webp"
-                backgroundImageAlt="Work Station"
-                textAlign="center"
-            />
+            <PageHeader back={{ href: "/demos", label: "All demos" }} eyebrow="Live demo · sample data" title="Social commerce funnel" intro="Comments on a campaign post converting into orders - and the same day seen through four different roles, each scoped to what it is allowed to see." />
 
-            <Box sx={{ py: 6, bgcolor: colorCombos.background.primary }}>
-                <Container>
+            <Box sx={{ py: { xs: 10, md: 14 } }}>
+                <PageContainer>
                     {/* Role switcher */}
                     <Paper sx={{ p: 3, mb: 4, bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}>
                         <Typography variant="overline" sx={{ color: colorCombos.text.secondary_1, fontWeight: 700 }}>
@@ -222,7 +216,7 @@ export default function EcommerceFunnelDemo() {
                             </Button>
                             <Box sx={{ flexGrow: 1 }} />
                             <Stack direction="row" spacing={2} alignItems="baseline">
-                                <Typography variant="h5" sx={{ fontWeight: 700, color: colorCombos.text.title, fontFamily: "monospace" }}>
+                                <Typography variant="h5" sx={{ fontWeight: 700, color: colorCombos.text.title, fontFamily: "var(--font-jetbrains-mono), monospace" }}>
                                     {step.clock}
                                 </Typography>
                                 <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1 }}>
@@ -246,8 +240,8 @@ export default function EcommerceFunnelDemo() {
                     </GridLegacy>
 
                     {/* Funnel */}
-                    <Typography variant="h5" sx={{ fontWeight: 700, mb: 1, color: colorCombos.text.title }}>
-                        Conversion Funnel
+                    <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
+                        Conversion funnel
                     </Typography>
                     <Typography variant="body2" sx={{ mb: 2, color: colorCombos.text.secondary_1 }}>
                         {role.visibleStages.length < funnelStages.length
@@ -263,8 +257,8 @@ export default function EcommerceFunnelDemo() {
                     <GridLegacy container spacing={4}>
                         {/* Thread stream */}
                         <GridLegacy item xs={12} md={6}>
-                            <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, color: colorCombos.text.title }}>
-                                {role.scope === "assigned" ? "My Assigned Threads" : "Comment Threads"}
+                            <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
+                                {role.scope === "assigned" ? "My assigned threads" : "Comment threads"}
                             </Typography>
                             <Stack spacing={2}>
                                 {threads.length === 0 && (
@@ -312,7 +306,7 @@ export default function EcommerceFunnelDemo() {
                         <GridLegacy item xs={12} md={6}>
                             {role.canSeeCampaign && (
                                 <>
-                                    <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, color: colorCombos.text.title }}>
+                                    <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
                                         Attribution
                                     </Typography>
                                     <Paper sx={{ mb: 4, bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}>
@@ -347,7 +341,7 @@ export default function EcommerceFunnelDemo() {
 
                             {role.canSeeWarehouse && (
                                 <>
-                                    <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, color: colorCombos.text.title }}>
+                                    <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
                                         Fulfilment
                                     </Typography>
                                     <Paper sx={{ p: 2, mb: 4, bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}>
@@ -367,8 +361,8 @@ export default function EcommerceFunnelDemo() {
                                 </>
                             )}
 
-                            <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, color: colorCombos.text.title }}>
-                                Incidents Handled
+                            <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
+                                Incidents handled
                             </Typography>
                             <Stack spacing={1.5} sx={{ mb: 4 }}>
                                 {incidents.map((inc) => {
@@ -394,8 +388,8 @@ export default function EcommerceFunnelDemo() {
                                 })}
                             </Stack>
 
-                            <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, color: colorCombos.text.title }}>
-                                Event Log
+                            <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
+                                Event log
                             </Typography>
                             <Paper sx={{ p: 2, maxHeight: 300, overflowY: "auto", bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}>
                                 <Stack spacing={1.5}>
@@ -417,8 +411,8 @@ export default function EcommerceFunnelDemo() {
 
                     {/* Explanation */}
                     <Box sx={{ mt: 6 }}>
-                        <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, color: colorCombos.text.title }}>
-                            Why This Funnel Is Different
+                        <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
+                            Why this funnel is different
                         </Typography>
                         <Typography variant="body1" sx={{ color: colorCombos.text.secondary_1, mb: 2 }}>
                             A normal storefront funnel starts with a visit. This one starts with a <strong>comment</strong>, and that changes
@@ -450,7 +444,7 @@ export default function EcommerceFunnelDemo() {
                             </Typography>
                         </Paper>
                     </Box>
-                </Container>
+                </PageContainer>
             </Box>
         </>
     );

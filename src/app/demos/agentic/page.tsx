@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import HeroSection from "@/components/HeroSection";
-import { Box, Button, Chip, Container, LinearProgress, Paper, Stack, Typography } from "@mui/material";
+import { PageContainer, PageHeader } from "@/components/ui";
+import { Box, Button, Chip, LinearProgress, Paper, Stack, Typography } from "@mui/material";
 import GridLegacy from "@mui/material/GridLegacy";
 import { PlayArrow, Pause, Replay, SkipNext } from "@mui/icons-material";
 import { colorCombos } from "@/utils/colors";
@@ -34,7 +34,7 @@ const logColor: Record<LogLevel, string> = {
 
 const Metric = ({ label, value }: { label: string; value: string }) => (
     <Paper sx={{ p: 2, textAlign: "center", height: "100%", bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}>
-        <Typography variant="h4" sx={{ fontWeight: 700, color: colorCombos.text.title }}>
+        <Typography variant="h4" sx={{ fontWeight: 700, fontFamily: "var(--font-space-grotesk), sans-serif", color: colorCombos.text.title }}>
             {value}
         </Typography>
         <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1 }}>
@@ -79,16 +79,10 @@ export default function AgenticDemo() {
 
     return (
         <>
-            <HeroSection
-                title="Agentic Workflow Demo"
-                subtitle="How a single task moves through a multi-agent pipeline: planning, parallel execution, a review gate, and the retry loop when work is rejected."
-                backgroundImage="/work-station-2.webp"
-                backgroundImageAlt="Work Station"
-                textAlign="center"
-            />
+            <PageHeader back={{ href: "/demos", label: "All demos" }} eyebrow="Live demo · sample data" title="Agentic workflow" intro="How a single task moves through a multi-agent pipeline: planning, parallel execution, a review gate, and the retry loop when work is rejected." />
 
-            <Box sx={{ py: 6, bgcolor: colorCombos.background.primary }}>
-                <Container>
+            <Box sx={{ py: { xs: 10, md: 14 } }}>
+                <PageContainer>
                     {/* Controls */}
                     <Paper sx={{ p: 3, mb: 4, bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}>
                         <Stack direction={{ xs: "column", sm: "row" }} spacing={2} alignItems={{ xs: "stretch", sm: "center" }} sx={{ mb: 3 }}>
@@ -168,7 +162,7 @@ export default function AgenticDemo() {
                     <GridLegacy container spacing={3}>
                         {/* Agent roster */}
                         <GridLegacy item xs={12} md={6}>
-                            <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, color: colorCombos.text.title }}>
+                            <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
                                 Agents
                             </Typography>
                             <Stack spacing={2}>
@@ -180,7 +174,7 @@ export default function AgenticDemo() {
                                             sx={{ p: 2, bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}
                                         >
                                             <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 0.5 }}>
-                                                <Typography variant="h6" sx={{ fontWeight: 600, color: colorCombos.text.primary }}>
+                                                <Typography variant="h3" sx={{ fontSize: "1.0625rem" }}>
                                                     {agent.name}
                                                 </Typography>
                                                 <Chip
@@ -200,8 +194,8 @@ export default function AgenticDemo() {
 
                         {/* Activity log */}
                         <GridLegacy item xs={12} md={6}>
-                            <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, color: colorCombos.text.title }}>
-                                Orchestration Log
+                            <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
+                                Orchestration log
                             </Typography>
                             <Paper
                                 sx={{
@@ -237,8 +231,8 @@ export default function AgenticDemo() {
 
                     {/* Explanation */}
                     <Box sx={{ mt: 6 }}>
-                        <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, color: colorCombos.text.title }}>
-                            What This Pattern Solves
+                        <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
+                            What this pattern solves
                         </Typography>
                         <Typography variant="body1" sx={{ color: colorCombos.text.secondary_1, mb: 2 }}>
                             Handing a whole feature to a single agent tends to fail quietly: the work is plausible but unverified.
@@ -261,7 +255,7 @@ export default function AgenticDemo() {
                             </Typography>
                         </Paper>
                     </Box>
-                </Container>
+                </PageContainer>
             </Box>
         </>
     );

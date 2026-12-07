@@ -14,7 +14,8 @@ export type FunnelChartProps = {
 // count and step conversion on the right. Bars are scaled against the first visible
 // stage so the funnel still reads correctly when a role only sees part of it.
 
-const BAR_FILLS = ["#1976d2", "#1e88e5", "#26a69a", "#43a047", "#66bb6a", "#7cb342", "#9ccc65"];
+// Navy fading into cognac down the funnel (version 3 tokens, follows dark mode).
+const BAR_FILLS = [100, 85, 70, 55, 40, 25, 10].map((p) => `color-mix(in srgb, var(--ds-primary) ${p}%, var(--ds-highlight))`);
 
 const ROW_H = 54;
 const LABEL_W = 190;
@@ -28,7 +29,7 @@ export default function FunnelChart({ stages, counts, width = 900 }: FunnelChart
 
     return (
         <svg width={width} height={height} role="img" aria-label="Comment-to-order conversion funnel">
-            <rect x={0} y={0} width={width} height={height} fill="#ffffff" />
+            <rect x={0} y={0} width={width} height={height} fill="var(--ds-surface)" />
 
             {stages.map((stage, i) => {
                 const count = counts[stage.id];
@@ -42,10 +43,10 @@ export default function FunnelChart({ stages, counts, width = 900 }: FunnelChart
 
                 return (
                     <g key={stage.id}>
-                        <text x={8} y={barY + barH / 2 - 5} fontSize={13} fontWeight={700} fill="#0f172a" dominantBaseline="middle">
+                        <text x={8} y={barY + barH / 2 - 5} fontSize={13} fontWeight={700} fill="var(--ds-text)" dominantBaseline="middle">
                             {stage.label}
                         </text>
-                        <text x={8} y={barY + barH / 2 + 10} fontSize={10} fill="#6b7280" dominantBaseline="middle">
+                        <text x={8} y={barY + barH / 2 + 10} fontSize={10} fill="var(--ds-text-muted)" dominantBaseline="middle">
                             {stage.note.length > 34 ? `${stage.note.slice(0, 33)}…` : stage.note}
                         </text>
 
@@ -56,13 +57,13 @@ export default function FunnelChart({ stages, counts, width = 900 }: FunnelChart
                             y={barY + barH / 2 - 5}
                             fontSize={15}
                             fontWeight={700}
-                            fill="#0f172a"
+                            fill="var(--ds-text)"
                             dominantBaseline="middle"
                         >
                             {count.toLocaleString()}
                         </text>
                         {retained !== null && (
-                            <text x={width - COUNT_W + 12} y={barY + barH / 2 + 11} fontSize={11} fill="#6b7280" dominantBaseline="middle">
+                            <text x={width - COUNT_W + 12} y={barY + barH / 2 + 11} fontSize={11} fill="var(--ds-text-muted)" dominantBaseline="middle">
                                 {`${retained}% of previous`}
                             </text>
                         )}

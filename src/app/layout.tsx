@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import "./globals.css";
 import ClientThemeProvider from '../components/ClientThemeProvider';
 import TokenStyles from "@/design/TokenStyles";
 import { COLOR_SCHEME_ATTRIBUTE } from "@/design/theme";
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import SiteNav from "@/components/ui/SiteNav";
+import SiteFooter from "@/components/ui/SiteFooter";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -20,19 +21,16 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const websiteName = "Patcharapon Sangsatra Portfolio";
-
-const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Skills & Technologies", href: "/skills" },
-  { label: "Project Portfolio", href: "/project-portfolio" },
-  { label: "Showcase", href: "/showcase" },
-  { label: "About", href: "/about" },
-];
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Patcharapon Sangsatra - Full Stack Developer Portfolio",
-  description: "Full Stack Developer specializing in web development, enterprise solutions, and modern technologies. Explore projects in React, Next.js, .NET, and more.",
+  title: "Patcharapon Sangsatra · Freelance developer & technical consultant",
+  description: "One person for the whole project: requirements, design, build, deployment and audit. For businesses in Thailand, Australia and beyond.",
   keywords: ["Full Stack Developer", "React Developer", "Next.js", ".NET Developer", "Web Development", "Portfolio", "Patcharapon Sangsatra"],
   authors: [{ name: "Patcharapon Sangsatra" }],
   creator: "Patcharapon Sangsatra",
@@ -86,13 +84,15 @@ export default function RootLayout({
       <head>
         <TokenStyles />
       </head>
-      <body className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}>
+      <body className={`${inter.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} antialiased`}>
         <InitColorSchemeScript attribute={COLOR_SCHEME_ATTRIBUTE} defaultMode="light" />
-        <ClientThemeProvider>
-          <Navbar title={websiteName} navLinks={navLinks} />
-          {children}
-          <Footer title={websiteName} />
-        </ClientThemeProvider>
+        <AppRouterCacheProvider>
+          <ClientThemeProvider>
+            <SiteNav />
+            <main>{children}</main>
+            <SiteFooter />
+          </ClientThemeProvider>
+        </AppRouterCacheProvider>
       </body>
     </html>
   );

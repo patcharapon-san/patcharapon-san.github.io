@@ -62,7 +62,7 @@ Owner setup: Resend + Cloudflare accounts ✓ (2026-12-07). Still needed at depl
 
 ## Design system
 
-One source of truth for theme and page standards. The look (colors, fonts) is still open; the system is built with placeholder values so the final choice only changes token values.
+One source of truth for theme and page standards. Look chosen 2026-12-07: **Version 3, navy + cognac** (replaced Version 2, indigo, the same day). Navy `#1B2A4A` carries actions (buttons, links); cognac `#9A5228` marks highlights (eyebrow labels, headline accent, section numbers). Dark mode: navy page `#0C1220`, periwinkle `#9DB4F0` actions, copper `#E0A270` highlights. Warm paper background, flat hero, hard offset shadows, squarer corners (radius 4/6/8/12), numbered sections on a ruled line, and one full-width navy band per page at most. Space Grotesk headings, Inter body, JetBrains Mono labels. Every page was designed on the design canvas before the build.
 
 ### Tokens — `src/design/tokens.ts`
 
@@ -91,7 +91,12 @@ Tokens feed both the MUI theme (`createTheme`) and Tailwind (CSS variables in `g
 | `Stat` | number + label (verified facts only) |
 | `StepFlow` | the 5-step delivery flow on Home |
 | `DemoFrame` | wraps an interactive demo; loads on click to keep pages fast |
-| `Navbar`, `Footer` | rebuilt on tokens; "Start a project" button |
+| `SiteNav`, `SiteFooter` | header and footer on every page; "Start a project" button; footer call to action hidden on `/contact` |
+| `HeroDemo` | Home hero: step-by-step comment → order demo |
+| `FlowDiagram`, `PipelineDiagram`, `IndustryTiles` | card diagrams and industry tiles |
+| `WorkList` | Work page filters by step and industry, kept in the URL |
+| `DemoCard` | demo card that loads its preview on click |
+| `ContactForm` | project form → contact Worker; Turnstile + honeypot; stays disabled until the page is ready |
 | `FormField` | input, textarea, select with label + error |
 | `PageHeader` | page title + intro |
 
@@ -105,12 +110,18 @@ Every page uses `PageHeader` → `Section`s → closing contact call to action. 
 |---|---|
 | 1 (7–11 Dec) | Images optimised ✓ · starter files removed ✓ · site map ✓ · Home wireframe ✓ · 2 look options ✓ (`docs/mockups/`) |
 | 2 (14–18 Dec) | Tokens + components ✓ (started early, 7 Dec; see `docs/design-system.md`) · Home mockup for approval |
-| 3 (21–24 Dec) | Home, Work + case studies, Services, Contact + Resend Worker |
-| 4 (28 Dec–5 Jan) | About, Demos, redirects, sitemap/robots/404, speed + mobile checks |
+| 3 (21–24 Dec) | Home, Work + case studies, Services, Contact + Resend Worker ✓ (built early, 7 Dec) |
+| 4 (28 Dec–5 Jan) | About ✓, Demos page ✓, redirects ✓ (7 Dec) · `/demos/*` pages restyled ✓ (7 Dec) · sitemap/robots/404 · speed + mobile checks |
 | Launch | Owner review and fixes, then deploy with owner OK |
 
 ## Open decisions (owner)
 
-2. Contact form: backend done; form UI in week 3.
+2. Contact form: backend and form UI done; needs the Worker deployed and the Turnstile site key before it can send.
+3. Content still needed from the owner (shown on the site as `[…]` placeholders):
+   - ETL case study: market, duration, steps covered.
+   - Past projects (visa processing, production tracking, recruitment): steps covered.
+   - Portrait photo for About (WebP, in `public/`).
+   - Confirm "Building software since 2015" on About.
+4. Clean-up done (2026-12-07): old components (`Navbar`, `Footer`, `HeroSection`, galleries and others), unused data files, the old blue colour palette and 13 unused images were removed.
 
-Decided: Look A with Look B as dark mode; Home demos = Social commerce funnel + ETL pipeline run (2026-12-07) · form via Resend (2026-12-07) · industries as above (2026-12-07) · 3 unused images deleted (2026-12-07; `public/` now 640 KB).
+Decided: Look A with Look B as dark mode; Home demos = Social commerce funnel + ETL pipeline run (2026-12-07) · form via Resend (2026-12-07) · industries as above (2026-12-07) · 3 unused images deleted (2026-12-07; `public/` now 640 KB) · look = Version 3, navy + cognac (2026-12-07; replaced Version 2) · `@mui/material-nextjs` added to fix style hydration (2026-12-07).

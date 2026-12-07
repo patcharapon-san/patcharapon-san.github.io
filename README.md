@@ -93,60 +93,45 @@ npm run lint        # Run ESLint
 
 ```
 patcharapon-san.github.io/
-├── 📁 public/                          # Static assets
-│   ├── 🖼️ *.png, *.jpg                 # Project images and screenshots
-│   └── 🖼️ *.svg                        # Icons and logos
+├── 📁 public/                          # Static assets (WebP images, og-image)
 ├── 📁 src/
 │   ├── 📁 app/                         # Next.js App Router pages
-│   │   ├── 📄 layout.tsx               # Root layout with navigation
-│   │   ├── 📄 globals.css              # Global styles and CSS variables
-│   │   ├── 🏠 page.tsx                 # Home page - landing with competencies
-│   │   ├── 📁 skills/
-│   │   │   └── 📄 page.tsx             # Technical skills, technologies, achievements
-│   │   ├── 📁 about/
-│   │   │   └── 📄 page.tsx             # Professional journey and experience
-│   │   └── 📁 project-portfolio/
-│   │       ├── 📄 page.tsx             # Portfolio hub with category overview
-│   │       ├── 📁 enterprise-solutions/
-│   │       │   └── 📄 page.tsx         # AWS Lambda, Government systems
-│   │       ├── 📁 web-platforms/
-│   │       │   └── 📄 page.tsx         # E-commerce, Marketing platforms
-│   │       └── 📁 desktop-systems/
-│   │           └── 📄 page.tsx         # WPF, Manufacturing systems
-│   ├── 📁 components/                  # Reusable React components
-│   │   ├── 🧭 Navbar.tsx               # Main navigation with responsive design
-│   │   ├── 🧭 PortfolioNavigation.tsx  # Portfolio breadcrumb navigation
-│   │   ├── 🎯 HeroSection.tsx          # Primary hero component
-│   │   ├── 🎯 HeroSection2.tsx         # Alternative hero layout
-│   │   ├── 📝 ContentFullWidth.tsx     # Full-width content blocks
-│   │   ├── 🖼️ Gallery2xN.tsx           # 2-column responsive gallery
-│   │   ├── 🖼️ Gallery3xN.tsx           # 3-column responsive gallery
-│   │   ├── 🖼️ LargeImage.tsx           # Optimized image component
-│   │   ├── 📞 CallToAction.tsx         # CTA sections with contact forms
-│   │   ├── 🎨 ClientThemeProvider.tsx  # Material-UI theme configuration
-│   │   └── 🦶 Footer.tsx               # Site footer with links
-│   └── 📁 utils/
-│       └── 🎨 colors.ts                # Centralized color palette system
+│   │   ├── 📄 layout.tsx               # Root layout: fonts, theme, SiteNav, SiteFooter
+│   │   ├── 📄 globals.css              # Tailwind import and design-token colours
+│   │   ├── 🏠 page.tsx                 # Home
+│   │   ├── 📁 services/                # Services
+│   │   ├── 📁 work/                    # Work list (filter by step and industry)
+│   │   │   └── 📁 [slug]/              # Case study pages
+│   │   ├── 📁 demos/                   # Demo list + agentic, dashboard, ecommerce, etl demos
+│   │   ├── 📁 about/                   # About (skills merged in)
+│   │   ├── 📁 contact/                 # Contact form (sends through the contact Worker)
+│   │   ├── 📁 design-system/           # Living reference of tokens and components
+│   │   └── 📁 skills/, showcase/, project-portfolio/   # Redirects from old URLs
+│   ├── 📁 design/                      # tokens.ts (single source of truth), theme.ts, TokenStyles
+│   ├── 📁 components/
+│   │   ├── 📁 ui/                      # Design-system components (SiteNav, Section, ProjectCard, ...)
+│   │   ├── 📁 charts/                  # Small SVG charts used by the demos
+│   │   ├── 📁 diagrams/                # ETL and agent flow diagrams
+│   │   ├── 📄 CaseStudy.tsx            # Case study block on the ETL demo
+│   │   └── 📄 ClientThemeProvider.tsx  # MUI theme provider (light/dark)
+│   ├── 📁 data/                        # Page content (projects, services, demos, about)
+│   ├── 📁 config/                      # Contact form endpoint and keys (public values only)
+│   └── 📁 utils/colors.ts              # Token-based colour helper for the demo pages
+├── 📁 workers/contact/                 # Cloudflare Worker that sends the form through Resend
+├── 📁 docs/                            # Revamp plan and design-system notes
 ├── ⚙️ next.config.ts                   # Next.js configuration for static export
-├── ⚙️ package.json                     # Dependencies and scripts
-├── ⚙️ tsconfig.json                   # TypeScript configuration
 └── 📖 README.md                       # This file
 ```
 
 ## 🎨 Design System
 
-### Color Palette
-The project uses a comprehensive color system defined in `src/utils/colors.ts`:
-- **Primary**: Blue tones for main branding and CTAs
-- **Secondary**: Gray tones for supporting content
-- **Accent**: Purple tones for highlights and special elements
-- **Semantic**: Success, warning, error, and info colors
+Version 3, "navy + cognac" (chosen 2026-12-07). All colours, type, spacing and radii live in
+`src/design/tokens.ts` and reach MUI (`theme.ts`) and plain CSS (`--ds-*` variables) from there.
 
-### Component Library
-- **Galleries**: Responsive project showcases (2x2, 3x3 layouts)
-- **Hero Sections**: Multiple variants for different page types
-- **Navigation**: Consistent navigation with breadcrumbs for portfolio
-- **Content Blocks**: Full-width content sections with image support
+- **Light:** warm paper background, navy for buttons and links, cognac for highlights.
+- **Dark:** navy page, periwinkle for actions, copper for highlights.
+- **Type:** Space Grotesk headings, Inter body text, JetBrains Mono labels.
+- **Components:** `src/components/ui/`; see `/design-system` in the running site and `docs/design-system.md`.
 
 ## 🚀 Deployment
 

@@ -1,0 +1,210 @@
+/**
+ * Projects for Home, Work and case studies.
+ * Anonymised: industry + market only. Every number here comes from the owner.
+ * `[ ... ]` values are placeholders the owner still has to supply.
+ */
+import type { Industry } from "./site";
+
+export type DeliveryStep = "requirements" | "design" | "build" | "devops" | "audit" | "consulting";
+
+export const DELIVERY_STEPS: DeliveryStep[] = ["requirements", "design", "build", "devops", "audit", "consulting"];
+
+export const STEP_LABEL: Record<DeliveryStep, string> = {
+  requirements: "Req",
+  design: "Design",
+  build: "Build",
+  devops: "DevOps",
+  audit: "Audit",
+  consulting: "Consult",
+};
+
+export interface CaseStudy {
+  market: string;
+  duration: string;
+  summary: string;
+  problemTitle: string;
+  problemIntro: string;
+  problems: string[];
+  builtTitle: string;
+  built: string;
+  /** Pipeline nodes for the diagram; `key` nodes are highlighted. */
+  flow: { title: string; text: string; key?: boolean }[];
+  flowNote: string;
+  resultTitle: string;
+  results: string[];
+  feedback?: string;
+  highlights: { value: string; label: string }[];
+  stack: string[];
+  demoHref?: string;
+}
+
+export interface Project {
+  slug: string;
+  industry: Industry;
+  past?: boolean;
+  meta: string;
+  title: string;
+  summary: string;
+  stats: { value: string; label: string }[];
+  /** Empty = not supplied by the owner yet. */
+  steps: DeliveryStep[];
+  /** Simple top-to-bottom diagram for the card; index of the highlighted node. */
+  diagram?: { nodes: string[]; key: number; label: string };
+  featured?: boolean;
+  caseStudy?: CaseStudy;
+}
+
+const ALL_STEPS: DeliveryStep[] = ["requirements", "design", "build", "devops", "audit", "consulting"];
+
+export const projects: Project[] = [
+  {
+    slug: "social-commerce-inbox",
+    industry: "Beauty retail",
+    meta: "Beauty & retail brand group · Thailand · 12 months",
+    title: "Social-commerce inbox & order automation",
+    summary: "Chats from Facebook, TikTok Shop and LINE in one inbox. Comments on posts and Lives turn into orders automatically.",
+    stats: [
+      { value: "~600", label: "automated tests" },
+      { value: "3", label: "platforms in one inbox" },
+    ],
+    steps: ALL_STEPS,
+    diagram: {
+      nodes: ["Facebook · TikTok Shop · LINE", "One inbox", "Orders from comments"],
+      key: 1,
+      label: "Facebook, TikTok Shop and LINE feed one inbox, which turns comments into orders",
+    },
+    featured: true,
+  },
+  {
+    slug: "ecommerce-affiliate-platform",
+    industry: "D2C retail",
+    meta: "D2C retail · Thailand · 7 months",
+    title: "E-commerce & affiliate platform",
+    summary: "Storefront, checkout and an affiliate engine that work alongside an existing back office.",
+    stats: [
+      { value: "Phases 1–3", label: "signed off by client" },
+      { value: "126", label: "backend test files" },
+    ],
+    steps: ALL_STEPS,
+    diagram: {
+      nodes: ["Storefront & checkout", "Affiliate engine", "Existing back office"],
+      key: 1,
+      label: "Storefront and checkout connect to an affiliate engine, which works with the existing back office",
+    },
+    featured: true,
+  },
+  {
+    slug: "headless-shopify-storefront",
+    industry: "Food & beverage",
+    meta: "Food & beverage startup · Australia · 7 weeks",
+    title: "Headless Shopify storefront",
+    summary: "A fast custom storefront on Shopify with no separate backend to run or maintain.",
+    stats: [
+      { value: "~1 min", label: "from Shopify change to live site" },
+      { value: "38/38", label: "end-to-end tests pass" },
+    ],
+    steps: ["requirements", "design", "build", "devops", "consulting"],
+    diagram: {
+      nodes: ["Shopify", "Custom storefront build", "Live site"],
+      key: 1,
+      label: "A change in Shopify triggers a build of the custom storefront, then the live site updates",
+    },
+    featured: true,
+  },
+  {
+    slug: "etl-orchestration",
+    industry: "Oil & Gas",
+    meta: "Oil & Gas · [MARKET] · [DURATION]",
+    title: "Enterprise ETL orchestration on Azure",
+    summary: "Data from several upstream systems consolidated into one analytics-ready store, with alerts and traceable logs.",
+    stats: [
+      { value: "~80%", label: "less manual reconciliation" },
+      { value: "99.5%", label: "on-time dataset availability" },
+    ],
+    steps: [],
+    caseStudy: {
+      market: "[MARKET]",
+      duration: "[DURATION]",
+      summary:
+        "Data from several operational and analytics systems, consolidated into one clean, analytics-ready store with predictable timing, alerts and traceable logs.",
+      problemTitle: "Many sources, one deadline",
+      problemIntro: "The business needed one consolidated dataset before business hours, with little manual work.",
+      problems: [
+        "Each upstream system is ready at a different time, with varying quality",
+        "Temporary API errors and throttling from some sources",
+        "Schemas drift, and optional fields differ per source",
+        "Failures had to point to the exact stage and source",
+      ],
+      builtTitle: "A pipeline that waits for each source, then checks and publishes",
+      built:
+        "Data Factory pipelines start a step only when its sources are marked ready. Raw data lands in controlled zones, Azure Functions validate, enrich and normalise it, and secrets stay in Key Vault.",
+      flow: [
+        { title: "Upstream sources", text: "Telemetry, asset metrics, event history, model outputs, lake zones" },
+        { title: "Data Factory", text: "Starts each step when its sources are ready", key: true },
+        { title: "Azure Functions", text: "Validate, enrich, normalise", key: true },
+        { title: "Blob Storage + Azure SQL", text: "Curated, published dataset" },
+        { title: "BI & apps", text: "Reports ready before business hours" },
+      ],
+      flowNote:
+        "Application Insights and Azure Monitor alerts send an email with the pipeline, stage, source, error type and runbook link.",
+      resultTitle: "Reports on time, fewer escalations",
+      results: [
+        "Manual reconciliation down by about 80%",
+        "Consolidated dataset on time 99.5% of the time",
+        "Run metrics, error traces and audit-ready activity logs",
+        "Lower processing cost through batching and event-driven triggers",
+      ],
+      feedback:
+        "Stakeholders reported faster report availability and fewer escalations. Operations could see exactly which stage and source caused an issue.",
+      highlights: [
+        { value: "~80%", label: "less manual reconciliation" },
+        { value: "99.5%", label: "on-time availability of the consolidated dataset" },
+        { value: "Faster", label: "incident response, thanks to early alerts and clear logs" },
+      ],
+      stack: [
+        "Azure Data Factory",
+        "Azure Functions",
+        "Azure Blob Storage",
+        "Azure SQL Database",
+        "Azure Key Vault",
+        "Application Insights",
+        "Azure Monitor Alerts",
+        "Logic Apps",
+      ],
+      demoHref: "/demos/etl",
+    },
+  },
+  {
+    slug: "visa-processing",
+    industry: "Government visa processing",
+    past: true,
+    meta: "Government · visa processing",
+    title: "Electronic visa processing system",
+    summary: "Secure, compliant visa workflows with role-based access and audit.",
+    stats: [{ value: "10,000+", label: "applications at peak time" }],
+    steps: [],
+  },
+  {
+    slug: "production-tracking",
+    industry: "Manufacturing",
+    past: true,
+    meta: "Manufacturing",
+    title: "Production tracking & inventory",
+    summary: "Production tracking, equipment management and legacy system modernisation.",
+    stats: [],
+    steps: [],
+  },
+  {
+    slug: "recruitment-systems",
+    industry: "HR",
+    past: true,
+    meta: "HR technology",
+    title: "Recruitment & employee management",
+    summary: "Recruitment systems and employee management.",
+    stats: [],
+    steps: [],
+  },
+];
+
+export const featuredProjects = projects.filter((p) => p.featured);
+export const caseStudyProjects = projects.filter((p) => p.caseStudy);

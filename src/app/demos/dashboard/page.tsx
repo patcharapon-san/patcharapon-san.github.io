@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import HeroSection from "@/components/HeroSection";
-import { Box, Container, Paper, Stack, Typography, Chip, Table, TableBody, TableCell, TableHead, TableRow } from "@mui/material";
+import { PageContainer, PageHeader } from "@/components/ui";
+import { Box, Paper, Stack, Typography, Chip, Table, TableBody, TableCell, TableHead, TableRow } from "@mui/material";
 import GridLegacy from "@mui/material/GridLegacy";
 import Sparkline from "@/components/charts/Sparkline";
 import BarChartMini from "@/components/charts/BarChartMini";
@@ -14,6 +14,18 @@ import { CheckCircle, ErrorOutline, Timeline, People, CloudQueue, Http } from "@
 
 // Lightweight mock generators
 function randInt(min: number, max: number) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+// Starting data must be the same on the server and in the browser (static export + hydration),
+// so it comes from a fixed seed. Live updates after load use Math.random as before.
+function seededInts(seed: number, length: number, min: number, max: number) {
+  let t = seed >>> 0;
+  return Array.from({ length }, () => {
+    t = (t + 0x6d2b79f5) >>> 0;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+    const u = ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+    return Math.floor(u * (max - min + 1)) + min;
+  });
+}
 function shiftAndPush(arr: number[], next: number, maxLen = 24) { const a = arr.slice(1).concat(next); return a.slice(-maxLen); }
 
 export default function DashboardDemo() {
@@ -23,9 +35,9 @@ export default function DashboardDemo() {
   const [apiLatencyMs, setApiLatencyMs] = useState(120);
   const [batchSuccess, setBatchSuccess] = useState(98);
 
-  const [usersSeries, setUsersSeries] = useState<number[]>(Array.from({ length: 24 }, () => randInt(80, 160)));
-  const [eventsSeries, setEventsSeries] = useState<number[]>(Array.from({ length: 24 }, () => randInt(600, 1000)));
-  const [latencySeries, setLatencySeries] = useState<number[]>(Array.from({ length: 24 }, () => randInt(90, 180)));
+  const [usersSeries, setUsersSeries] = useState<number[]>(() => seededInts(1, 24, 80, 160));
+  const [eventsSeries, setEventsSeries] = useState<number[]>(() => seededInts(2, 24, 600, 1000));
+  const [latencySeries, setLatencySeries] = useState<number[]>(() => seededInts(3, 24, 90, 180));
 
   // Generate month labels for x-axis
   const monthLabels = generateDateLabels(30);
@@ -34,7 +46,7 @@ export default function DashboardDemo() {
   const [pieData, setPieData] = useState<number[]>([50, 30, 20]); // e.g., Users/System/API share
   type Pt = { x: number; y: number };
   const [scatterPoints, setScatterPoints] = useState<Pt[]>(() =>
-    Array.from({ length: 24 }, (_, i) => ({ x: 80 + i * 2, y: 100 + randInt(-20, 20) }))
+    seededInts(4, 24, -20, 20).map((d, i) => ({ x: 80 + i * 2, y: 100 + d }))
   );
 
   // Derived metrics that correlate with pie chart and scatter plot
@@ -109,16 +121,10 @@ export default function DashboardDemo() {
 
   return (
     <>
-      <HeroSection
-        title="Monitoring Dashboard Demo"
-        subtitle="Realtime-ish KPIs, mini charts and activity stream using mock data."
-        textAlign="center"
-        backgroundImage="/work-station-5.webp"
-        backgroundImageAlt="Work Station"
-      />
+      <PageHeader back={{ href: "/demos", label: "All demos" }} eyebrow="Live demo · sample data" title="Monitoring dashboard" intro="Realtime-ish KPIs, mini charts and activity stream using mock data." />
 
-      <Box sx={{ py: 6, bgcolor: colorCombos.background.primary }}>
-        <Container>
+      <Box sx={{ py: { xs: 10, md: 14 } }}>
+        <PageContainer>
           {/* KPI Cards */}
           <GridLegacy container spacing={3} sx={{ mb: 3 }}>
             {[
@@ -132,7 +138,7 @@ export default function DashboardDemo() {
                   <Stack direction="row" justifyContent="space-between" alignItems="center">
                     <Box>
                       <Typography variant="overline" sx={{ color: colorCombos.text.secondary_1 }}>{kpi.label}</Typography>
-                      <Typography variant="h4" sx={{ fontWeight: 700, color: colorCombos.text.title }}>{kpi.value}</Typography>
+                      <Typography variant="h4" sx={{ fontWeight: 700, fontFamily: "var(--font-space-grotesk), sans-serif", color: colorCombos.text.title }}>{kpi.value}</Typography>
                     </Box>
                     <Box>{kpi.icon}</Box>
                   </Stack>
@@ -148,17 +154,17 @@ export default function DashboardDemo() {
           <GridLegacy container spacing={3} sx={{ mb: 3 }}>
             <GridLegacy item xs={12}>
               <Paper sx={{ p: 3, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary }}>
-                <Typography variant="h6" sx={{ fontWeight: 600, color: colorCombos.text.title, mb: 1 }}>System Performance Metrics (30 Days)</Typography>
+                <Typography variant="h3" sx={{ fontSize: "1.0625rem", mb: 1 }}>System performance (30 days)</Typography>
                 <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1, mb: 2 }}>
                   Historical performance trends showing Active Connections, Throughput, Response Time, Success Rate, and Error Count over the past month
                 </Typography>
                 <MultiLineChart
                   series={[
-                    { label: 'Active Connections', data: SYSTEM_METRICS_DATA.activeConnections, color: colorCombos.button.primary.background },
-                    { label: 'Throughput/Min', data: SYSTEM_METRICS_DATA.throughputPerMin, color: colorCombos.button.success.background },
-                    { label: 'Response Time (ms)', data: SYSTEM_METRICS_DATA.responseTime, color: colorCombos.button.warning.background },
-                    { label: 'Success Rate (%)', data: SYSTEM_METRICS_DATA.successRate, color: colorCombos.button.secondary.text },
-                    { label: 'Error Count', data: SYSTEM_METRICS_DATA.errorCount, color: '#e91e63' },
+                    { label: 'Active Connections', data: SYSTEM_METRICS_DATA.activeConnections, color: 'var(--ds-chart1)' },
+                    { label: 'Throughput/Min', data: SYSTEM_METRICS_DATA.throughputPerMin, color: 'var(--ds-chart3)' },
+                    { label: 'Response Time (ms)', data: SYSTEM_METRICS_DATA.responseTime, color: 'var(--ds-chart2)' },
+                    { label: 'Success Rate (%)', data: SYSTEM_METRICS_DATA.successRate, color: 'var(--ds-chart4)' },
+                    { label: 'Error Count', data: SYSTEM_METRICS_DATA.errorCount, color: 'var(--ds-danger)' },
                   ]}
                   width={800}
                   height={350}
@@ -173,13 +179,13 @@ export default function DashboardDemo() {
           <GridLegacy container spacing={3} sx={{ mb: 3 }}>
             <GridLegacy item xs={12} md={8}>
               <Paper sx={{ p: 3, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary }}>
-                <Typography variant="h6" sx={{ fontWeight: 600, color: colorCombos.text.title, mb: 1 }}>Requests per Minute (last 24 ticks)</Typography>
-                <BarChartMini data={eventsSeries} barColor={colorCombos.button.success.background} />
+                <Typography variant="h3" sx={{ fontSize: "1.0625rem", mb: 1 }}>Requests per minute (last 24 ticks)</Typography>
+                <BarChartMini data={eventsSeries} barColor="var(--ds-chart1)" />
               </Paper>
             </GridLegacy>
             <GridLegacy item xs={12} md={4}>
               <Paper sx={{ p: 3, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary }}>
-                <Typography variant="h6" sx={{ fontWeight: 600, color: colorCombos.text.title, mb: 1 }}>System Status</Typography>
+                <Typography variant="h3" sx={{ fontSize: "1.0625rem", mb: 1 }}>System status</Typography>
                 <Stack spacing={1}>
                   <Stack direction="row" spacing={1} alignItems="center">
                     <CheckCircle sx={{ color: colorCombos.button.success.background }} />
@@ -208,7 +214,7 @@ export default function DashboardDemo() {
           <GridLegacy container spacing={3} sx={{ mb: 3 }}>
             <GridLegacy item xs={12} md={4}>
               <Paper sx={{ p: 3, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary, textAlign: 'center' }}>
-                <Typography variant="h6" sx={{ fontWeight: 600, color: colorCombos.text.title, mb: 1 }}>Traffic Distribution</Typography>
+                <Typography variant="h3" sx={{ fontSize: "1.0625rem", mb: 1 }}>Traffic distribution</Typography>
                 <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1, mb: 2 }}>
                   Current load breakdown (Users/System/API) - these percentages influence throughput patterns in the performance chart
                 </Typography>
@@ -224,7 +230,7 @@ export default function DashboardDemo() {
             </GridLegacy>
             <GridLegacy item xs={12} md={8}>
               <Paper sx={{ p: 3, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary }}>
-                <Typography variant="h6" sx={{ fontWeight: 600, color: colorCombos.text.title, mb: 1 }}>Latency vs Users Correlation</Typography>
+                <Typography variant="h3" sx={{ fontSize: "1.0625rem", mb: 1 }}>Latency vs users</Typography>
                 <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1, mb: 2 }}>
                   Each dot shows user count vs API response time. This relationship feeds into the multi-line chart&apos;s Active Connections and Response Time series above.
                 </Typography>
@@ -235,7 +241,7 @@ export default function DashboardDemo() {
 
           {/* Activity Table */}
           <Paper sx={{ p: 2, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary }}>
-            <Typography variant="h6" sx={{ fontWeight: 600, color: colorCombos.text.title, mb: 1 }}>Recent Activity</Typography>
+            <Typography variant="h3" sx={{ fontSize: "1.0625rem", mb: 1 }}>Recent activity</Typography>
             <Table size="small">
               <TableHead>
                 <TableRow>
@@ -266,7 +272,7 @@ export default function DashboardDemo() {
               </TableBody>
             </Table>
           </Paper>
-        </Container>
+        </PageContainer>
       </Box>
     </>
   );

@@ -4,12 +4,23 @@ export interface DemoItem {
   summary: string;
   technologies: string[];
   status?: "beta" | "stable" | "wip";
+  /** Short name for cards on /demos and Home. */
+  name: string;
+  /** One-paragraph description for the /demos card. */
+  card: string;
+  tags: string[];
+  /** Static preview rows shown before the demo is opened (sample labels, no real data). */
+  preview: { label: string; value: string }[];
 }
 
 export const demos: DemoItem[] = [
   {
     title: "Social Commerce Funnel Demo",
     slug: "ecommerce",
+    name: "Social commerce funnel",
+    card: "Replay a trading day where post comments turn into orders, then switch between Owner, Marketing, Warehouse and Support to see the same data scoped by role, including the 24-hour messaging window.",
+    tags: ["Role-based views", "Comment → order"],
+    preview: [{ label: "Comments today", value: "sample" }, { label: "Orders created", value: "sample" }, { label: "View as", value: "Owner ▾" }],
     summary: "Replay a trading day where post comments convert into orders, then switch between Owner, Marketing, Warehouse, and Support to see the same data scoped by role - including the 24h messaging window that decides which leads are still reachable.",
     technologies: ["Facebook Graph API", "Laravel", ".NET", "Next.js", "TypeScript", "RBAC"],
     status: "beta",
@@ -17,6 +28,10 @@ export const demos: DemoItem[] = [
   {
     title: "Agentic Workflow Demo",
     slug: "agentic",
+    name: "Agentic workflow",
+    card: "Step through a task moving across a pipeline: planner, parallel workers and a review gate, including the reject-and-retry loop. A scripted simulation.",
+    tags: ["Review gate", "Retry loop"],
+    preview: [{ label: "Plan", value: "done" }, { label: "Workers ×3", value: "running" }, { label: "Review gate", value: "waiting" }],
     summary: "Step through a task moving across a multi-agent pipeline - planner, parallel workers, review gate - including the rejection and retry loop (scripted simulation).",
     technologies: ["Next.js", "React", "TypeScript", "SVG", "MUI"],
     status: "beta",
@@ -24,6 +39,10 @@ export const demos: DemoItem[] = [
   {
     title: "Monitoring Dashboard Demo",
     slug: "dashboard",
+    name: "Monitoring dashboard",
+    card: "Near-real-time monitoring of users, events, batches and APIs, with KPIs, small charts and an activity table. Mock data.",
+    tags: ["KPIs", "Activity table"],
+    preview: [{ label: "Active users", value: "sample" }, { label: "Batches", value: "sample" }, { label: "API errors", value: "sample" }],
     summary: "Realtime-ish monitoring of users, events, batches and APIs with KPIs, mini charts and an activity table (mock data).",
     technologies: ["Next.js", "React", "MUI", "TypeScript"],
     status: "beta",
@@ -31,6 +50,10 @@ export const demos: DemoItem[] = [
   {
     title: "ETL Orchestration Demo",
     slug: "etl",
+    name: "ETL pipeline run",
+    card: "Replay one overnight Azure Data Factory run: a late source, an alert to on-call, a step that fails on throttling and recovers on retry, and the dataset still published on time.",
+    tags: ["Azure Data Factory", "Retries & alerts"],
+    preview: [{ label: "Wait for sources", value: "ready" }, { label: "Transform", value: "retry 1 ✓" }, { label: "Publish", value: "on time" }],
     summary: "Replay one overnight Azure Data Factory run end to end - a late upstream source, an alert to on-call, a transform that fails on a 429 and recovers on retry, and the dataset still published ahead of SLA.",
     technologies: [
       "Azure Data Factory",

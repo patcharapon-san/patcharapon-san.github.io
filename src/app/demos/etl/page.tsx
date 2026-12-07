@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import HeroSection from "@/components/HeroSection";
-import { Box, Button, Chip, Container, LinearProgress, Paper, Stack, Typography } from "@mui/material";
+import { PageContainer, PageHeader } from "@/components/ui";
+import { Box, Button, Chip, LinearProgress, Paper, Stack, Typography } from "@mui/material";
 import GridLegacy from "@mui/material/GridLegacy";
 import { PlayArrow, Pause, Replay, SkipNext } from "@mui/icons-material";
 import { colorCombos } from "@/utils/colors";
@@ -19,12 +19,12 @@ import {
 const STEP_MS = 1500;
 
 const stateLegend: { state: EtlNodeState; label: string; color: string }[] = [
-    { state: "pending", label: "Pending", color: "#9e9e9e" },
-    { state: "running", label: "Running", color: "#1976d2" },
-    { state: "done", label: "Complete", color: "#2e7d32" },
-    { state: "late", label: "Late", color: "#f9a825" },
-    { state: "failed", label: "Failed", color: "#d32f2f" },
-    { state: "retrying", label: "Retrying", color: "#ed6c02" },
+    { state: "pending", label: "Pending", color: "var(--ds-status-idle)" },
+    { state: "running", label: "Running", color: "var(--ds-status-active)" },
+    { state: "done", label: "Complete", color: "var(--ds-status-done)" },
+    { state: "late", label: "Late", color: "var(--ds-status-late)" },
+    { state: "failed", label: "Failed", color: "var(--ds-status-fail)" },
+    { state: "retrying", label: "Retrying", color: "var(--ds-status-retry)" },
 ];
 
 const logColor: Record<EtlLogLevel, string> = {
@@ -42,7 +42,7 @@ const slaDisplay: Record<SlaStatus, { label: string; color: string }> = {
 
 const Metric = ({ label, value, color }: { label: string; value: string; color?: string }) => (
     <Paper sx={{ p: 2, textAlign: "center", height: "100%", bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}>
-        <Typography variant="h4" sx={{ fontWeight: 700, color: color ?? colorCombos.text.title }}>
+        <Typography variant="h4" sx={{ fontWeight: 700, fontFamily: "var(--font-space-grotesk), sans-serif", color: color ?? colorCombos.text.title }}>
             {value}
         </Typography>
         <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1 }}>
@@ -83,16 +83,10 @@ export default function EtlDemo() {
 
     return (
         <>
-            <HeroSection
-                title="ETL Orchestration Demo"
-                subtitle={`Watch one overnight run end to end: a late upstream source, an alert, a failed transform that recovers on retry, and the consolidated dataset still published before the ${SLA_DEADLINE} SLA.`}
-                backgroundImage="/work-station-2.webp"
-                backgroundImageAlt="Work Station"
-                textAlign="center"
-            />
+            <PageHeader back={{ href: "/demos", label: "All demos" }} eyebrow="Live demo · sample data" title="ETL orchestration" intro={`Watch one overnight run end to end: a late upstream source, an alert, a failed transform that recovers on retry, and the consolidated dataset still published before the ${SLA_DEADLINE} SLA.`} />
 
-            <Box sx={{ py: 6, bgcolor: colorCombos.background.primary }}>
-                <Container>
+            <Box sx={{ py: { xs: 10, md: 14 } }}>
+                <PageContainer>
                     {/* Controls */}
                     <Paper sx={{ p: 3, mb: 4, bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}>
                         <Stack direction={{ xs: "column", sm: "row" }} spacing={2} alignItems={{ xs: "stretch", sm: "center" }} sx={{ mb: 3 }}>
@@ -164,8 +158,8 @@ export default function EtlDemo() {
                     </GridLegacy>
 
                     {/* Run log */}
-                    <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, color: colorCombos.text.title }}>
-                        Run Log
+                    <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
+                        Run log
                     </Typography>
                     <Paper
                         sx={{
@@ -193,8 +187,8 @@ export default function EtlDemo() {
                     </Paper>
 
                     {/* What the run demonstrates */}
-                    <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, color: colorCombos.text.title }}>
-                        What This Run Demonstrates
+                    <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
+                        What this run shows
                     </Typography>
                     <Typography variant="body1" sx={{ color: colorCombos.text.secondary_1, mb: 2 }}>
                         Every pipeline works on a good night. What matters is the bad one. This run contains two failures on purpose.
@@ -219,7 +213,7 @@ export default function EtlDemo() {
 
                     {/* Case study */}
                     <CaseStudy {...etlCaseStudy} />
-                </Container>
+                </PageContainer>
             </Box>
         </>
     );

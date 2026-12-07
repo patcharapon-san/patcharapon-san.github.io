@@ -15,8 +15,8 @@ export default function PieChartDonut({
   width = 160,
   height = 160,
   thickness = 18,
-  colors = ["#1976d2", "#2e7d32", "#ed6c02", "#9c27b0", "#26a69a"],
-  backgroundTrack = "#e0e0e0",
+  colors = ["var(--ds-chart1)", "var(--ds-chart2)", "var(--ds-chart3)", "var(--ds-chart4)", "var(--ds-chart5)"],
+  backgroundTrack = "var(--ds-border)",
 }: PieChartDonutProps) {
   const total = data.reduce((a, b) => a + b, 0) || 1;
   const cx = width / 2;

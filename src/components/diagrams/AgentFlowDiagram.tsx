@@ -16,15 +16,15 @@ export type AgentFlowDiagramProps = {
 // Node fills are driven by live agent state so the diagram animates with the run.
 
 const palette: Record<AgentState, { fill: string; stroke: string; text: string }> = {
-    idle: { fill: "#f5f5f5", stroke: "#9e9e9e", text: "#616161" },
-    running: { fill: "#e3f2fd", stroke: "#1976d2", text: "#0d47a1" },
-    done: { fill: "#e8f5e9", stroke: "#2e7d32", text: "#1b5e20" },
-    retry: { fill: "#fff3e0", stroke: "#ed6c02", text: "#e65100" },
-    blocked: { fill: "#ffebee", stroke: "#d32f2f", text: "#b71c1c" },
+    idle: { fill: "var(--ds-status-idle-bg)", stroke: "var(--ds-status-idle)", text: "var(--ds-status-idle-text)" },
+    running: { fill: "var(--ds-status-active-bg)", stroke: "var(--ds-status-active)", text: "var(--ds-status-active-text)" },
+    done: { fill: "var(--ds-status-done-bg)", stroke: "var(--ds-status-done)", text: "var(--ds-status-done-text)" },
+    retry: { fill: "var(--ds-status-retry-bg)", stroke: "var(--ds-status-retry)", text: "var(--ds-status-retry-text)" },
+    blocked: { fill: "var(--ds-status-fail-bg)", stroke: "var(--ds-status-fail)", text: "var(--ds-status-fail-text)" },
 };
 
-const ARROW_COLORS = ["#9e9e9e", "#1976d2", "#2e7d32", "#ed6c02"] as const;
-const markerId = (color: string) => `agentflow-arrow-${color.replace("#", "")}`;
+const ARROW_COLORS = ["var(--ds-status-idle)", "var(--ds-status-active)", "var(--ds-status-done)", "var(--ds-status-retry)"] as const;
+const markerId = (color: string) => `agentflow-arrow-${color.replace(/[^a-z0-9]/gi, "")}`;
 
 export default function AgentFlowDiagram({ states, stage, width = 1100, height = 380 }: AgentFlowDiagramProps) {
     const stageIndex = ["intake", "plan", "execute", "review", "integrate"].indexOf(stage);
@@ -77,11 +77,11 @@ export default function AgentFlowDiagram({ states, stage, width = 1100, height =
 
     // The retry path only lights up once a rejection has actually happened
     const retryActive = states.implementer === "retry" || states.reviewer === "blocked";
-    const retryColor = retryActive ? "#ed6c02" : "#9e9e9e";
+    const retryColor = retryActive ? "var(--ds-status-retry)" : "var(--ds-status-idle)";
 
     const workerLine = (y: number, id: AgentId) => {
         const active = states[id] === "running";
-        const color = active ? "#1976d2" : states[id] === "done" ? "#2e7d32" : "#9e9e9e";
+        const color = active ? "var(--ds-status-active)" : states[id] === "done" ? "var(--ds-status-done)" : "var(--ds-status-idle)";
         return (
             <g key={id}>
                 {arrow(planX + planW, midY, workX, y + boxH / 2, color)}
@@ -109,15 +109,15 @@ export default function AgentFlowDiagram({ states, stage, width = 1100, height =
                 ))}
             </defs>
 
-            <rect x={0} y={0} width={width} height={height} fill="#ffffff" />
+            <rect x={0} y={0} width={width} height={height} fill="var(--ds-surface)" />
 
-            <text x={width / 2} y={28} fontSize={18} fontWeight={700} fill="#0f172a" textAnchor="middle">
+            <text x={width / 2} y={28} fontSize={18} fontWeight={700} fill="var(--ds-text)" textAnchor="middle">
                 Multi-Agent Task Orchestration
             </text>
 
             {/* Task intake */}
             {node(taskX, rowY, taskW, boxH, "Task", "user request", taskState)}
-            {arrow(taskX + taskW, midY, planX, midY, stageIndex >= 1 ? "#2e7d32" : "#9e9e9e")}
+            {arrow(taskX + taskW, midY, planX, midY, stageIndex >= 1 ? "var(--ds-status-done)" : "var(--ds-status-idle)")}
 
             {/* Planner */}
             {node(planX, rowY, planW, boxH, "Planner", "decompose", states.planner)}
@@ -133,7 +133,7 @@ export default function AgentFlowDiagram({ states, stage, width = 1100, height =
 
             {/* Review gate */}
             {node(revX, rowY, revW, boxH, "Review Gate", "approve or reject", states.reviewer)}
-            {arrow(revX + revW, midY, intX, midY, stage === "integrate" ? "#2e7d32" : "#9e9e9e")}
+            {arrow(revX + revW, midY, intX, midY, stage === "integrate" ? "var(--ds-status-done)" : "var(--ds-status-idle)")}
 
             {/* Integrate */}
             {node(intX, rowY, intW, boxH, "Integrate", "merge to branch", integrateState)}

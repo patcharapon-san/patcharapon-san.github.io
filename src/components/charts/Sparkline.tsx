@@ -14,7 +14,7 @@ export default function Sparkline({
   data,
   width = 140,
   height = 40,
-  stroke = "#3f51b5",
+  stroke = "var(--ds-chart1)",
   fill = "transparent",
   strokeWidth = 2,
 }: SparklineProps) {
