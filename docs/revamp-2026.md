@@ -120,8 +120,8 @@ Every page uses `PageHeader` → `Section`s → closing contact call to action. 
 3. Content still needed from the owner (shown on the site as `[…]` placeholders):
    - ETL case study: steps covered. (Market: Thailand. Duration dropped from all projects on 2026-12-07: delivery speed depends on each project's requirements, so a bare number misleads.)
    - Past projects (visa processing, production tracking, recruitment): steps covered.
-   - Portrait photo for About (WebP, in `public/`).
-   - Confirm "Building software since 2015" on About.
+   - ~~Portrait photo for About~~ — received 2026-12-07, in `public/images/portrait.webp`.
+   - ~~Confirm start year~~ Confirmed: building software since June 2016; current role Specialist; works in English and Thai.
 4. Clean-up done (2026-12-07): old components (`Navbar`, `Footer`, `HeroSection`, galleries and others), unused data files, the old blue colour palette and 13 unused images were removed.
 
 Decided: Look A with Look B as dark mode; Home demos = Social commerce funnel + ETL pipeline run (2026-12-07) · form via Resend (2026-12-07) · industries as above (2026-12-07) · 3 unused images deleted (2026-12-07; `public/` now 640 KB) · look = Version 3, navy + cognac (2026-12-07; replaced Version 2) · `@mui/material-nextjs` added to fix style hydration (2026-12-07).

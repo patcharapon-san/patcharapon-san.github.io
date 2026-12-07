@@ -2,8 +2,16 @@
 
 export const aboutIntro = {
   name: "Patcharapon Sangsatra",
-  lead: "Freelance developer and technical consultant. Building software since 2015, from enterprise .NET systems to e-commerce and cloud data pipelines.",
-  quote: "Code is poetry written for machines, but it should always serve humanity.",
+  lead: "I’m Patcharapon, a developer and technical consultant from Thailand, building software since 2016.",
+  /** Short "about me" paragraphs under the lead. Facts confirmed by the owner on 2026-12-07. */
+  bio: [
+    "I began as a front-end and back-end developer, then worked as a solutions architect, a senior software developer and a senior analyst. Along the way I built a warehouse management app, a high-volume email service and payment integrations with third-party systems. Today I’m a Specialist at my current company, working as part of a team every day.",
+    "My work spans enterprise .NET systems for oil & gas, government and manufacturing, where software has to be reliable, auditable and kept running for years. Closer to the business, I’ve built social-commerce automation for retail brands, e-commerce and affiliate platforms, and cloud data pipelines that deliver reports before the working day starts.",
+    "Alongside my role, I take on freelance projects for clients in Thailand and overseas, in English or Thai: from first requirements to production, or just the part your team needs.",
+  ],
+  quote: "I care about what happens after launch: that the system keeps running and your team can use it.",
+  /** Portrait in public/ (WebP). Leave empty until the owner supplies one; the page then shows no photo slot. */
+  portrait: "/images/portrait.webp" as string,
 };
 
 /** Results from past roles (from the old Key Achievements list). */
@@ -19,7 +27,8 @@ export const trackRecord = [
 export const experience = [
   { name: "Oil & Gas", past: false, points: ["Production and reservoir management systems", "Regulatory compliance and reporting", "Cloud ETL pipelines for operational telemetry"] },
   { name: "Retail & e-commerce", past: false, points: ["Beauty, D2C retail and food & beverage brands", "Social commerce with Facebook, TikTok Shop and LINE", "Real-time inventory and order processing"] },
-  { name: "Consulting & marketing agency", past: false, points: ["Requirements, scope and architecture", "Email automation, CMS and analytics"] },
+  { name: "Consulting", past: false, points: ["Requirements, scope and architecture"] },
+  { name: "Marketing agency", past: false, points: ["Email automation, CMS and analytics"] },
   { name: "Government visa processing", past: true, points: ["Secure, compliant visa workflows", "Role-based access and audit systems"] },
   { name: "Manufacturing", past: true, points: ["Production tracking and equipment management", "Legacy system modernisation"] },
   { name: "HR", past: true, points: ["Recruitment systems", "Employee management"] },

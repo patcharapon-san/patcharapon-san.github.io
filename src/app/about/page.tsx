@@ -15,11 +15,16 @@ export default function AboutPage() {
   return (
     <>
       <Box component="header" sx={{ background: ds("heroBg"), py: { xs: 12, md: 16 } }}>
-        <PageContainer sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
-          {/* TODO(owner): replace with a portrait photo (WebP, in public/). */}
-          <Box aria-hidden sx={{ flex: "0 0 240px", height: 280, borderRadius: `${radius.lg}px`, background: ds("thumbBg"), border: 1, borderColor: "divider", display: "grid", placeItems: "center", fontFamily: mono, fontSize: "0.75rem", color: "text.secondary" }}>
-            [PORTRAIT PHOTO]
-          </Box>
+        <PageContainer sx={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: 12 }}>
+          {/* Owner photo; hidden if aboutIntro.portrait is empty. */}
+          {aboutIntro.portrait && (
+            <Box
+              component="img"
+              src={aboutIntro.portrait}
+              alt={`Portrait of ${aboutIntro.name}`}
+              sx={{ flex: "0 0 240px", width: 240, height: 280, mt: { md: 5 }, objectFit: "cover", borderRadius: `${radius.lg}px`, border: 1, borderColor: "divider" }}
+            />
+          )}
           <Box sx={{ flex: "1 1 420px", minWidth: 0 }}>
             <Typography variant="overline" component="p" sx={{ color: "secondary.main", mb: 2 }}>
               About
@@ -27,8 +32,13 @@ export default function AboutPage() {
             <Typography variant="h1" sx={{ mb: 4 }}>
               {aboutIntro.name}
             </Typography>
-            <Typography sx={{ fontSize: "1.1875rem", color: "text.secondary", maxWidth: 620, mb: 4 }}>{aboutIntro.lead}</Typography>
-            <Box component="blockquote" sx={{ m: 0, pl: 4, borderLeft: 3, borderColor: "secondary.main", fontFamily: "var(--font-space-grotesk), sans-serif", fontSize: "1.25rem", fontWeight: 500 }}>
+            <Typography sx={{ fontSize: "1.25rem", fontWeight: 500, maxWidth: 680, mb: 3 }}>{aboutIntro.lead}</Typography>
+            {aboutIntro.bio.map((para) => (
+              <Typography key={para} sx={{ fontSize: "1.0625rem", lineHeight: 1.65, color: "text.secondary", maxWidth: 680, mb: 3 }}>
+                {para}
+              </Typography>
+            ))}
+            <Box component="blockquote" sx={{ m: 0, mt: 5, pl: 4, borderLeft: 3, borderColor: "secondary.main", fontFamily: "var(--font-space-grotesk), sans-serif", fontSize: "1.25rem", fontWeight: 500 }}>
               “{aboutIntro.quote}”
             </Box>
           </Box>
@@ -64,7 +74,7 @@ export default function AboutPage() {
         </Box>
       </Section>
 
-      <Section eyebrow="Skills" title="Tools I use every week">
+      <Section eyebrow="Skills" title="Skills and years of experience" intro="Numbers show years of hands-on use in real projects.">
         <Box sx={{ mt: -2 }}>
           {skillGroups.map((g) => (
             <Box key={g.group} sx={{ display: "flex", flexWrap: "wrap", columnGap: 6, rowGap: 2.5, py: 4.5, borderTop: 1, borderColor: "divider" }}>
