@@ -10,12 +10,12 @@ export type DeliveryStep = "requirements" | "design" | "build" | "devops" | "aud
 export const DELIVERY_STEPS: DeliveryStep[] = ["requirements", "design", "build", "devops", "audit", "consulting"];
 
 export const STEP_LABEL: Record<DeliveryStep, string> = {
-  requirements: "Req",
+  requirements: "Requirements",
   design: "Design",
   build: "Build",
   devops: "DevOps",
   audit: "Audit",
-  consulting: "Consult",
+  consulting: "Consulting",
 };
 
 export interface CaseStudy {

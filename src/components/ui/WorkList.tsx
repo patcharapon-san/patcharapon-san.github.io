@@ -7,7 +7,8 @@ import { currentIndustries, pastIndustries } from "@/data/site";
 import ProjectTile from "./ProjectTile";
 
 const mono = "var(--font-jetbrains-mono), monospace";
-const INDUSTRIES: string[] = [...currentIndustries, ...pastIndustries];
+// Only industries that have at least one project, so no filter leads to an empty list
+const INDUSTRIES: string[] = [...currentIndustries, ...pastIndustries].filter((i) => projects.some((p) => p.industry === i));
 
 function Chip({ label, on, onClick }: { label: string; on: boolean; onClick: () => void }) {
   return (
@@ -79,7 +80,7 @@ export default function WorkList() {
       </Box>
 
       <Typography aria-live="polite" sx={{ fontSize: "0.875rem", color: "text.secondary" }}>
-        {shown.length} {shown.length === 1 ? "project" : "projects"} · past work is marked and its support has ended
+        {shown.length} {shown.length === 1 ? "project" : "projects"} · “Past work” means delivered, with the support period finished
       </Typography>
 
       {shown.length > 0 ? (

@@ -13,7 +13,7 @@ export default function WorkPage() {
       <PageHeader
         eyebrow="Work"
         title="Problems solved, end to end"
-        intro="Client names are left out. Each project shows the industry, the market and which delivery steps I covered."
+        intro="Real projects in retail, e-commerce, energy data, government, manufacturing and HR. Each shows the problem, the result and which delivery steps I covered. Client names are kept private."
       />
       <Section>
         <Suspense fallback={null}>
