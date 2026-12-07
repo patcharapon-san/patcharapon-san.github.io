@@ -52,11 +52,13 @@ Browser form ──POST JSON──▶ Cloudflare Worker /contact ──Resend AP
 - CORS: only `https://patcharapon-san.github.io` (and localhost in dev) may call the endpoint.
 - Fields: name, email, project type (consulting / build / audit & DevOps / other), message, optional timeline. No budget or price field.
 - Email: sent to the owner with `reply_to` set to the visitor, so a reply goes straight to them.
-- Sender: a verified domain in Resend. Without one, Resend's test sender `onboarding@resend.dev` works for delivery to the Resend account's own email only.
-- Fallback: a plain `mailto:` link always shows next to the form.
-- Effort: about 1 day (Worker, form component, Turnstile, tests).
+- Sender: Resend's test sender `onboarding@resend.dev`. The site stays on `patcharapon-san.github.io`, which can't be verified in Resend, and the test sender delivers only to the Resend account's email. That is the receiving inbox, so it fits.
+- Receiving inbox: the owner's Resend account email, stored only as the Worker secret `TO_EMAIL`. Not shown on the site or written in the repo.
+- Public contact email (site footer, `mailto:` fallback, owner's replies to clients): the owner's client-facing Gmail address.
+- No confirmation email to visitors: the test sender can't send to other addresses. The form shows an on-screen confirmation instead. A custom domain later would allow one.
+- Effort: about 1 day (Worker, form component, Turnstile, tests). Worker done: `workers/contact/` (11 tests pass).
 
-Owner setup (only the owner can do these): Resend account + API key, Cloudflare account, decide sender domain, receiving email address.
+Owner setup: Resend + Cloudflare accounts ✓ (2026-12-07). Still needed at deploy time: Resend API key as a Worker secret, `wrangler deploy`, optional Turnstile site.
 
 ## Design system
 
@@ -110,6 +112,6 @@ Every page uses `PageHeader` → `Section`s → closing contact call to action. 
 ## Open decisions (owner)
 
 1. Look: pick from 2 options in week 1–2.
-2. Contact form: sender domain and receiving email; Resend + Cloudflare accounts.
+2. Contact form: confirm the public email spelling (footer shows a different one).
 
 Decided: form via Resend (2026-12-07) · industries as above (2026-12-07) · 3 unused images deleted (2026-12-07; `public/` now 640 KB).
