@@ -27,9 +27,36 @@ Main message: one person can own a whole project — requirements, design, build
 | Case study | `/work/[slug]` | Problem → what was built → result, stack, steps covered |
 | Demos | `/demos` | The 4 interactive demos (real page, not a redirect) |
 | About | `/about` | Story, experience, skills (Skills page merges in here) |
-| Contact | `/contact` | Email link + form (hosted form service, to be chosen) |
+| Contact | `/contact` | Email link + form that sends to the owner's email through Resend |
 
 Old routes (`/skills`, `/showcase`, `/project-portfolio/*`) redirect to their new homes.
+
+## Industries
+
+| Group | Industries | Where shown |
+|---|---|---|
+| Current | Consulting · Oil & Gas · Beauty & cosmetics retail · Consumer D2C retail · Food & beverage · Marketing agency | Home industries strip |
+| Past (projects ended, support finished) | Manufacturing · HR · Government visa processing | Work list and About only, marked as past work |
+
+## Contact form (Resend)
+
+GitHub Pages only serves static files, and a Resend API key must never be in browser code. The form therefore posts to a small serverless endpoint that holds the key and calls Resend.
+
+```
+Browser form ──POST JSON──▶ Cloudflare Worker /contact ──Resend API──▶ owner's inbox
+                             (API key as Worker secret, spam check, rate limit)
+```
+
+- Endpoint: Cloudflare Worker (free plan), code in `workers/contact/` in this repo, deployed with Wrangler. The key is stored only as a Worker secret, never in the repo.
+- Spam protection: Cloudflare Turnstile (free, no puzzles for most visitors) + honeypot field + rate limit per IP.
+- CORS: only `https://patcharapon-san.github.io` (and localhost in dev) may call the endpoint.
+- Fields: name, email, project type (consulting / build / audit & DevOps / other), message, optional timeline. No budget or price field.
+- Email: sent to the owner with `reply_to` set to the visitor, so a reply goes straight to them.
+- Sender: a verified domain in Resend. Without one, Resend's test sender `onboarding@resend.dev` works for delivery to the Resend account's own email only.
+- Fallback: a plain `mailto:` link always shows next to the form.
+- Effort: about 1 day (Worker, form component, Turnstile, tests).
+
+Owner setup (only the owner can do these): Resend account + API key, Cloudflare account, decide sender domain, receiving email address.
 
 ## Design system
 
@@ -76,13 +103,13 @@ Every page uses `PageHeader` → `Section`s → closing contact call to action. 
 |---|---|
 | 1 (7–11 Dec) | Images optimised ✓ · starter files removed ✓ · site map ✓ · Home wireframe · 2 look options |
 | 2 (14–18 Dec) | Tokens + components · Home mockup for approval |
-| 3 (21–24 Dec) | Home, Work + case studies, Services, Contact |
+| 3 (21–24 Dec) | Home, Work + case studies, Services, Contact + Resend Worker |
 | 4 (28 Dec–5 Jan) | About, Demos, redirects, sitemap/robots/404, speed + mobile checks |
 | Launch | Owner review and fixes, then deploy with owner OK |
 
 ## Open decisions (owner)
 
 1. Look: pick from 2 options in week 1–2.
-2. Contact form service.
-3. Industries from earlier years to include in the strip.
-4. Unused images `overall2.png`, `web-platform-2.png`, `archivemnet.png` (8.8 MB): delete or keep.
+2. Contact form: sender domain and receiving email; Resend + Cloudflare accounts.
+
+Decided: form via Resend (2026-12-07) · industries as above (2026-12-07) · 3 unused images deleted (2026-12-07; `public/` now 640 KB).
