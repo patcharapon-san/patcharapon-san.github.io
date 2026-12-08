@@ -26,9 +26,11 @@ export default function ServicesPage() {
                   {s.title}
                 </Typography>
                 <Typography sx={{ color: "text.secondary" }}>{s.text}</Typography>
-                <Box sx={{ mt: 1 }}>
-                  <TagList items={s.stack} tone="outline" />
-                </Box>
+                {s.stack && (
+                  <Box sx={{ mt: 1 }}>
+                    <TagList items={s.stack} tone="outline" />
+                  </Box>
+                )}
               </Box>
               <Box sx={{ flex: "1 1 340px", minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
                 <Typography sx={{ fontFamily: mono, fontSize: "0.75rem", letterSpacing: "0.08em", textTransform: "uppercase", color: "text.secondary" }}>What you get</Typography>
@@ -42,8 +44,9 @@ export default function ServicesPage() {
                     </Box>
                   ))}
                 </Box>
-                <Box sx={{ mt: "auto" }}>
+                <Box sx={{ mt: "auto", display: "flex", flexWrap: "wrap", columnGap: 6, rowGap: 2 }}>
                   <ArrowLink href={s.proof.href}>{s.proof.label}</ArrowLink>
+                  {s.demo && <ArrowLink href={s.demo.href}>{s.demo.label}</ArrowLink>}
                 </Box>
               </Box>
             </Card>

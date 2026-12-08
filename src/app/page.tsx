@@ -78,7 +78,7 @@ export default function Home() {
       </Section>
 
       <Section tone="alt" index={5} eyebrow="Services" title="What I can do for you">
-        <Box sx={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", columnGap: 6, borderTop: 1, borderColor: "divider" }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(5, 1fr)" }, columnGap: 6, borderTop: 1, borderColor: "divider" }}>
           {services.map((s, i) => (
             <Box key={s.title} component="a" href="/services" sx={{ py: 5.5, borderBottom: 1, borderColor: "divider", color: "inherit", textDecoration: "none", "&:hover h3": { textDecoration: "underline", textDecorationColor: ds("highlight"), textUnderlineOffset: "4px" } }}>
               <Typography sx={{ fontFamily: "var(--font-jetbrains-mono), monospace", fontSize: "0.75rem", color: "secondary.main" }}>{String(i + 1).padStart(2, "0")}</Typography>
