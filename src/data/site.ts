@@ -41,7 +41,7 @@ export const services = [
     text: "Facebook, TikTok Shop and LINE in one inbox. Comments on posts and Lives turn into orders.",
     stack: ["Facebook Graph API", "TikTok Shop", "LINE", ".NET", "Laravel"],
     gets: ["One inbox for every chat channel", "Orders created from post and Live comments", "Views scoped by role: owner, marketing, warehouse, support"],
-    proof: { label: "See the social commerce case study", href: "/work/social-commerce-inbox" },
+    proof: { label: "See the social commerce project", href: "/work?industry=Beauty%20retail" },
     demo: { label: "Try the live demo", href: "/demos/ecommerce" },
   },
   {
@@ -50,7 +50,7 @@ export const services = [
     text: "Custom platforms, or headless Shopify when you want a fast storefront with no backend to run.",
     stack: ["Next.js", "Shopify", "Laravel", "PostgreSQL"],
     gets: ["Storefront and checkout", "Headless Shopify with no separate backend", "Affiliate engine that works with your existing back office"],
-    proof: { label: "See the e-commerce case study", href: "/work/ecommerce-affiliate-platform" },
+    proof: { label: "See the e-commerce project", href: "/work?industry=D2C%20retail" },
   },
   {
     title: "Custom business systems",

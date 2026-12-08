@@ -158,6 +158,7 @@ export default function DashboardDemo() {
                 <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1, mb: 2 }}>
                   Historical performance trends showing Active Connections, Throughput, Response Time, Success Rate, and Error Count over the past month
                 </Typography>
+                <Box sx={{ overflowX: "auto" }}>
                 <MultiLineChart
                   series={[
                     { label: 'Active Connections', data: SYSTEM_METRICS_DATA.activeConnections, color: 'var(--ds-chart1)' },
@@ -171,6 +172,7 @@ export default function DashboardDemo() {
                   xAxisLabels={monthLabels}
                   gridColor={colorCombos.border.light}
                 />
+                </Box>
               </Paper>
             </GridLegacy>
           </GridLegacy>
@@ -234,7 +236,9 @@ export default function DashboardDemo() {
                 <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1, mb: 2 }}>
                   Each dot shows user count vs API response time. This relationship feeds into the multi-line chart&apos;s Active Connections and Response Time series above.
                 </Typography>
-                <ScatterPlotMini points={scatterPoints} width={520} height={220} pointColor={colorCombos.button.secondary.text} />
+                <Box sx={{ overflowX: "auto" }}>
+                  <ScatterPlotMini points={scatterPoints} width={520} height={220} pointColor={colorCombos.button.secondary.text} />
+                </Box>
               </Paper>
             </GridLegacy>
           </GridLegacy>
