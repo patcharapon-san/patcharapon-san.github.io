@@ -51,6 +51,7 @@ export default function AboutPage() {
             <Box key={w.label} sx={{ border: 1, borderColor: "divider", borderRadius: `${radius.lg}px`, p: 5, bgcolor: "background.paper" }}>
               <Typography sx={{ fontFamily: "var(--font-space-grotesk), sans-serif", fontWeight: 700, fontSize: "1.875rem", lineHeight: 1.15, color: "secondary.main" }}>{w.value}</Typography>
               <Typography sx={{ fontSize: "0.9375rem", color: "text.secondary" }}>{w.label}</Typography>
+              {w.context && <Typography sx={{ fontSize: "0.8125rem", color: "text.secondary", mt: 2, pt: 2, borderTop: 1, borderColor: "divider" }}>{w.context}</Typography>}
             </Box>
           ))}
         </Box>
