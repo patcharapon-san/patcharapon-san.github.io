@@ -45,7 +45,7 @@ export interface Project {
   title: string;
   summary: string;
   stats: { value: string; label: string }[];
-  /** Empty = not supplied by the owner yet. */
+  /** Empty = steps not listed yet; the card shows "Delivered · in production". */
   steps: DeliveryStep[];
   /** Simple top-to-bottom diagram for the card; index of the highlighted node. */
   diagram?: { nodes: string[]; key: number; label: string };
@@ -63,7 +63,7 @@ export const projects: Project[] = [
     title: "Social-commerce inbox & order automation",
     summary: "Chats from Facebook, TikTok Shop and LINE in one inbox. Comments on posts and Lives turn into orders automatically.",
     stats: [
-      { value: "~600", label: "automated tests" },
+      { value: "600+", label: "automated tests and scenarios" },
       { value: "3", label: "platforms in one inbox" },
     ],
     steps: ALL_STEPS,
@@ -99,7 +99,7 @@ export const projects: Project[] = [
     title: "Headless Shopify storefront",
     summary: "A fast custom storefront on Shopify with no separate backend to run or maintain.",
     stats: [
-      { value: "98/100", label: "Google Lighthouse speed score (desktop)" },
+      { value: "98/100", label: "Google Lighthouse score at handover (desktop)" },
       { value: "~1 min", label: "from Shopify change to live site" },
       { value: "No developer", label: "needed to update products and content" },
     ],

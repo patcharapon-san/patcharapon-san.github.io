@@ -94,7 +94,7 @@ export function ProjectCard({
   title: string;
   summary: string;
   stats?: { value: ReactNode; label: ReactNode }[];
-  /** `[]` shows a placeholder: the owner has not supplied the steps yet. Leave undefined to hide. */
+  /** `[]` shows "Delivered · in production" (steps not listed yet). Leave undefined to hide. */
   steps?: DeliveryStep[];
   href?: string;
   /** Diagram or demo visual. Omit to show no visual. */
@@ -124,9 +124,7 @@ export function ProjectCard({
           {steps.length > 0 ? (
             <TagList items={steps.map((s) => STEP_LABEL[s])} />
           ) : (
-            <Typography sx={{ fontFamily: "var(--font-jetbrains-mono), monospace", fontSize: "0.6875rem", color: "text.secondary" }}>
-              [STEPS COVERED · from owner]
-            </Typography>
+            <TagList items={["Delivered · in production"]} />
           )}
         </Box>
       )}

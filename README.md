@@ -30,14 +30,12 @@ Visit the live website: [patcharapon-san.github.io](https://patcharapon-san.gith
 ## 🗂️ Website Structure
 
 ### Main Pages
-1. **Home** (`/`) - Professional landing page with core competencies and client success stories
-2. **About** (`/about`) - Detailed professional journey, experience across 7 industries
-3. **Project Portfolio** (`/project-portfolio`) - Central hub with category overview and featured projects
-
-### Portfolio Categories
-- **Enterprise Solutions** - AWS Lambda microservices, government systems, large-scale applications
-- **Web Platforms** - Modern web applications, e-commerce solutions, marketing platforms  
-- **Desktop Systems** - WPF applications, manufacturing systems, 3D visualization tools
+1. **Home** (`/`) - Delivery flow, selected work, industries and live demos
+2. **Services** (`/services`) - What I offer, end to end
+3. **Work** (`/work`) - All projects with step and industry filters, plus case studies
+4. **Demos** (`/demos`) - Interactive demos with sample data
+5. **About** (`/about`) - Experience, industries and skills
+6. **Contact** (`/contact`) - Contact form and email
 
 ## 🛠️ Technologies Used
 
@@ -105,8 +103,7 @@ patcharapon-san.github.io/
 │   │   ├── 📁 demos/                   # Demo list + agentic, dashboard, ecommerce, etl demos
 │   │   ├── 📁 about/                   # About (skills merged in)
 │   │   ├── 📁 contact/                 # Contact form (sends through the contact Worker)
-│   │   ├── 📁 design-system/           # Living reference of tokens and components
-│   │   └── 📁 skills/, showcase/, project-portfolio/   # Redirects from old URLs
+│   │   └── 📁 design-system/           # Living reference of tokens and components (dev only)
 │   ├── 📁 design/                      # tokens.ts (single source of truth), theme.ts, TokenStyles
 │   ├── 📁 components/
 │   │   ├── 📁 ui/                      # Design-system components (SiteNav, Section, ProjectCard, ...)
@@ -131,7 +128,7 @@ Version 3, "navy + cognac" (chosen 2026-12-07). All colours, type, spacing and r
 - **Light:** warm paper background, navy for buttons and links, cognac for highlights.
 - **Dark:** navy page, periwinkle for actions, copper for highlights.
 - **Type:** Space Grotesk headings, Inter body text, JetBrains Mono labels.
-- **Components:** `src/components/ui/`; see `/design-system` in the running site and `docs/design-system.md`.
+- **Components:** `src/components/ui/`; see `/design-system` in `npm run dev` (hidden on the live site) and `docs/design-system.md`.
 
 ## 🚀 Deployment
 
@@ -189,7 +186,7 @@ This project is personal portfolio code. Feel free to reference the structure an
 
 **Patcharapon Sangsatra**
 - Portfolio: [patcharapon-san.github.io](https://patcharapon-san.github.io)
-- LinkedIn: [Connect with me](https://linkedin.com/in/patcharapon-sangsatra)
+- LinkedIn: [Connect with me](https://www.linkedin.com/in/patcharaponsan/)
 - GitHub: [@patcharapon-san](https://github.com/patcharapon-san)
 
 ---
