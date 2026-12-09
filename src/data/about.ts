@@ -44,8 +44,8 @@ export const trackRecord: { value: string; label: string; context?: string }[] =
     context: "Secure, compliant application workflows with role-based access and audit trails.",
   },
   {
-    value: "9+ years",
-    label: "building with C# / .NET",
+    value: "10+ years",
+    label: "building software, mostly C# / .NET",
     context: "The main technology behind the enterprise systems I’ve built and supported, from reporting to integrations.",
   },
 ];

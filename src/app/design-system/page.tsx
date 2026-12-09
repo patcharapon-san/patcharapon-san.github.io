@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Box, MenuItem, Typography } from "@mui/material";
 import { colors, ds, radius, typography, type ColorToken } from "@/design/tokens";
 import {
@@ -24,6 +25,8 @@ export const metadata: Metadata = {
 const swatches = (Object.keys(colors.light) as ColorToken[]).filter((k) => !/Bg$|shadow/.test(k));
 
 export default function DesignSystemPage() {
+  // Internal reference: available in `npm run dev` only, hidden on the live site.
+  if (process.env.NODE_ENV === "production") notFound();
   return (
     <>
       <PageHeader

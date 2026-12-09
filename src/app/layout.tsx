@@ -28,35 +28,31 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
+const SITE_URL = "https://patcharapon-san.github.io";
+const TITLE = "Patcharapon Sangsatra · Freelance developer & technical consultant";
+const DESCRIPTION = "Give me the problem. I'll take it to production. Requirements, design, build, deployment and audit: I can cover every step, working with your team or leading it.";
+
 export const metadata: Metadata = {
-  title: "Patcharapon Sangsatra · Freelance developer & technical consultant",
-  description: "Requirements, design, build, deployment and audit: I can cover every step, working with your team or leading it. For businesses in Thailand and worldwide.",
-  keywords: ["Full Stack Developer", "React Developer", "Next.js", ".NET Developer", "Web Development", "Portfolio", "Patcharapon Sangsatra"],
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: ["Freelance developer", "Technical consultant", "Next.js", ".NET", "Azure", "Shopify", "DevOps", "Patcharapon Sangsatra"],
   authors: [{ name: "Patcharapon Sangsatra" }],
   creator: "Patcharapon Sangsatra",
   publisher: "Patcharapon Sangsatra",
   openGraph: {
-    title: "Patcharapon Sangsatra - Full Stack Developer Portfolio",
-    description: "Full Stack Developer specializing in web development, enterprise solutions, and modern technologies. View my portfolio of successful projects and technical expertise.",
+    title: TITLE,
+    description: DESCRIPTION,
     type: "website",
-    url: "https://patcharapon-san.github.io/",
-    siteName: "Patcharapon Sangsatra Portfolio",
-    images: [
-      {
-        url: "https://patcharapon-san.github.io/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Patcharapon Sangsatra - Full Stack Developer Portfolio",
-      },
-    ],
+    siteName: "Patcharapon Sangsatra",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Give me the problem. I'll take it to production. Patcharapon Sangsatra, freelance developer and technical consultant" }],
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Patcharapon Sangsatra - Full Stack Developer Portfolio",
-    description: "Full Stack Developer specializing in web development, enterprise solutions, and modern technologies. View my portfolio and technical expertise.",
-    images: ["https://patcharapon-san.github.io/og-image.jpg"],
-    creator: "@patcharapon_san",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,
@@ -68,9 +64,6 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-  verification: {
-    google: "your-google-verification-code",
   },
 };
 
