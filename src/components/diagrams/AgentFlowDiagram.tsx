@@ -91,7 +91,7 @@ export default function AgentFlowDiagram({ states, stage, width = 1100, height =
     };
 
     return (
-        <svg width={width} height={height} role="img" aria-label="Multi-agent workflow orchestration diagram">
+        <svg width={width} height={height} role="img" aria-label="AI agent workflow diagram: task, planner, three parallel agents, review gate, integrate">
             <defs>
                 {ARROW_COLORS.map((color) => (
                     <marker
@@ -112,7 +112,7 @@ export default function AgentFlowDiagram({ states, stage, width = 1100, height =
             <rect x={0} y={0} width={width} height={height} fill="var(--ds-surface)" />
 
             <text x={width / 2} y={28} fontSize={18} fontWeight={700} fill="var(--ds-text)" textAnchor="middle">
-                Multi-Agent Task Orchestration
+                AI Agent Task Orchestration
             </text>
 
             {/* Task intake */}

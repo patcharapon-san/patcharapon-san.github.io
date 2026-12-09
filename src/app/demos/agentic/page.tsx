@@ -81,7 +81,7 @@ export default function AgenticDemo() {
 
     return (
         <>
-            <PageHeader back={{ href: "/demos", label: "All demos" }} eyebrow="Live demo · sample data" title="Agentic workflow" intro="How a single task moves through a multi-agent pipeline: planning, parallel execution, a review gate, and the retry loop when work is rejected." />
+            <PageHeader back={{ href: "/demos", label: "All demos" }} eyebrow="Live demo · sample data" title="AI agent workflow" intro="How one coding task moves through a team of AI agents: a planner splits the work, agents run in parallel, and a review gate checks every change before it is merged, sending weak work back for a retry." />
 
             <Box sx={{ py: { xs: 10, md: 14 } }}>
                 <PageContainer>
