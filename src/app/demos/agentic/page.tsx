@@ -2,7 +2,7 @@
 import { DemoGuide, PageContainer, PageHeader, guideSpot, useStepPlayer } from "@/components/ui";
 import { Box, Chip, Paper, Stack, Typography } from "@mui/material";
 import GridLegacy from "@mui/material/GridLegacy";
-import { colorCombos } from "@/utils/colors";
+import { ds } from "@/design/tokens";
 import AgentFlowDiagram from "@/components/diagrams/AgentFlowDiagram";
 import {
     agents,
@@ -23,26 +23,26 @@ const panelName: Record<AgentGuidePanel, string> = {
 };
 
 const stateChip: Record<AgentState, { label: string; bg: string; fg: string }> = {
-    idle: { label: "Idle", bg: colorCombos.background.accent, fg: colorCombos.text.secondary_1 },
-    running: { label: "Running", bg: colorCombos.button.primary.background, fg: colorCombos.button.primary.text },
-    done: { label: "Done", bg: colorCombos.button.success.background, fg: colorCombos.button.success.text },
-    retry: { label: "Retrying", bg: colorCombos.button.warning.background, fg: colorCombos.button.warning.text },
-    blocked: { label: "Blocked", bg: colorCombos.button.error.background, fg: colorCombos.button.error.text },
+    idle: { label: "Idle", bg: ds("primarySoft"), fg: ds("textMuted") },
+    running: { label: "Running", bg: ds("primary"), fg: ds("onPrimary") },
+    done: { label: "Done", bg: ds("success"), fg: ds("onPrimary") },
+    retry: { label: "Retrying", bg: ds("warning"), fg: ds("onPrimary") },
+    blocked: { label: "Blocked", bg: ds("danger"), fg: ds("onPrimary") },
 };
 
 const logColor: Record<LogLevel, string> = {
-    info: colorCombos.text.secondary_1,
-    warn: colorCombos.button.warning.background,
-    error: colorCombos.button.error.background,
-    success: colorCombos.button.success.background,
+    info: ds("textMuted"),
+    warn: ds("warning"),
+    error: ds("danger"),
+    success: ds("success"),
 };
 
 const Metric = ({ label, value }: { label: string; value: string }) => (
-    <Paper sx={{ p: 2, textAlign: "center", height: "100%", bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}>
-        <Typography variant="h4" sx={{ fontWeight: 700, fontFamily: "var(--font-space-grotesk), sans-serif", color: colorCombos.text.title }}>
+    <Paper sx={{ p: 2, textAlign: "center", height: "100%", bgcolor: ds("surface"), border: `1px solid ${ds("border")}` }}>
+        <Typography variant="h4" sx={{ fontWeight: 700, fontFamily: "var(--font-space-grotesk), sans-serif", color: ds("text") }}>
             {value}
         </Typography>
-        <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1 }}>
+        <Typography variant="body2" sx={{ color: ds("textMuted") }}>
             {label}
         </Typography>
     </Paper>
@@ -71,8 +71,8 @@ export default function AgenticDemo() {
                         size="small"
                         sx={{
                             fontWeight: i === currentStageIndex ? 700 : 500,
-                            backgroundColor: i === currentStageIndex ? colorCombos.button.primary.background : colorCombos.background.accent,
-                            color: i === currentStageIndex ? colorCombos.button.primary.text : colorCombos.text.secondary_1,
+                            backgroundColor: i === currentStageIndex ? ds("primary") : ds("primarySoft"),
+                            color: i === currentStageIndex ? ds("onPrimary") : ds("textMuted"),
                         }}
                     />
                 ))}
@@ -89,7 +89,7 @@ export default function AgenticDemo() {
 
                     {/* Diagram */}
                     <Box id={spot("diagram").id} sx={{ ...spot("diagram").sx, mb: 4 }}>
-                        <Paper sx={{ p: 2, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary, overflowX: "auto" }}>
+                        <Paper sx={{ p: 2, border: `1px solid ${ds("border")}`, bgcolor: ds("surface"), overflowX: "auto" }}>
                             <Box sx={{ minWidth: 1100 }}>
                                 <AgentFlowDiagram states={step.states} stage={step.stage} width={1100} height={380} />
                             </Box>
@@ -125,7 +125,7 @@ export default function AgenticDemo() {
                                     return (
                                         <Paper
                                             key={agent.id}
-                                            sx={{ p: 2, bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}
+                                            sx={{ p: 2, bgcolor: ds("surface"), border: `1px solid ${ds("border")}` }}
                                         >
                                             <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 0.5 }}>
                                                 <Typography variant="h3" sx={{ fontSize: "1.0625rem" }}>
@@ -137,7 +137,7 @@ export default function AgenticDemo() {
                                                     sx={{ backgroundColor: chip.bg, color: chip.fg, fontWeight: 600 }}
                                                 />
                                             </Box>
-                                            <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1 }}>
+                                            <Typography variant="body2" sx={{ color: ds("textMuted") }}>
                                                 {agent.role}
                                             </Typography>
                                         </Paper>
@@ -158,8 +158,8 @@ export default function AgenticDemo() {
                                     p: 2,
                                     maxHeight: 420,
                                     overflowY: "auto",
-                                    bgcolor: colorCombos.background.primary,
-                                    border: `1px solid ${colorCombos.border.light}`,
+                                    bgcolor: ds("surface"),
+                                    border: `1px solid ${ds("border")}`,
                                 }}
                             >
                                 <Stack spacing={1.5}>
@@ -175,7 +175,7 @@ export default function AgenticDemo() {
                                                     backgroundColor: logColor[entry.level],
                                                 }}
                                             />
-                                            <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1 }}>
+                                            <Typography variant="body2" sx={{ color: ds("textMuted") }}>
                                                 {entry.message}
                                             </Typography>
                                         </Box>
@@ -191,21 +191,21 @@ export default function AgenticDemo() {
                         <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
                             What this pattern solves
                         </Typography>
-                        <Typography variant="body1" sx={{ color: colorCombos.text.secondary_1, mb: 2 }}>
+                        <Typography variant="body1" sx={{ color: ds("textMuted"), mb: 2 }}>
                             Handing a whole feature to a single agent tends to fail quietly: the work is plausible but unverified.
                             Splitting the task changes that. A <strong>planner</strong> decomposes the request so independent work can run
                             in parallel, an <strong>explorer</strong> grounds the change in the real codebase before a line is written, and
                             a <strong>tester</strong> derives cases from the plan rather than from the implementation - so the tests
                             do not simply agree with whatever the implementer did.
                         </Typography>
-                        <Typography variant="body1" sx={{ color: colorCombos.text.secondary_1, mb: 2 }}>
+                        <Typography variant="body1" sx={{ color: ds("textMuted"), mb: 2 }}>
                             The <strong>review gate</strong> is the part that matters most. Nothing merges until it passes, and a rejection
                             sends the work back with feedback attached rather than escalating to a human. In the run above, the first diff
                             is rejected for an unhandled null on an empty result set, the implementer patches it, the suite re-runs, and only
                             then does the change integrate. That loop is what makes the throughput trustworthy instead of merely fast.
                         </Typography>
-                        <Paper sx={{ p: 2, bgcolor: colorCombos.background.accent, border: `1px solid ${colorCombos.border.light}` }}>
-                            <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1 }}>
+                        <Paper sx={{ p: 2, bgcolor: ds("primarySoft"), border: `1px solid ${ds("border")}` }}>
+                            <Typography variant="body2" sx={{ color: ds("textMuted") }}>
                                 <strong>Note:</strong> this page runs a scripted simulation, not live model calls. The site is a static
                                 export with no backend, so the timings and log lines are fixed in order to illustrate the orchestration
                                 pattern. The workflow it depicts is the one used in real project work.

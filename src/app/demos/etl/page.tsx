@@ -2,7 +2,7 @@
 import { DemoGuide, PageContainer, PageHeader, guideSpot, useStepPlayer } from "@/components/ui";
 import { Box, Paper, Stack, Typography } from "@mui/material";
 import GridLegacy from "@mui/material/GridLegacy";
-import { colorCombos } from "@/utils/colors";
+import { ds } from "@/design/tokens";
 import CaseStudy from "@/components/CaseStudy";
 import { etlCaseStudy } from "@/data/caseStudies";
 import EtlFlowDiagram from "@/components/diagrams/EtlFlowDiagram";
@@ -32,24 +32,24 @@ const stateLegend: { state: EtlNodeState; label: string; color: string }[] = [
 ];
 
 const logColor: Record<EtlLogLevel, string> = {
-    info: colorCombos.text.secondary_1,
-    warn: colorCombos.button.warning.background,
-    error: colorCombos.button.error.background,
-    success: colorCombos.button.success.background,
+    info: ds("textMuted"),
+    warn: ds("warning"),
+    error: ds("danger"),
+    success: ds("success"),
 };
 
 const slaDisplay: Record<SlaStatus, { label: string; color: string }> = {
-    "on-track": { label: "On track", color: colorCombos.button.primary.background },
-    "at-risk": { label: "At risk", color: colorCombos.button.warning.background },
-    met: { label: "Met", color: colorCombos.button.success.background },
+    "on-track": { label: "On track", color: ds("primary") },
+    "at-risk": { label: "At risk", color: ds("warning") },
+    met: { label: "Met", color: ds("success") },
 };
 
 const Metric = ({ label, value, color }: { label: string; value: string; color?: string }) => (
-    <Paper sx={{ p: 2, textAlign: "center", height: "100%", bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}>
-        <Typography variant="h4" sx={{ fontWeight: 700, fontFamily: "var(--font-space-grotesk), sans-serif", color: color ?? colorCombos.text.title }}>
+    <Paper sx={{ p: 2, textAlign: "center", height: "100%", bgcolor: ds("surface"), border: `1px solid ${ds("border")}` }}>
+        <Typography variant="h4" sx={{ fontWeight: 700, fontFamily: "var(--font-space-grotesk), sans-serif", color: color ?? ds("text") }}>
             {value}
         </Typography>
-        <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1 }}>
+        <Typography variant="body2" sx={{ color: ds("textMuted") }}>
             {label}
         </Typography>
     </Paper>
@@ -83,7 +83,7 @@ export default function EtlDemo() {
 
                     {/* Diagram */}
                     <Box id={spot("diagram").id} sx={{ ...spot("diagram").sx, mb: 4 }}>
-                        <Paper sx={{ p: 2, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary, overflowX: "auto" }}>
+                        <Paper sx={{ p: 2, border: `1px solid ${ds("border")}`, bgcolor: ds("surface"), overflowX: "auto" }}>
                             <Box sx={{ minWidth: 1100 }}>
                                 <EtlFlowDiagram states={step.states} width={1100} height={420} />
                             </Box>
@@ -124,18 +124,18 @@ export default function EtlDemo() {
                             p: 2,
                             maxHeight: 320,
                             overflowY: "auto",
-                            bgcolor: colorCombos.background.primary,
-                            border: `1px solid ${colorCombos.border.light}`,
+                            bgcolor: ds("surface"),
+                            border: `1px solid ${ds("border")}`,
                         }}
                     >
                         <Stack spacing={1.5}>
                             {logEntries.map((entry) => (
                                 <Box key={entry.key} sx={{ display: "flex", gap: 1.5, alignItems: "flex-start" }}>
                                     <Box sx={{ mt: "6px", width: 8, height: 8, borderRadius: "50%", flexShrink: 0, backgroundColor: logColor[entry.level] }} />
-                                    <Typography variant="body2" sx={{ color: colorCombos.text.light, fontFamily: "monospace", flexShrink: 0 }}>
+                                    <Typography variant="body2" sx={{ color: ds("textMuted"), fontFamily: "monospace", flexShrink: 0 }}>
                                         {entry.clock}
                                     </Typography>
-                                    <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1 }}>
+                                    <Typography variant="body2" sx={{ color: ds("textMuted") }}>
                                         {entry.message}
                                     </Typography>
                                 </Box>
@@ -148,21 +148,21 @@ export default function EtlDemo() {
                     <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
                         What this run shows
                     </Typography>
-                    <Typography variant="body1" sx={{ color: colorCombos.text.secondary_1, mb: 2 }}>
+                    <Typography variant="body1" sx={{ color: ds("textMuted"), mb: 2 }}>
                         Every pipeline works on a good night. What matters is the bad one. This run contains two failures on purpose.
                         An upstream source misses its readiness window, and rather than starting on incomplete data or failing outright,
                         the <strong>dependency-aware trigger holds the pipeline</strong> and routes an alert to on-call with the correlation
                         ID attached. Later the transform stage hits a <strong>transient HTTP 429</strong> from an upstream API, and only the
                         failing stage retries with backoff - the run does not restart from zero.
                     </Typography>
-                    <Typography variant="body1" sx={{ color: colorCombos.text.secondary_1, mb: 4 }}>
+                    <Typography variant="body1" sx={{ color: ds("textMuted"), mb: 4 }}>
                         Both incidents are visible, both are diagnosable from the log without access to the client systems, and the
                         consolidated dataset still lands <strong>54 minutes ahead of the {SLA_DEADLINE} deadline</strong>. That margin is the
                         real deliverable: the business sees a report on time and never learns anything went wrong.
                     </Typography>
 
-                    <Paper sx={{ p: 2, mb: 5, bgcolor: colorCombos.background.accent, border: `1px solid ${colorCombos.border.light}` }}>
-                        <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1 }}>
+                    <Paper sx={{ p: 2, mb: 5, bgcolor: ds("primarySoft"), border: `1px solid ${ds("border")}` }}>
+                        <Typography variant="body2" sx={{ color: ds("textMuted") }}>
                             <strong>Note:</strong> this page replays a representative run on a fixed script - the site is a static export
                             with no backend, and the timings, volumes, and source names are illustrative and client-agnostic. The
                             architecture, failure handling, and observability approach are taken from the production system described below.

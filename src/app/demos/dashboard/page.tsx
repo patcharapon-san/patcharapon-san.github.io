@@ -8,7 +8,7 @@ import BarChartMini from "@/components/charts/BarChartMini";
 import PieChartDonut from "@/components/charts/PieChartDonut";
 import ScatterPlotMini from "@/components/charts/ScatterPlotMini";
 import MultiLineChart from "@/components/charts/MultiLineChart";
-import { colorCombos } from "@/utils/colors";
+import { ds } from "@/design/tokens";
 import { SYSTEM_METRICS_DATA, generateDateLabels } from "@/data/dashboardMetrics";
 import { CheckCircle, ErrorOutline, Timeline, People, CloudQueue, Http } from "@mui/icons-material";
 
@@ -128,17 +128,17 @@ export default function DashboardDemo() {
           {/* KPI Cards */}
           <GridLegacy container spacing={3} sx={{ mb: 3 }}>
             {[
-              { label: 'Users Online', value: usersOnline.toLocaleString(), icon: <People color="primary" />, series: usersSeries, color: colorCombos.button.primary.background },
-              { label: 'Events / min', value: eventsPerMin.toLocaleString(), icon: <Timeline color="primary" />, series: eventsSeries, color: colorCombos.button.success.background },
-              { label: 'API Latency (ms)', value: apiLatencyMs.toString(), icon: <Http color="primary" />, series: latencySeries, color: colorCombos.button.warning.background },
-              { label: 'Batch Success (%)', value: `${batchSuccess}%`, icon: <CheckCircle color="primary" />, series: eventsSeries, color: colorCombos.button.secondary.text },
+              { label: 'Users Online', value: usersOnline.toLocaleString(), icon: <People color="primary" />, series: usersSeries, color: ds("primary") },
+              { label: 'Events / min', value: eventsPerMin.toLocaleString(), icon: <Timeline color="primary" />, series: eventsSeries, color: ds("success") },
+              { label: 'API Latency (ms)', value: apiLatencyMs.toString(), icon: <Http color="primary" />, series: latencySeries, color: ds("warning") },
+              { label: 'Batch Success (%)', value: `${batchSuccess}%`, icon: <CheckCircle color="primary" />, series: eventsSeries, color: ds("primary") },
             ].map((kpi, i) => (
               <GridLegacy key={i} item xs={12} md={6} lg={3}>
-                <Paper sx={{ p: 2.5, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary }}>
+                <Paper sx={{ p: 2.5, border: `1px solid ${ds("border")}`, bgcolor: ds("surface") }}>
                   <Stack direction="row" justifyContent="space-between" alignItems="center">
                     <Box>
-                      <Typography variant="overline" sx={{ color: colorCombos.text.secondary_1 }}>{kpi.label}</Typography>
-                      <Typography variant="h4" sx={{ fontWeight: 700, fontFamily: "var(--font-space-grotesk), sans-serif", color: colorCombos.text.title }}>{kpi.value}</Typography>
+                      <Typography variant="overline" sx={{ color: ds("textMuted") }}>{kpi.label}</Typography>
+                      <Typography variant="h4" sx={{ fontWeight: 700, fontFamily: "var(--font-space-grotesk), sans-serif", color: ds("text") }}>{kpi.value}</Typography>
                     </Box>
                     <Box>{kpi.icon}</Box>
                   </Stack>
@@ -153,9 +153,9 @@ export default function DashboardDemo() {
           {/* Charts Row */}
           <GridLegacy container spacing={3} sx={{ mb: 3 }}>
             <GridLegacy item xs={12}>
-              <Paper sx={{ p: 3, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary }}>
+              <Paper sx={{ p: 3, border: `1px solid ${ds("border")}`, bgcolor: ds("surface") }}>
                 <Typography variant="h3" sx={{ fontSize: "1.0625rem", mb: 1 }}>System performance (30 days)</Typography>
-                <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1, mb: 2 }}>
+                <Typography variant="body2" sx={{ color: ds("textMuted"), mb: 2 }}>
                   Historical performance trends showing Active Connections, Throughput, Response Time, Success Rate, and Error Count over the past month
                 </Typography>
                 <Box sx={{ overflowX: "auto" }}>
@@ -170,7 +170,7 @@ export default function DashboardDemo() {
                   width={800}
                   height={350}
                   xAxisLabels={monthLabels}
-                  gridColor={colorCombos.border.light}
+                  gridColor={ds("border")}
                 />
                 </Box>
               </Paper>
@@ -180,30 +180,30 @@ export default function DashboardDemo() {
           {/* Secondary Charts Row */}
           <GridLegacy container spacing={3} sx={{ mb: 3 }}>
             <GridLegacy item xs={12} md={8}>
-              <Paper sx={{ p: 3, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary }}>
+              <Paper sx={{ p: 3, border: `1px solid ${ds("border")}`, bgcolor: ds("surface") }}>
                 <Typography variant="h3" sx={{ fontSize: "1.0625rem", mb: 1 }}>Requests per minute (last 24 ticks)</Typography>
                 <BarChartMini data={eventsSeries} barColor="var(--ds-chart1)" />
               </Paper>
             </GridLegacy>
             <GridLegacy item xs={12} md={4}>
-              <Paper sx={{ p: 3, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary }}>
+              <Paper sx={{ p: 3, border: `1px solid ${ds("border")}`, bgcolor: ds("surface") }}>
                 <Typography variant="h3" sx={{ fontSize: "1.0625rem", mb: 1 }}>System status</Typography>
                 <Stack spacing={1}>
                   <Stack direction="row" spacing={1} alignItems="center">
-                    <CheckCircle sx={{ color: colorCombos.button.success.background }} />
-                    <Typography sx={{ color: colorCombos.text.secondary_1 }}>All services healthy</Typography>
+                    <CheckCircle sx={{ color: ds("success") }} />
+                    <Typography sx={{ color: ds("textMuted") }}>All services healthy</Typography>
                   </Stack>
                   <Stack direction="row" spacing={1} alignItems="center">
-                    <CloudQueue sx={{ color: colorCombos.button.secondary.text }} />
-                    <Typography sx={{ color: colorCombos.text.secondary_1 }}>Queue depth normal</Typography>
+                    <CloudQueue sx={{ color: ds("primary") }} />
+                    <Typography sx={{ color: ds("textMuted") }}>Queue depth normal</Typography>
                   </Stack>
                   <Stack direction="row" spacing={1} alignItems="center">
-                    <ErrorOutline sx={{ color: colorCombos.button.warning.background }} />
-                    <Typography sx={{ color: colorCombos.text.secondary_1 }}>2 degraded endpoints</Typography>
+                    <ErrorOutline sx={{ color: ds("warning") }} />
+                    <Typography sx={{ color: ds("textMuted") }}>2 degraded endpoints</Typography>
                   </Stack>
                   <Stack direction="row" spacing={1} alignItems="center">
-                    <Timeline sx={{ color: colorCombos.button.primary.background }} />
-                    <Typography sx={{ color: colorCombos.text.secondary_1 }}>
+                    <Timeline sx={{ color: ds("primary") }} />
+                    <Typography sx={{ color: ds("textMuted") }}>
                       Perf Index: {derivedMetrics.performanceIndex}
                     </Typography>
                   </Stack>
@@ -215,13 +215,13 @@ export default function DashboardDemo() {
           {/* Additional Charts Row: Pie & Scatter */}
           <GridLegacy container spacing={3} sx={{ mb: 3 }}>
             <GridLegacy item xs={12} md={4}>
-              <Paper sx={{ p: 3, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary, textAlign: 'center' }}>
+              <Paper sx={{ p: 3, border: `1px solid ${ds("border")}`, bgcolor: ds("surface"), textAlign: 'center' }}>
                 <Typography variant="h3" sx={{ fontSize: "1.0625rem", mb: 1 }}>Traffic distribution</Typography>
-                <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1, mb: 2 }}>
+                <Typography variant="body2" sx={{ color: ds("textMuted"), mb: 2 }}>
                   Current load breakdown (Users/System/API) - these percentages influence throughput patterns in the performance chart
                 </Typography>
                 <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-                  <PieChartDonut data={pieData} width={200} height={200} thickness={20} colors={[colorCombos.button.primary.background, colorCombos.button.success.background, colorCombos.button.warning.background]} />
+                  <PieChartDonut data={pieData} width={200} height={200} thickness={20} colors={[ds("primary"), ds("success"), ds("warning")]} />
                 </Box>
                 <Stack direction="row" spacing={1} justifyContent="center" sx={{ mt: 2 }}>
                   <Chip label={`Users ${pieData[0]}%`} size="small" />
@@ -231,20 +231,20 @@ export default function DashboardDemo() {
               </Paper>
             </GridLegacy>
             <GridLegacy item xs={12} md={8}>
-              <Paper sx={{ p: 3, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary }}>
+              <Paper sx={{ p: 3, border: `1px solid ${ds("border")}`, bgcolor: ds("surface") }}>
                 <Typography variant="h3" sx={{ fontSize: "1.0625rem", mb: 1 }}>Latency vs users</Typography>
-                <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1, mb: 2 }}>
+                <Typography variant="body2" sx={{ color: ds("textMuted"), mb: 2 }}>
                   Each dot shows user count vs API response time. This relationship feeds into the multi-line chart&apos;s Active Connections and Response Time series above.
                 </Typography>
                 <Box sx={{ overflowX: "auto" }}>
-                  <ScatterPlotMini points={scatterPoints} width={520} height={220} pointColor={colorCombos.button.secondary.text} />
+                  <ScatterPlotMini points={scatterPoints} width={520} height={220} pointColor={ds("primary")} />
                 </Box>
               </Paper>
             </GridLegacy>
           </GridLegacy>
 
           {/* Activity Table */}
-          <Paper sx={{ p: 2, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary }}>
+          <Paper sx={{ p: 2, border: `1px solid ${ds("border")}`, bgcolor: ds("surface") }}>
             <Typography variant="h3" sx={{ fontSize: "1.0625rem", mb: 1 }}>Recent activity</Typography>
             <Table size="small">
               <TableHead>
@@ -264,9 +264,9 @@ export default function DashboardDemo() {
                         size="small"
                         sx={{
                           backgroundColor:
-                            row.type === 'error' ? colorCombos.button.warning.background :
-                            row.type === 'warn' ? colorCombos.button.secondary.text : colorCombos.button.success.background,
-                          color: colorCombos.button.primary.text
+                            row.type === 'error' ? ds("warning") :
+                            row.type === 'warn' ? ds("primary") : ds("success"),
+                          color: ds("onPrimary")
                         }}
                       />
                     </TableCell>
