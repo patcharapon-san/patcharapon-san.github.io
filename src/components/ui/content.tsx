@@ -103,7 +103,17 @@ export function ArrowLink({ href, children }: { href: string; children: ReactNod
     <Box
       component={Link}
       href={href}
-      sx={{ color: "primary.main", fontWeight: 600, fontSize: "0.875rem", textDecoration: "none", "&:hover": { textDecoration: "underline" } }}
+      sx={{
+        display: "inline-flex",
+        alignItems: "center",
+        alignSelf: "flex-start",
+        minHeight: 44,
+        color: "primary.main",
+        fontWeight: 600,
+        fontSize: "0.875rem",
+        textDecoration: "none",
+        "&:hover": { textDecoration: "underline" },
+      }}
     >
       {children} →
     </Box>

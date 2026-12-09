@@ -7,6 +7,9 @@ import { SITE_NAME, socialLinks } from "@/data/site";
 import { Section } from "./layout";
 import { Button } from "./patterns";
 
+/** Footer links: at least 44 px tall so they are easy to tap. */
+const footerLink = { display: "inline-flex", alignItems: "center", minHeight: 44, color: "inherit" } as const;
+
 /**
  * Closing call to action + footer, on every page.
  * The call to action is hidden on /contact, where the form already is.
@@ -41,6 +44,7 @@ export default function SiteFooter() {
             display: "flex",
             flexWrap: "wrap",
             justifyContent: "space-between",
+            alignItems: "center",
             gap: 2,
             color: "text.secondary",
             fontSize: "0.875rem",
@@ -51,11 +55,11 @@ export default function SiteFooter() {
           </Typography>
           <Box component="span" sx={{ display: "flex", gap: 3 }}>
             {socialLinks.map((l) => (
-              <Box key={l.href} component="a" href={l.href} target="_blank" rel="noopener noreferrer" sx={{ color: "inherit" }}>
+              <Box key={l.href} component="a" href={l.href} target="_blank" rel="noopener noreferrer" sx={footerLink}>
                 {l.label}
               </Box>
             ))}
-            <Box component="a" href={`mailto:${PUBLIC_EMAIL}`} sx={{ color: "inherit" }}>
+            <Box component="a" href={`mailto:${PUBLIC_EMAIL}`} sx={footerLink}>
               Email
             </Box>
           </Box>

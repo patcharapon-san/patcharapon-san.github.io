@@ -27,7 +27,7 @@ Form on site ──POST JSON──▶ this Worker ──Resend API──▶ owne
 | `turnstileToken` | when Turnstile is on | from the Turnstile widget |
 | `website` | no | hidden honeypot; must stay empty |
 
-Responses: `200 {ok:true}` · `400 {error}` invalid input · `403` origin or bot check · `429` too many requests · `502` email send failed.
+Responses: `200 {ok:true}` · `400 {error}` invalid input · `403` origin or bot check · `429` too many requests · `502` email send failed · `503` bot-check secret missing (the Worker refuses instead of skipping the check).
 
 ## Setup (owner)
 
@@ -36,11 +36,23 @@ cd workers/contact
 npx wrangler login                       # opens Cloudflare sign-in
 npx wrangler secret put RESEND_API_KEY   # paste the key when asked; never commit it
 npx wrangler secret put TO_EMAIL         # the Resend account email
-npx wrangler secret put TURNSTILE_SECRET # optional, enables the bot check
+npx wrangler secret put TURNSTILE_SECRET # required: without it every submission gets 503
 npx wrangler deploy                      # prints the Worker URL (*.workers.dev)
 ```
 
 The printed URL goes into the site as `NEXT_PUBLIC_CONTACT_ENDPOINT`. It's public by design; the key stays in the Worker.
+
+## Local testing
+
+`wrangler.toml` holds production settings only (no localhost). To test locally, create `workers/contact/.dev.vars` (ignored by git) with Cloudflare's always-pass Turnstile test secret:
+
+```sh
+ALLOWED_ORIGINS=http://localhost:3000
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+TURNSTILE_HOSTNAMES=example.com
+```
+
+Then run `npx wrangler dev` and start the site with `NEXT_PUBLIC_CONTACT_ENDPOINT=http://localhost:8787 npm run dev`.
 
 ## Test
 

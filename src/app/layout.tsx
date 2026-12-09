@@ -82,8 +82,13 @@ export default function RootLayout({
         <InitColorSchemeScript attribute={COLOR_SCHEME_ATTRIBUTE} defaultMode="light" />
         <AppRouterCacheProvider>
           <ClientThemeProvider>
+            <a href="#main" className="skip-link">
+              Skip to content
+            </a>
             <SiteNav />
-            <main>{children}</main>
+            <main id="main" tabIndex={-1}>
+              {children}
+            </main>
             <SiteFooter />
           </ClientThemeProvider>
         </AppRouterCacheProvider>

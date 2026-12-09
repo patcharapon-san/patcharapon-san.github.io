@@ -11,7 +11,8 @@ export interface Env {
   TO_EMAIL: string; // secret: receiving inbox (must be the Resend account email while using the test sender)
   FROM_EMAIL?: string; // var: defaults to Resend's test sender
   ALLOWED_ORIGINS: string; // var: comma-separated
-  TURNSTILE_SECRET?: string; // secret: enables the bot check when set
+  TURNSTILE_SECRET?: string; // secret: required; without it every submission is refused (503)
+  TURNSTILE_HOSTNAMES?: string; // var: comma-separated hostnames the Turnstile token must come from
   RATE_LIMITER?: { limit(opts: { key: string }): Promise<{ success: boolean }> };
 }
 
@@ -96,7 +97,10 @@ function json(status: number, body: object, headers: Record<string, string>) {
   });
 }
 
-async function verifyTurnstile(token: unknown, ip: string, secret: string): Promise<boolean> {
+const list = (v: string | undefined) =>
+  (v ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+
+async function verifyTurnstile(token: unknown, ip: string, secret: string, hostnames: string[]): Promise<boolean> {
   if (typeof token !== "string" || !token) return false;
   const form = new FormData();
   form.append("secret", secret);
@@ -106,8 +110,9 @@ async function verifyTurnstile(token: unknown, ip: string, secret: string): Prom
     method: "POST",
     body: form,
   });
-  const out = (await res.json()) as { success?: boolean };
-  return out.success === true;
+  const out = (await res.json()) as { success?: boolean; hostname?: string };
+  // Also check where the token was issued, as Cloudflare recommends.
+  return out.success === true && typeof out.hostname === "string" && hostnames.includes(out.hostname);
 }
 
 export default {
@@ -137,7 +142,9 @@ export default {
       return json(200, { ok: true }, cors);
     }
 
-    if (env.TURNSTILE_SECRET && !(await verifyTurnstile(body.turnstileToken, ip, env.TURNSTILE_SECRET))) {
+    // Fail closed: if the bot-check secret is missing, refuse instead of skipping the check.
+    if (!env.TURNSTILE_SECRET) return json(503, { error: "bot_check_unavailable" }, cors);
+    if (!(await verifyTurnstile(body.turnstileToken, ip, env.TURNSTILE_SECRET, list(env.TURNSTILE_HOSTNAMES)))) {
       return json(403, { error: "bot_check_failed" }, cors);
     }
 

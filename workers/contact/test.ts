@@ -6,13 +6,20 @@ const ORIGIN = "https://patcharapon-san.github.io";
 const env: Env = {
   RESEND_API_KEY: "test-key",
   TO_EMAIL: "owner@example.com",
-  ALLOWED_ORIGINS: `${ORIGIN},http://localhost:3000`,
+  ALLOWED_ORIGINS: ORIGIN,
+  TURNSTILE_SECRET: "s",
+  TURNSTILE_HOSTNAMES: "patcharapon-san.github.io",
 };
-const good = { name: "Ann", email: "ann@example.com", projectType: "build", message: "Need a storefront built." };
+const good = { name: "Ann", email: "ann@example.com", projectType: "build", message: "Need a storefront built.", turnstileToken: "tok" };
 
 let sent: { url: string; body: any }[] = [];
 let resendStatus = 200;
+let turnstile: { success: boolean; hostname?: string } = { success: true, hostname: "patcharapon-san.github.io" };
 globalThis.fetch = (async (url: string, init: RequestInit) => {
+  if (url.includes("turnstile")) {
+    const token = (init.body as FormData).get("response");
+    return new Response(JSON.stringify(token === "tok" ? turnstile : { success: false }));
+  }
   sent.push({ url, body: JSON.parse(String(init.body)) });
   return new Response("{}", { status: resendStatus });
 }) as typeof fetch;
@@ -31,6 +38,7 @@ let n = 0;
 async function t(name: string, fn: () => Promise<void> | void) {
   sent = [];
   resendStatus = 200;
+  turnstile = { success: true, hostname: "patcharapon-san.github.io" };
   await fn();
   n++;
   console.log("ok", name);
@@ -101,8 +109,27 @@ await t("rate limit -> 429, nothing sent", async () => {
   assert.equal(sent.length, 0);
 });
 
-await t("Turnstile on: missing token -> 403", async () => {
-  const r = await post(good, ORIGIN, { ...env, TURNSTILE_SECRET: "s" });
+await t("missing Turnstile token -> 403", async () => {
+  const r = await post({ ...good, turnstileToken: undefined });
+  assert.equal(r.status, 403);
+  assert.equal(sent.length, 0);
+});
+
+await t("token from another hostname -> 403", async () => {
+  turnstile = { success: true, hostname: "evil.example" };
+  const r = await post(good);
+  assert.equal(r.status, 403);
+  assert.equal(sent.length, 0);
+});
+
+await t("no Turnstile secret -> 503 (fail closed), nothing sent", async () => {
+  const r = await post(good, ORIGIN, { ...env, TURNSTILE_SECRET: undefined });
+  assert.equal(r.status, 503);
+  assert.equal(sent.length, 0);
+});
+
+await t("localhost is not allowed in production settings", async () => {
+  const r = await post(good, "http://localhost:3000");
   assert.equal(r.status, 403);
   assert.equal(sent.length, 0);
 });
