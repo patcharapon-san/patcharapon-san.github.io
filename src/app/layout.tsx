@@ -8,6 +8,7 @@ import TokenStyles from "@/design/TokenStyles";
 import { COLOR_SCHEME_ATTRIBUTE } from "@/design/theme";
 import SiteNav from "@/components/ui/SiteNav";
 import SiteFooter from "@/components/ui/SiteFooter";
+import Analytics from "@/components/Analytics";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -86,6 +87,7 @@ export default function RootLayout({
             <SiteFooter />
           </ClientThemeProvider>
         </AppRouterCacheProvider>
+        <Analytics />
       </body>
     </html>
   );
