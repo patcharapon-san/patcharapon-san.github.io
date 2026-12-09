@@ -19,32 +19,32 @@ export type EtlFlowDiagramProps = {
 // "pending" (grey) when no state is supplied for them.
 
 const palette: Record<EtlNodeState, { fill: string; stroke: string; text: string }> = {
-    pending: { fill: "#f5f5f5", stroke: "#9e9e9e", text: "#616161" },
-    running: { fill: "#e3f2fd", stroke: "#1976d2", text: "#0d47a1" },
-    done: { fill: "#e8f5e9", stroke: "#2e7d32", text: "#1b5e20" },
-    late: { fill: "#fff8e1", stroke: "#f9a825", text: "#f57f17" },
-    failed: { fill: "#ffebee", stroke: "#d32f2f", text: "#b71c1c" },
-    retrying: { fill: "#fff3e0", stroke: "#ed6c02", text: "#e65100" },
+    pending: { fill: "var(--ds-status-idle-bg)", stroke: "var(--ds-status-idle)", text: "var(--ds-status-idle-text)" },
+    running: { fill: "var(--ds-status-active-bg)", stroke: "var(--ds-status-active)", text: "var(--ds-status-active-text)" },
+    done: { fill: "var(--ds-status-done-bg)", stroke: "var(--ds-status-done)", text: "var(--ds-status-done-text)" },
+    late: { fill: "var(--ds-status-late-bg)", stroke: "var(--ds-status-late)", text: "var(--ds-status-late-text)" },
+    failed: { fill: "var(--ds-status-fail-bg)", stroke: "var(--ds-status-fail)", text: "var(--ds-status-fail-text)" },
+    retrying: { fill: "var(--ds-status-retry-bg)", stroke: "var(--ds-status-retry)", text: "var(--ds-status-retry-text)" },
 };
 
-const ARROW_COLORS = ["#9e9e9e", "#1976d2", "#2e7d32", "#ed6c02", "#d32f2f", "#f9a825"] as const;
-const markerId = (color: string) => `etlflow-arrow-${color.replace("#", "")}`;
+const ARROW_COLORS = ["var(--ds-status-idle)", "var(--ds-status-active)", "var(--ds-status-done)", "var(--ds-status-retry)", "var(--ds-status-fail)", "var(--ds-status-late)"] as const;
+const markerId = (color: string) => `etlflow-arrow-${color.replace(/[^a-z0-9]/gi, "")}`;
 
 // Arrow colour follows the state of the node the arrow feeds out of
 const flowColor = (state: EtlNodeState): string => {
     switch (state) {
         case "done":
-            return "#2e7d32";
+            return "var(--ds-status-done)";
         case "running":
-            return "#1976d2";
+            return "var(--ds-status-active)";
         case "failed":
-            return "#d32f2f";
+            return "var(--ds-status-fail)";
         case "retrying":
-            return "#ed6c02";
+            return "var(--ds-status-retry)";
         case "late":
-            return "#f9a825";
+            return "var(--ds-status-late)";
         default:
-            return "#9e9e9e";
+            return "var(--ds-status-idle)";
     }
 };
 
@@ -136,9 +136,9 @@ export default function EtlFlowDiagram({ states = {}, width = 1100, height = 460
                 ))}
             </defs>
 
-            <rect x={0} y={0} width={width} height={height} fill="#ffffff" />
+            <rect x={0} y={0} width={width} height={height} fill="var(--ds-surface)" />
 
-            <text x={width / 2} y={28} fontSize={18} fontWeight={700} fill="#0f172a" textAnchor="middle">
+            <text x={width / 2} y={28} fontSize={18} fontWeight={700} fill="var(--ds-text)" textAnchor="middle">
                 End-to-End ETL Pipeline Run
             </text>
 

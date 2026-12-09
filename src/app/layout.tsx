@@ -1,33 +1,36 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import "./globals.css";
 import ClientThemeProvider from '../components/ClientThemeProvider';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import TokenStyles from "@/design/TokenStyles";
+import { COLOR_SCHEME_ATTRIBUTE } from "@/design/theme";
+import SiteNav from "@/components/ui/SiteNav";
+import SiteFooter from "@/components/ui/SiteFooter";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const websiteName = "Patcharapon Sangsatra Portfolio";
-
-const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Skills & Technologies", href: "/skills" },
-  { label: "Project Portfolio", href: "/project-portfolio" },
-  { label: "Showcase", href: "/showcase" },
-  { label: "About", href: "/about" },
-];
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Patcharapon Sangsatra - Full Stack Developer Portfolio",
-  description: "Full Stack Developer specializing in web development, enterprise solutions, and modern technologies. Explore projects in React, Next.js, .NET, and more.",
+  title: "Patcharapon Sangsatra · Freelance developer & technical consultant",
+  description: "Requirements, design, build, deployment and audit: I can cover every step, working with your team or leading it. For businesses in Thailand and worldwide.",
   keywords: ["Full Stack Developer", "React Developer", "Next.js", ".NET Developer", "Web Development", "Portfolio", "Patcharapon Sangsatra"],
   authors: [{ name: "Patcharapon Sangsatra" }],
   creator: "Patcharapon Sangsatra",
@@ -77,13 +80,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <ClientThemeProvider>
-          <Navbar title={websiteName} navLinks={navLinks} />
-          {children}
-          <Footer title={websiteName} />
-        </ClientThemeProvider>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <TokenStyles />
+      </head>
+      <body className={`${inter.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} antialiased`}>
+        <InitColorSchemeScript attribute={COLOR_SCHEME_ATTRIBUTE} defaultMode="light" />
+        <AppRouterCacheProvider>
+          <ClientThemeProvider>
+            <SiteNav />
+            <main>{children}</main>
+            <SiteFooter />
+          </ClientThemeProvider>
+        </AppRouterCacheProvider>
       </body>
     </html>
   );

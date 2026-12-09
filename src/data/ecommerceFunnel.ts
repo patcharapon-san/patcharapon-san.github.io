@@ -382,3 +382,34 @@ export const funnelRunScript: FunnelStep[] = [
     log: { level: "success", message: "Day complete - 412 comments to 41 orders at 10.0% conversion, 1 lead lost to the window" },
   },
 ];
+
+/** Panels a caption can point the visitor at. */
+export type GuidePanel = "metrics" | "funnel" | "threads" | "attribution" | "fulfilment" | "incidents" | "log";
+
+export interface GuideCaption {
+  /** Short headline: what is happening right now */
+  title: string;
+  /** One or two plain-language sentences for a non-technical visitor */
+  text: string;
+  /** Where to look on the page for this step */
+  lookAt: GuidePanel;
+}
+
+/** One caption per step of funnelRunScript, in the same order. */
+export const funnelGuide: GuideCaption[] = [
+  { title: "The campaign post goes live", text: "A shop publishes a product post. From now on, the system listens for every comment and message on it.", lookAt: "log" },
+  { title: "Comments start turning into orders", text: "Customers comment things like “how much?” or “size M please”. The system spots the buyers and messages each one a cart. Thread 4471 has just ordered.", lookAt: "threads" },
+  { title: "The numbers update as it happens", text: "About 9 in every 100 comments are becoming orders. The owner sees the day live instead of waiting for an end-of-day report.", lookAt: "metrics" },
+  { title: "Problem: Facebook says “slow down”", text: "Too many requests at once, so Facebook pauses the comment sync. The system waits 30 seconds and remembers exactly where it stopped.", lookAt: "incidents" },
+  { title: "Back on track, nothing lost", text: "The sync carries on from the saved spot. Every comment posted during the pause is still captured, so no customer is missed.", lookAt: "log" },
+  { title: "Problem: the same order twice", text: "The customer in thread 4471 sent their order again. The system recognises the repeat and drops it before anyone is charged twice.", lookAt: "threads" },
+  { title: "Which ad is working?", text: "The restock alert is now bringing in more orders than the bundle offer. Spend and cost per order are tracked for each campaign.", lookAt: "attribution" },
+  { title: "Problem: two buyers, one item left", text: "Two carts want the last unit of SKU-2210. The earlier cart gets it, so the same item is never sold twice.", lookAt: "incidents" },
+  { title: "The second buyer isn’t turned away", text: "Instead of “sold out”, the second customer is offered a backorder with a 3-day delivery date.", lookAt: "threads" },
+  { title: "Sold out, still taking orders", text: "The product switches to backorder mode, so interested customers are still recorded rather than lost.", lookAt: "fulfilment" },
+  { title: "Problem: a reply deadline is close", text: "Facebook only lets a shop reply within 24 hours of a customer’s last message. Thread 4396 has 47 minutes left, so it jumps to the front of the queue.", lookAt: "threads" },
+  { title: "Answered in time", text: "The agent replies with minutes to spare, and thread 4396 becomes a cart.", lookAt: "threads" },
+  { title: "A lead the rules don’t let us reach", text: "Thread 4102’s 24-hour window closed before anyone picked it up. It is recorded as lost, so the gap is visible instead of hidden.", lookAt: "threads" },
+  { title: "Queue clear", text: "Every customer who could still be reached has had a reply.", lookAt: "log" },
+  { title: "End of the day", text: "412 comments became 41 orders, a 10% conversion, with one lead lost to the window. Switch roles above and replay to see the same day through someone else’s eyes.", lookAt: "metrics" },
+];

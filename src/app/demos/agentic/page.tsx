@@ -1,21 +1,26 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
-import HeroSection from "@/components/HeroSection";
-import { Box, Button, Chip, Container, LinearProgress, Paper, Stack, Typography } from "@mui/material";
+import { DemoGuide, PageContainer, PageHeader, guideSpot, useStepPlayer } from "@/components/ui";
+import { Box, Chip, Paper, Stack, Typography } from "@mui/material";
 import GridLegacy from "@mui/material/GridLegacy";
-import { PlayArrow, Pause, Replay, SkipNext } from "@mui/icons-material";
 import { colorCombos } from "@/utils/colors";
 import AgentFlowDiagram from "@/components/diagrams/AgentFlowDiagram";
 import {
     agents,
     stages,
     runScript,
+    agentGuide,
     TOTAL_SUBTASKS,
+    type AgentGuidePanel,
     type AgentState,
     type LogLevel,
 } from "@/data/agentWorkflow";
 
-const STEP_MS = 1600;
+const panelName: Record<AgentGuidePanel, string> = {
+    diagram: "the workflow diagram",
+    metrics: "the numbers",
+    agents: "the agents",
+    log: "the orchestration log",
+};
 
 const stateChip: Record<AgentState, { label: string; bg: string; fg: string }> = {
     idle: { label: "Idle", bg: colorCombos.background.accent, fg: colorCombos.text.secondary_1 },
@@ -34,7 +39,7 @@ const logColor: Record<LogLevel, string> = {
 
 const Metric = ({ label, value }: { label: string; value: string }) => (
     <Paper sx={{ p: 2, textAlign: "center", height: "100%", bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}>
-        <Typography variant="h4" sx={{ fontWeight: 700, color: colorCombos.text.title }}>
+        <Typography variant="h4" sx={{ fontWeight: 700, fontFamily: "var(--font-space-grotesk), sans-serif", color: colorCombos.text.title }}>
             {value}
         </Typography>
         <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1 }}>
@@ -44,32 +49,12 @@ const Metric = ({ label, value }: { label: string; value: string }) => (
 );
 
 export default function AgenticDemo() {
-    const [stepIndex, setStepIndex] = useState(0);
-    const [playing, setPlaying] = useState(false);
-
-    const lastIndex = runScript.length - 1;
+    const player = useStepPlayer(runScript.length);
+    const { stepIndex } = player;
     const step = runScript[stepIndex];
-    const atEnd = stepIndex >= lastIndex;
 
-    useEffect(() => {
-        if (!playing) return;
-        const id = setInterval(() => {
-            setStepIndex((i) => {
-                if (i >= lastIndex) {
-                    setPlaying(false);
-                    return i;
-                }
-                return i + 1;
-            });
-        }, STEP_MS);
-        return () => clearInterval(id);
-    }, [playing, lastIndex]);
-
-    const reset = useCallback(() => {
-        setPlaying(false);
-        setStepIndex(0);
-    }, []);
-
+    const guide = agentGuide[stepIndex];
+    const spot = (panel: AgentGuidePanel) => guideSpot(panel, guide.lookAt);
     const activeAgents = agents.filter((a) => step.states[a.id] === "running").length;
     const rejections = runScript.slice(0, stepIndex + 1).filter((s) => s.log.level === "error").length;
     const currentStageIndex = stages.findIndex((s) => s.id === step.stage);
@@ -77,80 +62,42 @@ export default function AgenticDemo() {
     // Newest first, so the log reads like a console
     const logEntries = runScript.slice(0, stepIndex + 1).map((s, i) => ({ ...s.log, key: i })).reverse();
 
+    const stageChips = (
+            <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", gap: 1 }}>
+                {stages.map((s, i) => (
+                    <Chip
+                        key={s.id}
+                        label={s.label}
+                        size="small"
+                        sx={{
+                            fontWeight: i === currentStageIndex ? 700 : 500,
+                            backgroundColor: i === currentStageIndex ? colorCombos.button.primary.background : colorCombos.background.accent,
+                            color: i === currentStageIndex ? colorCombos.button.primary.text : colorCombos.text.secondary_1,
+                        }}
+                    />
+                ))}
+            </Stack>
+    );
+
     return (
         <>
-            <HeroSection
-                title="Agentic Workflow Demo"
-                subtitle="How a single task moves through a multi-agent pipeline: planning, parallel execution, a review gate, and the retry loop when work is rejected."
-                backgroundImage="/work-station-2.webp"
-                backgroundImageAlt="Work Station"
-                textAlign="center"
-            />
+            <PageHeader back={{ href: "/demos", label: "All demos" }} eyebrow="Live demo · sample data" title="Agentic workflow" intro="How a single task moves through a multi-agent pipeline: planning, parallel execution, a review gate, and the retry loop when work is rejected." />
 
-            <Box sx={{ py: 6, bgcolor: colorCombos.background.primary }}>
-                <Container>
-                    {/* Controls */}
-                    <Paper sx={{ p: 3, mb: 4, bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}>
-                        <Stack direction={{ xs: "column", sm: "row" }} spacing={2} alignItems={{ xs: "stretch", sm: "center" }} sx={{ mb: 3 }}>
-                            <Button
-                                variant="contained"
-                                startIcon={playing ? <Pause /> : <PlayArrow />}
-                                onClick={() => (atEnd ? reset() : setPlaying((p) => !p))}
-                            >
-                                {playing ? "Pause" : atEnd ? "Run again" : "Play"}
-                            </Button>
-                            <Button
-                                variant="outlined"
-                                startIcon={<SkipNext />}
-                                disabled={atEnd}
-                                onClick={() => {
-                                    setPlaying(false);
-                                    setStepIndex((i) => Math.min(i + 1, lastIndex));
-                                }}
-                            >
-                                Step
-                            </Button>
-                            <Button variant="outlined" startIcon={<Replay />} disabled={stepIndex === 0} onClick={reset}>
-                                Reset
-                            </Button>
-
-                            <Box sx={{ flexGrow: 1 }} />
-
-                            <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", gap: 1 }}>
-                                {stages.map((s, i) => (
-                                    <Chip
-                                        key={s.id}
-                                        label={s.label}
-                                        size="small"
-                                        sx={{
-                                            fontWeight: i === currentStageIndex ? 700 : 500,
-                                            backgroundColor: i === currentStageIndex ? colorCombos.button.primary.background : colorCombos.background.accent,
-                                            color: i === currentStageIndex ? colorCombos.button.primary.text : colorCombos.text.secondary_1,
-                                        }}
-                                    />
-                                ))}
-                            </Stack>
-                        </Stack>
-
-                        <LinearProgress
-                            variant="determinate"
-                            value={(stepIndex / lastIndex) * 100}
-                            sx={{ height: 8, borderRadius: 4 }}
-                        />
-                        <Typography variant="body2" sx={{ mt: 1, color: colorCombos.text.secondary_1 }}>
-                            Step {stepIndex + 1} of {runScript.length}
-                        </Typography>
-                    </Paper>
+            <Box sx={{ py: { xs: 10, md: 14 } }}>
+                <PageContainer>
+                    <DemoGuide player={player} caption={guide} panelLabel={panelName[guide.lookAt]} playLabel="Play" replayLabel="Run again" extra={stageChips} />
 
                     {/* Diagram */}
-                    <Paper sx={{ p: 2, mb: 4, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary, overflowX: "auto" }}>
-                        <Box sx={{ minWidth: 1100 }}>
-                            <AgentFlowDiagram states={step.states} stage={step.stage} width={1100} height={380} />
-                        </Box>
-                    </Paper>
+                    <Box id={spot("diagram").id} sx={{ ...spot("diagram").sx, mb: 4 }}>
+                        <Paper sx={{ p: 2, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary, overflowX: "auto" }}>
+                            <Box sx={{ minWidth: 1100 }}>
+                                <AgentFlowDiagram states={step.states} stage={step.stage} width={1100} height={380} />
+                            </Box>
+                        </Paper>
+                    </Box>
 
                     {/* Metrics */}
-                    <GridLegacy container spacing={3} sx={{ mb: 4 }}>
+                    <GridLegacy container spacing={3} id={spot("metrics").id} sx={{ mb: 4, ...spot("metrics").sx }}>
                         <GridLegacy item xs={6} md={3}>
                             <Metric label="Elapsed" value={`${step.elapsedSec}s`} />
                         </GridLegacy>
@@ -168,7 +115,8 @@ export default function AgenticDemo() {
                     <GridLegacy container spacing={3}>
                         {/* Agent roster */}
                         <GridLegacy item xs={12} md={6}>
-                            <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, color: colorCombos.text.title }}>
+                            <Box {...spot("agents")}>
+                            <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
                                 Agents
                             </Typography>
                             <Stack spacing={2}>
@@ -180,7 +128,7 @@ export default function AgenticDemo() {
                                             sx={{ p: 2, bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}
                                         >
                                             <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 0.5 }}>
-                                                <Typography variant="h6" sx={{ fontWeight: 600, color: colorCombos.text.primary }}>
+                                                <Typography variant="h3" sx={{ fontSize: "1.0625rem" }}>
                                                     {agent.name}
                                                 </Typography>
                                                 <Chip
@@ -196,12 +144,14 @@ export default function AgenticDemo() {
                                     );
                                 })}
                             </Stack>
+                            </Box>
                         </GridLegacy>
 
                         {/* Activity log */}
                         <GridLegacy item xs={12} md={6}>
-                            <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, color: colorCombos.text.title }}>
-                                Orchestration Log
+                            <Box {...spot("log")}>
+                            <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
+                                Orchestration log
                             </Typography>
                             <Paper
                                 sx={{
@@ -232,13 +182,14 @@ export default function AgenticDemo() {
                                     ))}
                                 </Stack>
                             </Paper>
+                            </Box>
                         </GridLegacy>
                     </GridLegacy>
 
                     {/* Explanation */}
                     <Box sx={{ mt: 6 }}>
-                        <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, color: colorCombos.text.title }}>
-                            What This Pattern Solves
+                        <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
+                            What this pattern solves
                         </Typography>
                         <Typography variant="body1" sx={{ color: colorCombos.text.secondary_1, mb: 2 }}>
                             Handing a whole feature to a single agent tends to fail quietly: the work is plausible but unverified.
@@ -261,7 +212,7 @@ export default function AgenticDemo() {
                             </Typography>
                         </Paper>
                     </Box>
-                </Container>
+                </PageContainer>
             </Box>
         </>
     );

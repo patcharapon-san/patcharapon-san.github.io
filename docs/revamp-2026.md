@@ -6,7 +6,7 @@ Branch: `revamp/2026`. Nothing goes to `main` or is deployed without the owner's
 ## Goal
 
 Win freelance clients and show what the owner can do. Home leads with the work, not a CV-style profile.
-Main message: one person can own a whole project — requirements, design, build, deploy & DevOps, audit, consulting.
+Main message: I can cover every step of a project, working with the client's team or leading it — requirements, design, build, deploy & DevOps, audit, consulting.
 
 ## Content rules
 
@@ -52,15 +52,17 @@ Browser form ──POST JSON──▶ Cloudflare Worker /contact ──Resend AP
 - CORS: only `https://patcharapon-san.github.io` (and localhost in dev) may call the endpoint.
 - Fields: name, email, project type (consulting / build / audit & DevOps / other), message, optional timeline. No budget or price field.
 - Email: sent to the owner with `reply_to` set to the visitor, so a reply goes straight to them.
-- Sender: a verified domain in Resend. Without one, Resend's test sender `onboarding@resend.dev` works for delivery to the Resend account's own email only.
-- Fallback: a plain `mailto:` link always shows next to the form.
-- Effort: about 1 day (Worker, form component, Turnstile, tests).
+- Sender: Resend's test sender `onboarding@resend.dev`. The site stays on `patcharapon-san.github.io`, which can't be verified in Resend, and the test sender delivers only to the Resend account's email. That is the receiving inbox, so it fits.
+- Receiving inbox: the owner's Resend account email, stored only as the Worker secret `TO_EMAIL`. Not shown on the site or written in the repo.
+- Public contact email (site footer, `mailto:` fallback, owner's replies to clients): `p.sangsartra@gmail.com` (confirmed 2026-12-07).
+- No confirmation email to visitors: the test sender can't send to other addresses. The form shows an on-screen confirmation instead. A custom domain later would allow one.
+- Effort: about 1 day (Worker, form component, Turnstile, tests). Worker done: `workers/contact/` (11 tests pass). Deployed 2026-12-07 at `https://portfolio-contact.p-sangsartra.workers.dev` (live checks pass; real email test passed 2026-12-07; Turnstile bot check on and verified 2026-12-07). Site config: `src/config/contact.ts`.
 
-Owner setup (only the owner can do these): Resend account + API key, Cloudflare account, decide sender domain, receiving email address.
+Owner setup: Resend + Cloudflare accounts ✓ (2026-12-07). Still needed at deploy time: Resend API key as a Worker secret, `wrangler deploy`, optional Turnstile site.
 
 ## Design system
 
-One source of truth for theme and page standards. The look (colors, fonts) is still open; the system is built with placeholder values so the final choice only changes token values.
+One source of truth for theme and page standards. Look chosen 2026-12-07: **Version 3, navy + cognac** (replaced Version 2, indigo, the same day). Navy `#1B2A4A` carries actions (buttons, links); cognac `#9A5228` marks highlights (eyebrow labels, headline accent, section numbers). Dark mode: navy page `#0C1220`, periwinkle `#9DB4F0` actions, copper `#E0A270` highlights. Warm paper background, flat hero, hard offset shadows, squarer corners (radius 4/6/8/12), numbered sections on a ruled line, and one full-width navy band per page at most. Space Grotesk headings, Inter body, JetBrains Mono labels. Every page was designed on the design canvas before the build.
 
 ### Tokens — `src/design/tokens.ts`
 
@@ -89,7 +91,12 @@ Tokens feed both the MUI theme (`createTheme`) and Tailwind (CSS variables in `g
 | `Stat` | number + label (verified facts only) |
 | `StepFlow` | the 5-step delivery flow on Home |
 | `DemoFrame` | wraps an interactive demo; loads on click to keep pages fast |
-| `Navbar`, `Footer` | rebuilt on tokens; "Start a project" button |
+| `SiteNav`, `SiteFooter` | header and footer on every page; "Start a project" button; footer call to action hidden on `/contact` |
+| `HeroDemo` | Home hero: step-by-step comment → order demo |
+| `FlowDiagram`, `PipelineDiagram`, `IndustryTiles` | card diagrams and industry tiles |
+| `WorkList` | Work page filters by step and industry, kept in the URL |
+| `DemoCard` | demo card that loads its preview on click |
+| `ContactForm` | project form → contact Worker; Turnstile + honeypot; stays disabled until the page is ready |
 | `FormField` | input, textarea, select with label + error |
 | `PageHeader` | page title + intro |
 
@@ -101,15 +108,20 @@ Every page uses `PageHeader` → `Section`s → closing contact call to action. 
 
 | Week | Work |
 |---|---|
-| 1 (7–11 Dec) | Images optimised ✓ · starter files removed ✓ · site map ✓ · Home wireframe · 2 look options |
-| 2 (14–18 Dec) | Tokens + components · Home mockup for approval |
-| 3 (21–24 Dec) | Home, Work + case studies, Services, Contact + Resend Worker |
-| 4 (28 Dec–5 Jan) | About, Demos, redirects, sitemap/robots/404, speed + mobile checks |
+| 1 (7–11 Dec) | Images optimised ✓ · starter files removed ✓ · site map ✓ · Home wireframe ✓ · 2 look options ✓ (`docs/mockups/`) |
+| 2 (14–18 Dec) | Tokens + components ✓ (started early, 7 Dec; see `docs/design-system.md`) · Home mockup for approval |
+| 3 (21–24 Dec) | Home, Work + case studies, Services, Contact + Resend Worker ✓ (built early, 7 Dec) |
+| 4 (28 Dec–5 Jan) | About ✓, Demos page ✓, redirects ✓ (7 Dec) · `/demos/*` pages restyled ✓ (7 Dec) · sitemap/robots/404 · speed + mobile checks |
 | Launch | Owner review and fixes, then deploy with owner OK |
 
 ## Open decisions (owner)
 
-1. Look: pick from 2 options in week 1–2.
-2. Contact form: sender domain and receiving email; Resend + Cloudflare accounts.
+2. Contact form: backend and form UI done; needs the Worker deployed and the Turnstile site key before it can send.
+3. Content still needed from the owner (shown on the site as `[…]` placeholders):
+   - ETL case study: steps covered. (Market: Thailand. Duration dropped from all projects on 2026-12-07: delivery speed depends on each project's requirements, so a bare number misleads.)
+   - Past projects (visa processing, production tracking, recruitment): steps covered.
+   - ~~Portrait photo for About~~ — received 2026-12-07, in `public/images/portrait.webp`.
+   - ~~Confirm start year~~ Confirmed: building software since June 2016; current role Specialist; works in English and Thai.
+4. Clean-up done (2026-12-07): old components (`Navbar`, `Footer`, `HeroSection`, galleries and others), unused data files, the old blue colour palette and 13 unused images were removed.
 
-Decided: form via Resend (2026-12-07) · industries as above (2026-12-07) · 3 unused images deleted (2026-12-07; `public/` now 640 KB).
+Decided: Look A with Look B as dark mode; Home demos = Social commerce funnel + ETL pipeline run (2026-12-07) · form via Resend (2026-12-07) · industries as above (2026-12-07) · 3 unused images deleted (2026-12-07; `public/` now 640 KB) · look = Version 3, navy + cognac (2026-12-07; replaced Version 2) · `@mui/material-nextjs` added to fix style hydration (2026-12-07).

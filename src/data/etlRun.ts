@@ -187,3 +187,26 @@ export const etlRunScript: EtlRunStep[] = [
     sla: "met",
   },
 ];
+
+/** Panels a caption can point the visitor at. */
+export type EtlGuidePanel = "diagram" | "metrics" | "log";
+
+/** One caption per step of etlRunScript, in the same order. Plain language for a non-technical visitor. */
+export const etlGuide: { title: string; text: string; lookAt: EtlGuidePanel }[] = [
+  { title: "The overnight run is scheduled", text: `Every night, data from five systems has to be combined into one dataset before ${SLA_DEADLINE}, when the business starts using it.`, lookAt: "diagram" },
+  { title: "Sources report in", text: "Ops Telemetry is ready and its 1.2 million rows are copied in. A source turns green on the diagram once it’s ready.", lookAt: "diagram" },
+  { title: "A second source is ready", text: "Asset Metrics is in too. The row count climbs as each source arrives.", lookAt: "metrics" },
+  { title: "Three of five ready", text: "Event History arrives. Two sources still to go.", lookAt: "diagram" },
+  { title: "Problem: a source is late", text: "Model Outputs hasn’t arrived on time. Instead of building the dataset with missing data, the pipeline waits for it.", lookAt: "diagram" },
+  { title: "The on-call engineer is alerted", text: "An alert goes to whoever is on call. It carries an ID that ties together every log line for this run, so the problem is quick to trace.", lookAt: "log" },
+  { title: "Work carries on where it can", text: "Curated Lake arrives while the late source is being chased. The deadline is now marked at risk.", lookAt: "metrics" },
+  { title: "The late data arrives", text: "Model Outputs is in. Every source is ready, so the deadline is back on track.", lookAt: "metrics" },
+  { title: "Processing starts by itself", text: "With everything ready, the pipeline starts automatically. Nobody has to press a button at 4 a.m.", lookAt: "diagram" },
+  { title: "Data is cleaned and combined", text: "The transform step reshapes data from all five sources into one consistent format.", lookAt: "diagram" },
+  { title: "Problem: an outside system says “slow down”", text: "One source’s system is busy and turns requests away for a moment, so the transform step fails.", lookAt: "diagram" },
+  { title: "Only the failed part tries again", text: "After a short wait, just the failed step retries. The work already done is kept, so no time is lost starting over.", lookAt: "diagram" },
+  { title: "Recovered", text: "The retry works. Small differences in the incoming data are tidied up along the way.", lookAt: "log" },
+  { title: "Results saved", text: "The finished data is saved to storage.", lookAt: "diagram" },
+  { title: "Report data is ready", text: "The database behind the business reports is refreshed. The deadline is met.", lookAt: "metrics" },
+  { title: "Done, 54 minutes early", text: `4.7 million rows delivered well before ${SLA_DEADLINE}. Two problems happened overnight, and the business never noticed either.`, lookAt: "metrics" },
+];

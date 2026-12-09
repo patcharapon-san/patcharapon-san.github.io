@@ -1,30 +1,34 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
-import HeroSection from "@/components/HeroSection";
-import { Box, Button, Chip, Container, LinearProgress, Paper, Stack, Typography } from "@mui/material";
+import { DemoGuide, PageContainer, PageHeader, guideSpot, useStepPlayer } from "@/components/ui";
+import { Box, Paper, Stack, Typography } from "@mui/material";
 import GridLegacy from "@mui/material/GridLegacy";
-import { PlayArrow, Pause, Replay, SkipNext } from "@mui/icons-material";
 import { colorCombos } from "@/utils/colors";
 import CaseStudy from "@/components/CaseStudy";
 import { etlCaseStudy } from "@/data/caseStudies";
 import EtlFlowDiagram from "@/components/diagrams/EtlFlowDiagram";
 import {
     etlRunScript,
+    etlGuide,
     SLA_DEADLINE,
+    type EtlGuidePanel,
     type EtlLogLevel,
     type EtlNodeState,
     type SlaStatus,
 } from "@/data/etlRun";
 
-const STEP_MS = 1500;
+const panelName: Record<EtlGuidePanel, string> = {
+    diagram: "the pipeline diagram",
+    metrics: "the numbers",
+    log: "the run log",
+};
 
 const stateLegend: { state: EtlNodeState; label: string; color: string }[] = [
-    { state: "pending", label: "Pending", color: "#9e9e9e" },
-    { state: "running", label: "Running", color: "#1976d2" },
-    { state: "done", label: "Complete", color: "#2e7d32" },
-    { state: "late", label: "Late", color: "#f9a825" },
-    { state: "failed", label: "Failed", color: "#d32f2f" },
-    { state: "retrying", label: "Retrying", color: "#ed6c02" },
+    { state: "pending", label: "Pending", color: "var(--ds-status-idle)" },
+    { state: "running", label: "Running", color: "var(--ds-status-active)" },
+    { state: "done", label: "Complete", color: "var(--ds-status-done)" },
+    { state: "late", label: "Late", color: "var(--ds-status-late)" },
+    { state: "failed", label: "Failed", color: "var(--ds-status-fail)" },
+    { state: "retrying", label: "Retrying", color: "var(--ds-status-retry)" },
 ];
 
 const logColor: Record<EtlLogLevel, string> = {
@@ -42,7 +46,7 @@ const slaDisplay: Record<SlaStatus, { label: string; color: string }> = {
 
 const Metric = ({ label, value, color }: { label: string; value: string; color?: string }) => (
     <Paper sx={{ p: 2, textAlign: "center", height: "100%", bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}>
-        <Typography variant="h4" sx={{ fontWeight: 700, color: color ?? colorCombos.text.title }}>
+        <Typography variant="h4" sx={{ fontWeight: 700, fontFamily: "var(--font-space-grotesk), sans-serif", color: color ?? colorCombos.text.title }}>
             {value}
         </Typography>
         <Typography variant="body2" sx={{ color: colorCombos.text.secondary_1 }}>
@@ -52,103 +56,50 @@ const Metric = ({ label, value, color }: { label: string; value: string; color?:
 );
 
 export default function EtlDemo() {
-    const [stepIndex, setStepIndex] = useState(0);
-    const [playing, setPlaying] = useState(false);
-
-    const lastIndex = etlRunScript.length - 1;
+    const player = useStepPlayer(etlRunScript.length);
+    const { stepIndex } = player;
     const step = etlRunScript[stepIndex];
-    const atEnd = stepIndex >= lastIndex;
 
-    useEffect(() => {
-        if (!playing) return;
-        const id = setInterval(() => {
-            setStepIndex((i) => {
-                if (i >= lastIndex) {
-                    setPlaying(false);
-                    return i;
-                }
-                return i + 1;
-            });
-        }, STEP_MS);
-        return () => clearInterval(id);
-    }, [playing, lastIndex]);
-
-    const reset = useCallback(() => {
-        setPlaying(false);
-        setStepIndex(0);
-    }, []);
-
+    const guide = etlGuide[stepIndex];
+    const spot = (panel: EtlGuidePanel) => guideSpot(panel, guide.lookAt);
     const sla = slaDisplay[step.sla];
     const logEntries = etlRunScript.slice(0, stepIndex + 1).map((s, i) => ({ ...s.log, clock: s.clock, key: i })).reverse();
 
     return (
         <>
-            <HeroSection
-                title="ETL Orchestration Demo"
-                subtitle={`Watch one overnight run end to end: a late upstream source, an alert, a failed transform that recovers on retry, and the consolidated dataset still published before the ${SLA_DEADLINE} SLA.`}
-                backgroundImage="/work-station-2.webp"
-                backgroundImageAlt="Work Station"
-                textAlign="center"
-            />
+            <PageHeader back={{ href: "/demos", label: "All demos" }} eyebrow="Live demo · sample data" title="ETL orchestration" intro={`Watch one overnight run end to end: a late upstream source, an alert, a failed transform that recovers on retry, and the consolidated dataset still published before the ${SLA_DEADLINE} SLA.`} />
 
-            <Box sx={{ py: 6, bgcolor: colorCombos.background.primary }}>
-                <Container>
-                    {/* Controls */}
-                    <Paper sx={{ p: 3, mb: 4, bgcolor: colorCombos.background.primary, border: `1px solid ${colorCombos.border.light}` }}>
-                        <Stack direction={{ xs: "column", sm: "row" }} spacing={2} alignItems={{ xs: "stretch", sm: "center" }} sx={{ mb: 3 }}>
-                            <Button
-                                variant="contained"
-                                startIcon={playing ? <Pause /> : <PlayArrow />}
-                                onClick={() => (atEnd ? reset() : setPlaying((p) => !p))}
-                            >
-                                {playing ? "Pause" : atEnd ? "Run again" : "Play run"}
-                            </Button>
-                            <Button
-                                variant="outlined"
-                                startIcon={<SkipNext />}
-                                disabled={atEnd}
-                                onClick={() => {
-                                    setPlaying(false);
-                                    setStepIndex((i) => Math.min(i + 1, lastIndex));
-                                }}
-                            >
-                                Step
-                            </Button>
-                            <Button variant="outlined" startIcon={<Replay />} disabled={stepIndex === 0} onClick={reset}>
-                                Reset
-                            </Button>
-
-                            <Box sx={{ flexGrow: 1 }} />
-
-                            <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", gap: 1 }}>
-                                {stateLegend.map((s) => (
-                                    <Chip
-                                        key={s.state}
-                                        label={s.label}
-                                        size="small"
-                                        variant="outlined"
-                                        icon={<Box sx={{ width: 10, height: 10, borderRadius: "50%", backgroundColor: s.color, ml: 1 }} />}
-                                        sx={{ borderColor: colorCombos.border.light, color: colorCombos.text.secondary_1 }}
-                                    />
-                                ))}
-                            </Stack>
-                        </Stack>
-
-                        <LinearProgress variant="determinate" value={(stepIndex / lastIndex) * 100} sx={{ height: 8, borderRadius: 4 }} />
-                        <Typography variant="body2" sx={{ mt: 1, color: colorCombos.text.secondary_1 }}>
-                            Step {stepIndex + 1} of {etlRunScript.length}
-                        </Typography>
-                    </Paper>
+            <Box sx={{ py: { xs: 10, md: 14 } }}>
+                <PageContainer>
+                    <DemoGuide
+                        player={player}
+                        caption={guide}
+                        panelLabel={panelName[guide.lookAt]}
+                        playLabel="Play run"
+                        replayLabel="Run again"
+                        clock={step.clock}
+                        clockNote={`deadline ${SLA_DEADLINE}`}
+                    />
 
                     {/* Diagram */}
-                    <Paper sx={{ p: 2, mb: 4, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary, overflowX: "auto" }}>
-                        <Box sx={{ minWidth: 1100 }}>
-                            <EtlFlowDiagram states={step.states} width={1100} height={420} />
-                        </Box>
-                    </Paper>
+                    <Box id={spot("diagram").id} sx={{ ...spot("diagram").sx, mb: 4 }}>
+                        <Paper sx={{ p: 2, border: `1px solid ${colorCombos.border.light}`, bgcolor: colorCombos.background.primary, overflowX: "auto" }}>
+                            <Box sx={{ minWidth: 1100 }}>
+                                <EtlFlowDiagram states={step.states} width={1100} height={420} />
+                            </Box>
+                        </Paper>
+                        <Stack direction="row" sx={{ flexWrap: "wrap", gap: 2.5, mt: 1.5 }}>
+                            {stateLegend.map((s) => (
+                                <Box key={s.state} sx={{ display: "inline-flex", alignItems: "center", gap: 1, fontSize: "0.8125rem", color: "text.secondary" }}>
+                                    <Box sx={{ width: 10, height: 10, borderRadius: "50%", backgroundColor: s.color }} />
+                                    {s.label}
+                                </Box>
+                            ))}
+                        </Stack>
+                    </Box>
 
                     {/* Metrics */}
-                    <GridLegacy container spacing={3} sx={{ mb: 4 }}>
+                    <GridLegacy container spacing={3} id={spot("metrics").id} sx={{ mb: 4, ...spot("metrics").sx }}>
                         <GridLegacy item xs={6} md={3}>
                             <Metric label={`Pipeline clock (SLA ${SLA_DEADLINE})`} value={step.clock} />
                         </GridLegacy>
@@ -164,13 +115,13 @@ export default function EtlDemo() {
                     </GridLegacy>
 
                     {/* Run log */}
-                    <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, color: colorCombos.text.title }}>
-                        Run Log
+                    <Box id={spot("log").id} sx={{ ...spot("log").sx, mb: 5 }}>
+                    <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
+                        Run log
                     </Typography>
                     <Paper
                         sx={{
                             p: 2,
-                            mb: 5,
                             maxHeight: 320,
                             overflowY: "auto",
                             bgcolor: colorCombos.background.primary,
@@ -191,10 +142,11 @@ export default function EtlDemo() {
                             ))}
                         </Stack>
                     </Paper>
+                    </Box>
 
                     {/* What the run demonstrates */}
-                    <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, color: colorCombos.text.title }}>
-                        What This Run Demonstrates
+                    <Typography variant="h3" component="h2" sx={{ fontSize: "1.375rem", mb: 2, pt: 4, borderTop: 1, borderColor: "divider" }}>
+                        What this run shows
                     </Typography>
                     <Typography variant="body1" sx={{ color: colorCombos.text.secondary_1, mb: 2 }}>
                         Every pipeline works on a good night. What matters is the bad one. This run contains two failures on purpose.
@@ -219,7 +171,7 @@ export default function EtlDemo() {
 
                     {/* Case study */}
                     <CaseStudy {...etlCaseStudy} />
-                </Container>
+                </PageContainer>
             </Box>
         </>
     );

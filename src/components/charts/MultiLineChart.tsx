@@ -26,7 +26,7 @@ export default function MultiLineChart({
   strokeWidth = 2,
   showGrid = true,
   showLabels = true,
-  gridColor = "#e0e0e0",
+  gridColor = "var(--ds-border)",
   xAxisLabels = [],
 }: MultiLineChartProps) {
   if (!series.length || !series[0]?.data.length) return null;
@@ -97,7 +97,7 @@ export default function MultiLineChart({
           y={y + 4}
           textAnchor="end"
           fontSize="10"
-          fill="#666"
+          fill="var(--ds-text-muted)"
         >
           {Math.round(value).toLocaleString()}
         </text>
@@ -119,7 +119,7 @@ export default function MultiLineChart({
             y={height - 5}
             textAnchor="middle"
             fontSize="10"
-            fill="#666"
+            fill="var(--ds-text-muted)"
           >
             {xAxisLabels[i]}
           </text>
@@ -209,7 +209,7 @@ export default function MultiLineChart({
                   borderRadius: 0.5
                 }}
               />
-              <Typography variant="caption" sx={{ color: '#666', fontSize: '12px' }}>
+              <Typography variant="caption" sx={{ color: 'var(--ds-text-muted)', fontSize: '12px' }}>
                 {seriesData.label}
               </Typography>
             </Stack>
