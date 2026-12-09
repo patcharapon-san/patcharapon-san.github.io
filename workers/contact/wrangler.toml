@@ -4,7 +4,9 @@ compatibility_date = "2026-12-01"
 
 # Public settings only. Secrets are set with `wrangler secret put` (see README.md).
 [vars]
-ALLOWED_ORIGINS = "https://patcharapon-san.github.io,http://localhost:3000"
+# Production only. For local testing, put localhost values in .dev.vars (see README.md).
+ALLOWED_ORIGINS = "https://patcharapon-san.github.io"
+TURNSTILE_HOSTNAMES = "patcharapon-san.github.io"
 
 # 5 submissions per minute per visitor IP.
 [[ratelimits]]

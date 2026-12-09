@@ -19,6 +19,8 @@ export const colors = {
     text: "#141b2b",
     textMuted: "#5a6070",
     border: "#ddd6c9",
+    /** Form field outline: 3:1 against bg/surface (WCAG 1.4.11). */
+    fieldBorder: "#7a7f8c",
     /** Strong outline for framed elements (hero demo, demo cards). */
     ink: "#1b2a4a",
     primary: "#1b2a4a",
@@ -43,7 +45,7 @@ export const colors = {
     shadow: "8px 8px 0 #1b2a4a",
     shadowSm: "4px 4px 0 #ddd6c9",
     /* Status colours for the live demos (pipeline and agent states, logs). */
-    statusIdle: "#8a8f9c",
+    statusIdle: "#767b88",
     statusIdleBg: "#efebe3",
     statusIdleText: "#5a6070",
     statusActive: "#1b2a4a",
@@ -75,6 +77,7 @@ export const colors = {
     text: "#e7ecf6",
     textMuted: "#93a0b8",
     border: "#24304a",
+    fieldBorder: "#62708a",
     ink: "#3a4a6c",
     primary: "#9db4f0",
     primaryHover: "#b8c9f5",

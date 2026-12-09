@@ -1,194 +1,89 @@
 # Patcharapon Sangsatra Portfolio
 
-A modern, professional portfolio website built with Next.js showcasing full-stack development expertise across multiple industries. This static site is optimized for GitHub Pages deployment and features a comprehensive project portfolio with specialized category sections.
+Portfolio of Patcharapon Sangsatra: delivered projects, services, live demos with sample data and a contact form. A static Next.js site served by GitHub Pages.
 
-## 🌐 Live Demo
+**Live:** [patcharapon-san.github.io](https://patcharapon-san.github.io)
 
-Visit the live website: [patcharapon-san.github.io](https://patcharapon-san.github.io)
+## Pages
 
-## 🚀 Features
+| Path | What it shows |
+|---|---|
+| `/` | Delivery flow, selected work, industries and demos |
+| `/services` | What I offer, end to end |
+| `/work` | All projects, filtered by delivery step and industry |
+| `/work/[slug]` | Case study pages |
+| `/demos` | Interactive demos with sample data |
+| `/about` | Experience, industries and skills |
+| `/contact` | Contact form (sent through the contact Worker) |
+| `/design-system` | Token and component reference, `npm run dev` only (404 on the live site) |
 
-### 🎨 Modern Design
-- **Responsive Design**: Mobile-first approach using Material-UI components
-- **Consistent Theme**: Centralized color palette system with CSS custom properties
-- **Smooth Animations**: Hover effects and transitions throughout the interface
-- **Professional Typography**: Geist Sans and Geist Mono fonts for modern aesthetics
+## Stack
 
-### 🛠️ Technical Excellence
-- **Next.js 15** with App Router for optimal performance
-- **Static Site Generation**: Configured for GitHub Pages deployment
-- **TypeScript**: Full type safety across the codebase
-- **Material-UI v7**: Latest component library with Emotion styling
-- **SEO Optimized**: Comprehensive meta tags and Open Graph support
+- **Next.js 15** (App Router, `output: "export"`, trailing slashes) with **React 19** and **TypeScript**
+- **MUI 7** with Emotion, plus Tailwind CSS 4 for a few utilities
+- **Fonts:** Space Grotesk (headings), Inter (body), JetBrains Mono (labels)
+- **Contact form:** Cloudflare Worker + Resend + Turnstile, see [`workers/contact/README.md`](workers/contact/README.md)
+- **Analytics:** Cloudflare Web Analytics, loaded only in production builds (`src/components/Analytics.tsx`)
 
-### 📱 Portfolio Showcase
-- **Multi-Category Portfolio**: Enterprise Solutions, Web Platforms, Desktop Systems
-- **Interactive Navigation**: Breadcrumb navigation and intuitive category browsing
-- **Project Galleries**: 2-column and 3-column responsive layouts
-- **Detailed Case Studies**: Comprehensive project descriptions with technical highlights
+## Getting started
 
-## 🗂️ Website Structure
-
-### Main Pages
-1. **Home** (`/`) - Delivery flow, selected work, industries and live demos
-2. **Services** (`/services`) - What I offer, end to end
-3. **Work** (`/work`) - All projects with step and industry filters, plus case studies
-4. **Demos** (`/demos`) - Interactive demos with sample data
-5. **About** (`/about`) - Experience, industries and skills
-6. **Contact** (`/contact`) - Contact form and email
-
-## 🛠️ Technologies Used
-
-### Core Framework
-- **Next.js 15.5.3** - React framework with App Router
-- **React 19.1.0** - Latest React with concurrent features
-- **TypeScript 5** - Static type checking
-
-### UI & Styling
-- **Material-UI 7.3.2** - Modern React component library
-- **Emotion** - CSS-in-JS styling solution
-- **Tailwind CSS 4** - Utility-first CSS framework
-- **Material Icons** - Consistent iconography
-
-### Development Tools
-- **ESLint 9** - Code linting and formatting
-- **Turbopack** - Fast development bundler
-- **PostCSS** - CSS processing
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 18+ 
-- npm, yarn, pnpm, or bun
-
-### Development Server
+Requires Node.js 20 (the version CI uses).
 
 ```bash
-# Clone the repository
 git clone https://github.com/patcharapon-san/patcharapon-san.github.io.git
 cd patcharapon-san.github.io
-
-# Install dependencies
-npm install
-
-# Start development server with Turbopack
-npm run dev
+npm ci
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the site in development mode.
+| Script | What it does |
+|---|---|
+| `npm run dev` | Dev server with Turbopack |
+| `npm run build` | Static export to `out/` (then removes `out/design-system`) |
+| `npm run lint` | ESLint |
 
-### Available Scripts
+Optional public settings (`.env.local`, never committed):
 
-```bash
-npm run dev          # Start development server with Turbopack
-npm run build        # Build for production
-npm run build:turbo  # Build with Turbopack
-npm start           # Start production server
-npm run lint        # Run ESLint
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_CONTACT_ENDPOINT` | Contact Worker URL, e.g. `http://localhost:8787` when testing the Worker locally |
+| `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` | Overrides the Web Analytics token in `src/config/analytics.ts` |
+
+## Project structure
+
+```
+public/                  Static assets (WebP images, og-image)
+src/
+  app/                   Pages, layout, sitemap.ts, robots.ts, globals.css
+  design/                tokens.ts (single source of truth), theme.ts, TokenStyles
+  components/ui/         Design-system components (SiteNav, Section, WorkList, ...)
+  components/charts/     Small SVG charts for the demos
+  components/diagrams/   Flow diagrams for the demos
+  data/                  Page content: projects, services, demos, about, site
+  config/                Public settings: contact endpoint and keys, analytics token
+workers/contact/         Cloudflare Worker that sends the contact form
+docs/                    Revamp plan and design-system notes
 ```
 
-## 📁 Project Structure
+## Design system
 
-```
-patcharapon-san.github.io/
-├── 📁 public/                          # Static assets (WebP images, og-image)
-├── 📁 src/
-│   ├── 📁 app/                         # Next.js App Router pages
-│   │   ├── 📄 layout.tsx               # Root layout: fonts, theme, SiteNav, SiteFooter
-│   │   ├── 📄 globals.css              # Tailwind import and design-token colours
-│   │   ├── 🏠 page.tsx                 # Home
-│   │   ├── 📁 services/                # Services
-│   │   ├── 📁 work/                    # Work list (filter by step and industry)
-│   │   │   └── 📁 [slug]/              # Case study pages
-│   │   ├── 📁 demos/                   # Demo list + agentic, dashboard, ecommerce, etl demos
-│   │   ├── 📁 about/                   # About (skills merged in)
-│   │   ├── 📁 contact/                 # Contact form (sends through the contact Worker)
-│   │   └── 📁 design-system/           # Living reference of tokens and components (dev only)
-│   ├── 📁 design/                      # tokens.ts (single source of truth), theme.ts, TokenStyles
-│   ├── 📁 components/
-│   │   ├── 📁 ui/                      # Design-system components (SiteNav, Section, ProjectCard, ...)
-│   │   ├── 📁 charts/                  # Small SVG charts used by the demos
-│   │   ├── 📁 diagrams/                # ETL and agent flow diagrams
-│   │   ├── 📄 CaseStudy.tsx            # Case study block on the ETL demo
-│   │   └── 📄 ClientThemeProvider.tsx  # MUI theme provider (light/dark)
-│   ├── 📁 data/                        # Page content (projects, services, demos, about)
-│   ├── 📁 config/                      # Contact form endpoint and keys (public values only)
-│   └── 📁 utils/colors.ts              # Token-based colour helper for the demo pages
-├── 📁 workers/contact/                 # Cloudflare Worker that sends the form through Resend
-├── 📁 docs/                            # Revamp plan and design-system notes
-├── ⚙️ next.config.ts                   # Next.js configuration for static export
-└── 📖 README.md                       # This file
-```
+Version 3, "navy + cognac". Colours, type, spacing and radii live in `src/design/tokens.ts` and reach MUI (`theme.ts`) and plain CSS (`--ds-*` variables) from there.
 
-## 🎨 Design System
+- **Light:** warm paper background, navy actions, cognac highlights.
+- **Dark:** navy page, periwinkle actions, copper highlights.
+- **Accessibility:** skip link, visible focus ring, 44 px tap targets for text links, form field outlines at 3:1 contrast.
 
-Version 3, "navy + cognac" (chosen 2026-12-07). All colours, type, spacing and radii live in
-`src/design/tokens.ts` and reach MUI (`theme.ts`) and plain CSS (`--ds-*` variables) from there.
+More in [`docs/design-system.md`](docs/design-system.md).
 
-- **Light:** warm paper background, navy for buttons and links, cognac for highlights.
-- **Dark:** navy page, periwinkle for actions, copper for highlights.
-- **Type:** Space Grotesk headings, Inter body text, JetBrains Mono labels.
-- **Components:** `src/components/ui/`; see `/design-system` in `npm run dev` (hidden on the live site) and `docs/design-system.md`.
+## Deployment
 
-## 🚀 Deployment
+- **Site:** every push to `main` runs `.github/workflows/deploy.yml`, which builds and publishes `out/` to GitHub Pages.
+- **Contact Worker:** deployed by hand with `npx wrangler deploy` in `workers/contact/`. Merging to `main` does not update it.
 
-This project is configured for **GitHub Pages** deployment with static site generation.
+## Contact
 
-### Automatic Deployment
-The site automatically deploys to GitHub Pages when changes are pushed to the `main` branch.
-
-### Manual Deployment
-```bash
-# Build the static site
-npm run build
-
-# The build output will be in the 'out' directory
-# GitHub Pages will serve from this directory
-```
-
-### Configuration
-- `next.config.ts` is configured with `output: 'export'` for static generation
-- Images are unoptimized for static hosting compatibility
-- Trailing slashes are enabled for better static hosting support
-
-## 🏗️ Development Notes
-
-### Key Features Implemented
-- ✅ **Static Site Generation**: Optimized for GitHub Pages
-- ✅ **Responsive Design**: Mobile-first Material-UI components
-- ✅ **Type Safety**: Full TypeScript implementation
-- ✅ **SEO Optimization**: Meta tags and Open Graph support
-- ✅ **Performance**: Turbopack bundling for fast development
-- ✅ **Color System**: Centralized theme management
-- ✅ **Component Reusability**: Modular, reusable React components
-
-### Recent Updates
-- Fixed hydration issues with GridLegacy components
-- Implemented centralized color palette system
-- Added comprehensive project portfolio structure
-- Optimized for static export and GitHub Pages deployment
-
-## 🤝 Contributing
-
-This is a personal portfolio project, but suggestions and feedback are welcome:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/improvement`)
-3. Commit your changes (`git commit -am 'Add some improvement'`)
-4. Push to the branch (`git push origin feature/improvement`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is personal portfolio code. Feel free to reference the structure and techniques, but please don't copy the content directly.
-
-## 📞 Contact
-
-**Patcharapon Sangsatra**
 - Portfolio: [patcharapon-san.github.io](https://patcharapon-san.github.io)
-- LinkedIn: [Connect with me](https://www.linkedin.com/in/patcharaponsan/)
+- LinkedIn: [patcharaponsan](https://www.linkedin.com/in/patcharaponsan/)
 - GitHub: [@patcharapon-san](https://github.com/patcharapon-san)
 
----
-
-*Built with ❤️ using Next.js, React, and Material-UI*
+Personal portfolio code: feel free to learn from the structure, but please don't copy the content.

@@ -83,6 +83,12 @@ const theme = createTheme({
     MuiPaper: { defaultProps: { elevation: 0 }, styleOverrides: { root: { backgroundImage: "none" } } },
     MuiLinearProgress: { styleOverrides: { root: { borderRadius: 0 }, bar: { borderRadius: 0 } } },
     MuiTextField: { defaultProps: { fullWidth: true } },
+    // Field outlines need 3:1 contrast; the decorative divider color is too faint.
+    MuiOutlinedInput: {
+      styleOverrides: {
+        notchedOutline: { borderColor: "var(--ds-field-border)" },
+      },
+    },
   },
 });
 
