@@ -121,7 +121,7 @@ export const projects: Project[] = [
       { value: "~80%", label: "less manual reconciliation" },
       { value: "99.5%", label: "on-time dataset availability" },
     ],
-    steps: [],
+    steps: ["requirements", "build"],
     caseStudy: {
       market: "Thailand",
       summary:
@@ -181,7 +181,7 @@ export const projects: Project[] = [
     title: "Electronic visa processing system",
     summary: "Secure, compliant visa workflows with role-based access and audit.",
     stats: [{ value: "10,000+", label: "applications at peak time" }],
-    steps: [],
+    steps: ["build"],
   },
   {
     slug: "production-tracking",
@@ -191,7 +191,7 @@ export const projects: Project[] = [
     title: "Production tracking & inventory",
     summary: "Production tracking, equipment management and legacy system modernisation.",
     stats: [],
-    steps: [],
+    steps: ["requirements", "design", "build"],
   },
   {
     slug: "recruitment-systems",
@@ -201,7 +201,7 @@ export const projects: Project[] = [
     title: "Recruitment & employee management",
     summary: "Recruitment systems and employee management.",
     stats: [],
-    steps: [],
+    steps: ["requirements", "design", "build"],
   },
 ];
 
