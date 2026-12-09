@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
+    "postbuild": "node -e \"require('fs').rmSync('out/design-system',{recursive:true,force:true})\"",
     "build:turbo": "next build --turbopack",
     "start": "next start",
     "lint": "eslint"
